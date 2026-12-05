@@ -17,7 +17,7 @@
 </style>
 </head>
 <body><main>
-<header><div class="logo">✂</div><div><h1>GRTC Studio</h1><div class="small">Già rồi tay chậm • Web Edition</div></div><span class="version">V0.3</span></header>
+<header><div class="logo">✂</div><div><h1>GRTC Studio</h1><div class="small">Già rồi tay chậm • Web Edition</div></div><span class="version">V0.3.1</span></header>
 <section class="panel">
 <div class="step">01 / VIDEO</div><h2>Chọn trận đấu</h2>
 <input id="file" type="file" accept="video/*,.mp4,.mov" hidden>
@@ -28,7 +28,7 @@
 </section>
 <section id="setup" class="panel" hidden>
 <div class="step">02 / NHẬN DIỆN</div><h2>Tự động định vị KDA</h2>
-<p class="note">Bấm Tự tìm KDA để phần mềm kiểm tra nhiều khung hình và xác định vị trí ba chỉ số. Chỉ kéo chọn bằng tay nếu tự tìm không thành công.</p>
+<p class="note">Bấm Tự tìm KDA để giải mã trực tiếp nhiều khung hình và xác định vị trí ba chỉ số. Chỉ kéo chọn bằng tay nếu tự tìm không thành công.</p>
 <div class="row"><label for="frameRange" class="small grow">Khung hình: <b id="frameLabel">00:00.0</b></label><button id="grab">Lấy khung đang xem</button></div>
 <input id="frameRange" type="range" min="0" max="1" step=".25" value="0">
 <button id="autoRoi" class="primary full" style="margin:8px 0">Tự tìm KDA</button><canvas id="roiCanvas" width="720" height="180" aria-label="Kéo để chọn vùng KDA"></canvas>
@@ -70,7 +70,7 @@
 <video id="outputVideo" controls playsinline hidden></video>
 <div class="row" style="margin-top:10px"><a id="saveMP4" class="button primary" hidden>Tải MP4</a><button id="shareMP4" hidden>Chia sẻ / Lưu vào Tệp</button></div>
 </section>
-<p class="footer">OCR chạy trong trình duyệt bằng Tesseract.js. Cần Internet để tải thư viện lần đầu (có thể cần tải lại). Không cần API key. Bản thử nghiệm. Xuất MP4 qua Mediabunny và WebCodecs; không yêu cầu API key.</p>
+<p class="footer">Đọc khung hình trực tiếp bằng WebCodecs. OCR chạy trong trình duyệt bằng Tesseract.js. Cần Internet để tải thư viện lần đầu (có thể cần tải lại). Không cần API key. Bản thử nghiệm. Xuất MP4 qua Mediabunny và WebCodecs; không yêu cầu API key.</p>
 </main>
 <script>
 "use strict";
@@ -158,7 +158,40 @@ async function getWorker(){
  return workerPromise
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-let frameMode=''; 
+let frameMode='',decoded=null,decodedTime=null;
+function frameSource(){return decoded||v}
+async function openDecoder(){
+ if(!sourceFile||!window.VideoDecoder)throw new Error('Safari không hỗ trợ bộ giải mã WebCodecs. Chưa thể xác minh khung hình tự động.');
+ const M=await getMediaLib(), input=new M.Input({source:new M.BlobSource(sourceFile),formats:M.ALL_FORMATS});
+ try{
+  const track=await input.getPrimaryVideoTrack();
+  if(!track||!(await track.canDecode()))throw new Error('Không giải mã được video bằng WebCodecs. Thử MP4 H.264.');
+  const sink=new M.VideoSampleSink(track);
+  return {input,sink};
+ }catch(e){input.dispose();throw e}
+}
+function closeDecoder(d){decoded=null;decodedTime=null;if(d)try{d.input.dispose()}catch{}}
+function captureSample(sample,t){
+ if(!sample)throw new Error('Không có khung hình tại '+fmt(t));
+ try{
+  const ts=sample.timestamp, duration=sample.duration;
+  if(!Number.isFinite(ts)||ts>t+.06||t-ts>Math.max(.3,(Number(duration)||0)+.06))
+    throw new Error('Khung giải mã không khớp mốc '+fmt(t)+' (PTS '+ts+').');
+  const fr=sample.toVideoFrame();
+  try{
+   if(!decoded)decoded=document.createElement('canvas');
+   if(decoded.width!==v.videoWidth)decoded.width=v.videoWidth;
+   if(decoded.height!==v.videoHeight)decoded.height=v.videoHeight;
+   decoded.getContext('2d',{alpha:false}).drawImage(fr,0,0,decoded.width,decoded.height);
+   decodedTime=t;frameMode='WebCodecs · yêu cầu '+fmt(t)+' / PTS '+ts.toFixed(3)+'s';
+  }finally{fr.close()}
+ }finally{sample.close()}
+}
+async function decodeAt(d,t){
+ t=bounded(t,0,Math.max(0,dur-.05));
+ captureSample(await d.sink.getSample(t),t);
+}
+ 
 async function seek(t){
  t=bounded(t,0,Math.max(0,dur-.05));v.pause();
  const near=!v.seeking&&Math.abs(v.currentTime-t)<.025&&v.readyState>=2;
@@ -193,7 +226,7 @@ async function seek(t){
 const thumb=document.createElement('canvas');thumb.width=32;thumb.height=18;
 const thumbCtx=thumb.getContext('2d',{willReadFrequently:true});
 function signature(){
- thumbCtx.drawImage(v,0,0,32,18);const d=thumbCtx.getImageData(0,0,32,18).data;
+ thumbCtx.drawImage(frameSource(),0,0,32,18);const d=thumbCtx.getImageData(0,0,32,18).data;
  const sig=[];for(let i=0;i<d.length;i+=4)sig.push(Math.round((d[i]+d[i+1]+d[i+2])/3));return sig
 }
 function frameDiff(a,b){return !a||!b?Infinity:a.reduce((sum,x,i)=>sum+Math.abs(x-b[i]),0)/a.length}
@@ -201,18 +234,18 @@ function paint(){if(!frame)return;const ctx=rc.getContext('2d');ctx.drawImage(fr
  if(roi){let x=(roi.x-crop.x)/crop.w*rc.width,y=(roi.y-crop.y)/crop.h*rc.height,w=roi.w/crop.w*rc.width,h=roi.h/crop.h*rc.height;
  ctx.strokeStyle='#ff535d';ctx.lineWidth=3;ctx.strokeRect(x,y,w,h)}}
 function grab(){
- if(v.readyState<2)return;
+ if(!decoded&&v.readyState<2)return;
  const W=v.videoWidth,H=v.videoHeight;
  rc.width=720;rc.height=Math.max(100,Math.round(720*H*crop.h/(W*crop.w)));
  frame=document.createElement('canvas');frame.width=rc.width;frame.height=rc.height;
- frame.getContext('2d').drawImage(v,W*crop.x,H*crop.y,W*crop.w,H*crop.h,0,0,frame.width,frame.height);
- $('frameRange').value=v.currentTime;$('frameLabel').textContent=fmt(v.currentTime);paint()
+ frame.getContext('2d').drawImage(frameSource(),W*crop.x,H*crop.y,W*crop.w,H*crop.h,0,0,frame.width,frame.height);
+ const t=decodedTime??v.currentTime;$('frameRange').value=t;$('frameLabel').textContent=fmt(t);paint()
 }
 function validROI(){return roi&&roi.w*v.videoWidth>=15&&roi.h*v.videoHeight>=7}
 function sampleRegion(r,canvas,mode='gray',maxWidth=1400){
  const W=v.videoWidth,H=v.videoHeight,sw=r.w*W,sh=r.h*H,scale=Math.min(6,maxWidth/sw);
  canvas.width=Math.max(1,Math.round(sw*scale));canvas.height=Math.max(1,Math.round(sh*scale));
- const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(v,r.x*W,r.y*H,sw,sh,0,0,canvas.width,canvas.height);
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(frameSource(),r.x*W,r.y*H,sw,sh,0,0,canvas.width,canvas.height);
  const im=ctx.getImageData(0,0,canvas.width,canvas.height),d=im.data;
  for(let i=0;i<d.length;i+=4){
   let l=.299*d[i]+.587*d[i+1]+.114*d[i+2];
@@ -241,15 +274,15 @@ function wordsIn(data){
  }
  return out
 }
-async function autoLocate(){
+async function autoLocate(d){
  const w=await getWorker(), c=document.createElement('canvas'), search={x:.65,y:0,w:.35,h:.055}, found=[];
  const original=v.currentTime;
- const times=[original,Math.min(dur-.1,Math.max(10,dur*.12)),Math.min(dur-.1,Math.max(20,dur*.42))];
+ const times=[...new Set([original,dur*.12,dur*.42].map(t=>bounded(t,0,Math.max(0,dur-.05))))].sort((a,b)=>a-b);
  const sigs=[];
  try{
  await w.setParameters({tessedit_char_whitelist:'0123456789/',tessedit_pageseg_mode:'11'});
  for(const t of times){
-  await seek(Math.max(0,t));sigs.push(signature());sampleRegion(search,c);
+  await decodeAt(d,Math.max(0,t));sigs.push(signature());sampleRegion(search,c);
   const res=await w.recognize(c,{}, {blocks:true});
   for(const item of wordsIn(res.data)){
    if(!item.bbox||item.confidence<35)continue;
@@ -259,7 +292,7 @@ async function autoLocate(){
   }
  }
  }finally{await w.setParameters({tessedit_char_whitelist:'0123456789/OoIl|',tessedit_pageseg_mode:'7'})}
- if(sigs.length>=3&&frameDiff(sigs[0],sigs[1])<.1&&frameDiff(sigs[1],sigs[2])<.1)throw new Error('Các khung hình ở xa nhau giống hệt nhau. Safari có thể đang đọc ảnh cũ.');
+ if(sigs.length>=3&&frameDiff(sigs[0],sigs[1])<.1&&frameDiff(sigs[1],sigs[2])<.1)throw new Error('Ba khung hình giải mã ở xa nhau vẫn giống nhau. Kiểm tra video nguồn hoặc chọn khung rõ rồi thử đọc.');
  // Search results must agree in position in different frames.
  let best=null;
  for(const f of found){
@@ -273,23 +306,25 @@ async function autoLocate(){
   candidates.push({x:Math.max(.6,x-.003),y:Math.max(0,y-.004),w:Math.min(1-x,Math.max(right-x+.013,.045)),h:bottom-y+.008});
  }
  // Standard 16:9 HUD fallback from observed sample; it must pass multi-frame OCR.
- if(Math.abs(v.videoWidth/v.videoHeight-16/9)<.04)candidates.push({x:.866,y:.002,w:.053,h:.026});
+ if(Math.abs(v.videoWidth/v.videoHeight-16/9)<.04)candidates.push(
+   {x:.866,y:.002,w:.049,h:.023},{x:.865,y:.0,w:.052,h:.028});
+
  for(const region of candidates){
   roi=region;const reads=[];
   for(const t of [...new Set(times)].sort((a,b)=>a-b)){
-   await seek(Math.max(0,t));const r=await read();if(r.kda&&r.confidence>=35)reads.push({t,kda:r.kda,confidence:r.confidence})
+   await decodeAt(d,Math.max(0,t));const r=await read();if(r.kda&&r.confidence>=35)reads.push({t,kda:r.kda,confidence:r.confidence})
   }
   if(reads.length>=2&&reads.every((r,i)=>!i||r.kda.every((x,j)=>x>=reads[i-1].kda[j]))){
-   await seek(reads[0].t);grab();const r=await read();tested=!!r.kda&&($('mode').value==='recall'||r.confidence>=35);
+   await decodeAt(d,reads[0].t);grab();const r=await read();tested=!!r.kda&&($('mode').value==='recall'||r.confidence>=35);
    if(tested){$('frameCheck').textContent='Khung hình: '+frameMode;return {r,n:reads.length}}
   }
  }
- roi=null;tested=false;await seek(original);grab();throw new Error('Chưa tự xác định được vùng KDA đáng tin cậy. Thử chọn khung rõ hoặc khoanh tay.');
+ roi=null;tested=false;await decodeAt(d,original);grab();throw new Error('Chưa tự xác định được vùng KDA đáng tin cậy. Thử chọn khung rõ hoặc khoanh tay.');
 }
 $('autoRoi').onclick=async()=>{
- if(!dur||busy)return;lock(true);$('stop').disabled=true;v.pause();previewEnd=null;tested=false;
- try{status('ocrStatus','Đang tự tìm KDA trên nhiều khung hình…');const a=await autoLocate();status('ocrStatus','Đã định vị KDA · '+a.n+' khung kiểm tra hợp lệ\\nĐọc được: '+a.r.kda.join('/')+' · '+Math.round(a.r.confidence)+'% OCR. Hãy đối chiếu số trên hình.','good')}
- catch(e){tested=false;status('ocrStatus',e.message,'bad')}finally{lock(false)}
+ if(!dur||busy)return;lock(true);$('stop').disabled=true;v.pause();previewEnd=null;tested=false;roi=null;paint();
+ let d=null;try{status('ocrStatus','Đang mở bộ giải mã video…');d=await openDecoder();status('ocrStatus','Đang tự tìm KDA trên nhiều khung hình…');const a=await autoLocate(d);status('ocrStatus','Đã định vị KDA · '+a.n+' khung kiểm tra hợp lệ\\nĐọc được: '+a.r.kda.join('/')+' · '+Math.round(a.r.confidence)+'% OCR. Hãy đối chiếu số trên hình.','good')}
+ catch(e){tested=false;status('ocrStatus',e.message,'bad')}finally{closeDecoder(d);lock(false)}
 };
 $('choose').onclick=()=>$('file').click();
 $('file').onchange=async()=>{
@@ -305,9 +340,13 @@ $('file').onchange=async()=>{
  $('setup').hidden=$('scanPanel').hidden=$('resultPanel').hidden=$('mergePanel').hidden=false;grab();render();status('ocrStatus','Bấm Tự tìm KDA, không cần khoanh tay.');status('scanStatus','Chưa phân tích.');
  }catch(e){status('loadStatus',e.message,'bad')}finally{lock(false)}
 }
-$('grab').onclick=()=>{v.pause();previewEnd=null;grab()};
+async function showFrame(t){
+ let d=null;try{d=await openDecoder();await decodeAt(d,t);grab();$('frameCheck').textContent=frameMode;}
+ finally{closeDecoder(d)}
+}
+$('grab').onclick=async()=>{if(busy)return;v.pause();previewEnd=null;lock(true);try{await showFrame(v.currentTime)}catch(e){status('ocrStatus',e.message,'bad')}finally{lock(false)}};
 $('frameRange').oninput=()=>{$('frameLabel').textContent=fmt(+$('frameRange').value)};
-$('frameRange').onchange=async()=>{if(busy)return;lock(true);v.pause();previewEnd=null;try{await seek(+$('frameRange').value);grab()}catch(e){status('ocrStatus',e.message,'bad')}finally{lock(false)}};
+$('frameRange').onchange=async()=>{if(busy)return;lock(true);v.pause();previewEnd=null;try{await showFrame(+$('frameRange').value)}catch(e){status('ocrStatus',e.message,'bad')}finally{lock(false)}};
 let anchor=null;
 function point(e){const r=rc.getBoundingClientRect();return [bounded((e.clientX-r.left)/r.width,0,1),bounded((e.clientY-r.top)/r.height,0,1)]}
 rc.onpointerdown=e=>{if(busy||!frame)return;v.pause();anchor=point(e);rc.setPointerCapture(e.pointerId);tested=false};
@@ -315,9 +354,9 @@ rc.onpointermove=e=>{if(!anchor)return;const p=point(e);roi={x:crop.x+Math.min(p
 rc.onpointerup=e=>{if(!anchor)return;rc.onpointermove(e);anchor=null;if(validROI())status('ocrStatus','Đã chọn vùng. Bấm Thử đọc KDA.');else{roi=null;paint();status('ocrStatus','Vùng quá nhỏ, kéo lại.','bad')}};
 rc.onpointercancel=()=>{anchor=null};$('resetRoi').onclick=()=>{roi=null;tested=false;paint();sc.hidden=true;status('ocrStatus','Đã xóa vùng.')};
 $('test').onclick=async()=>{
- if(!validROI()){status('ocrStatus','Khoanh vùng KDA trước.','bad');return}lock(true);v.pause();previewEnd=null;
- try{await seek(+$('frameRange').value);status('ocrStatus','Đang đọc…');const r=await read();tested=!!r.kda&&($('mode').value==='recall'||r.confidence>=35);$('frameCheck').textContent='Khung hình: '+frameMode;status('ocrStatus',tested?'Đọc được: '+r.kda.join('/')+' · '+Math.round(r.confidence)+'% OCR':'Không đọc được KDA. Ký tự thô: '+(r.raw.trim()||'(trống)')+'. Thử khoanh sát hơn.',tested?'good':'bad')}
- catch(e){status('ocrStatus',e.message,'bad')}finally{lock(false)}
+ if(!validROI()){status('ocrStatus','Khoanh vùng KDA trước.','bad');return}lock(true);v.pause();previewEnd=null;tested=false;
+ let d=null;try{d=await openDecoder();await decodeAt(d,+$('frameRange').value);grab();status('ocrStatus','Đang đọc…');const r=await read();tested=!!r.kda&&($('mode').value==='recall'||r.confidence>=35);$('frameCheck').textContent='Khung hình: '+frameMode;status('ocrStatus',tested?'Đọc được: '+r.kda.join('/')+' · '+Math.round(r.confidence)+'% OCR':'Không đọc được KDA. Ký tự thô: '+(r.raw.trim()||'(trống)')+'. Thử khoanh sát hơn.',tested?'good':'bad')}
+ catch(e){status('ocrStatus',e.message,'bad')}finally{closeDecoder(d);lock(false)}
 };
 $('scan').onclick=async()=>{
  if(!validROI()||!tested){status('scanStatus','Bấm Tự tìm KDA hoặc thử đọc KDA thành công trước khi phân tích.','bad');return}
@@ -326,14 +365,19 @@ $('scan').onclick=async()=>{
  const include=['Kill','Assist','Death'].filter(k=>$(k.toLowerCase()).checked),long=$('rule').value==='long';
  if(!include.length){status('scanStatus','Chọn ít nhất một loại sự kiện.','bad');return}
  lock(true);stop=false;events=[];clips=[];raw=[];scanIssues=[];scanAudit={};$('rawlog').textContent='';render();v.pause();previewEnd=null;
- let n=0,valid=0,formatOK=0,fail=null,prevSig=null,repeats=0;const tr=$('mode').value==='recall'?recallTracker():tracker();
+ let n=0,valid=0,formatOK=0,fail=null,d=null,missing=0;const tr=$('mode').value==='recall'?recallTracker():tracker();
  try{
- await getWorker();
- for(let t=start;t<end-.05&&!stop;t+=step){
- await seek(t);if(stop)break;
- const sig=signature();repeats=frameDiff(prevSig,sig)<.1?repeats+1:0;prevSig=sig;
- if(repeats>=12)throw new Error('Nhiều khung hình liên tiếp giống hệt nhau. Safari có thể trả khung hình cũ; kết quả chưa đáng tin.');
- const r=await read();n++;if(r.kda)formatOK++;if(r.kda&&r.confidence>=35)valid++;
+ await getWorker();d=await openDecoder();
+ const expected=Math.ceil((end-.05-start)/step-1e-8);
+ function* times(){for(let j=0;j<expected;j++)yield start+j*step}
+ let i=0;
+ for await(const sample of d.sink.samplesAtTimestamps(times())){
+ const t=start+i++*step;
+ if(stop){if(sample)sample.close();break}
+ n++;
+ let r={kda:null,confidence:0,raw:'Không có khung hình'};
+ if(sample){captureSample(sample,t);r=await read()}else{missing++;if(missing>=10&&n===missing)throw new Error('Không có khung hình để phân tích.')}
+ if(r.kda)formatOK++;if(r.kda&&r.confidence>=35)valid++;
  events.push(...tr.read(r.kda,t,step,r.confidence));
  $('frameCheck').textContent='Khung hình: '+frameMode;
  raw.push(fmt(t)+' | '+(r.kda?r.kda.join('/'):'? '+r.raw.trim().slice(0,30))+' · '+Math.round(r.confidence)+'%');
@@ -342,9 +386,10 @@ $('scan').onclick=async()=>{
  status('scanStatus',fmt(t)+' / '+fmt(end)+' · '+events.length+' sự kiện\nQua ngưỡng OCR '+valid+'/'+n+' mẫu');
  if(n%12===0)await new Promise(r=>setTimeout(r,0));
  }
+  if(!stop&&n!==expected)throw new Error('Bộ giải mã trả thiếu khung hình; kết quả chỉ là một phần.');
  }catch(e){fail=e.message}
  finally{
- scanIssues=tr.issues;scanAudit={start,end,step,mode:$('mode').value,samples:n,formatOK,accepted:valid,lastKDA:tr.stable,stopped:stop,error:fail};clips=plan(events,dur,include,long);render();if(tr.issues.length)$('rawlog').textContent+='\\n--- Bất thường ---\\n'+tr.issues.map(x=>fmt(x.time)+' | '+x.before.join('/')+' → '+x.after.join('/')+' | '+x.reason).join('\\n');
+ closeDecoder(d);scanIssues=tr.issues;scanAudit={start,end,step,missing,decoder:'WebCodecs',mode:$('mode').value,samples:n,formatOK,accepted:valid,lastKDA:tr.stable,stopped:stop,error:fail};clips=plan(events,dur,include,long);render();if(tr.issues.length)$('rawlog').textContent+='\\n--- Bất thường ---\\n'+tr.issues.map(x=>fmt(x.time)+' | '+x.before.join('/')+' → '+x.after.join('/')+' | '+x.reason).join('\\n');
  if(!stop&&!fail)$('progress').value=100;
  const total=events.reduce((s,e)=>s+e.count,0);
  status('scanStatus',(fail?'Lỗi: '+fail:stop?'Đã dừng (kết quả một phần).':'Hoàn tất.')+'\n'+total+' sự kiện · '+clips.length+' đoạn · '+valid+'/'+n+' mẫu qua ngưỡng OCR · '+formatOK+' đúng định dạng (không phải độ chính xác).'+(tr.issues.length?'\\n'+tr.issues.length+' khoảng KDA bất thường đã bỏ qua; xem nhật ký.':'')+(valid<Math.max(1,n*.6)?'\nOCR đọc được ít mẫu: kết quả có thể thiếu nhiều sự kiện.':''),fail||valid<Math.max(1,n*.6)?'bad':'good');lock(false)
@@ -405,7 +450,7 @@ function guardExport(){if(exportStop)throw new Error('Đã hủy xuất video.')
 async function getMediaLib(){
  // Version pinned for reproducible deployment; loads library code, never the source video.
  try{return await import('https://cdn.jsdelivr.net/npm/mediabunny@1.65.2/dist/bundles/mediabunny.min.mjs')}
- catch(e){throw new Error('Không tải được thư viện xuất MP4. Kiểm tra mạng rồi thử lại.')}
+ catch(e){throw new Error('Không tải được thư viện xử lý video. Kiểm tra mạng rồi thử lại.')}
 }
 $('cancelMerge').onclick=()=>{exportStop=true;status('mergeStatus','Đang hủy xuất…');if(activeOutput)activeOutput.cancel().catch(()=>{})};
 $('merge').onclick=async()=>{
