@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#11141b">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>GRTC Studio V0.1</title>
+<title>GRTC Studio V0.1.1</title>
 <style>
 :root{color-scheme:dark;--bg:#0d1016;--panel:#171b24;--line:#303645;--txt:#f4f5f7;--muted:#aeb7c7;--red:#f34b57;--green:#72e2b3}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,sans-serif}main{max-width:760px;margin:auto;padding:20px 16px 42px;padding-bottom:max(42px,env(safe-area-inset-bottom))}header{display:flex;align-items:center;gap:12px;margin:5px 0 22px}.logo{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:#40212c;color:#ff747d;font-size:26px;font-weight:900}h1{font-size:24px;margin:0;letter-spacing:-.8px}h2{font-size:18px;margin:0 0 10px}.small,small{font-size:12px;color:var(--muted)}.version{margin-left:auto;color:var(--muted);font-size:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;margin:12px 0;padding:16px}.step{color:#ff8990;font-size:12px;font-weight:800;letter-spacing:.06em}.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.row>*{min-width:0}.grow{flex:1}.button,button{border:1px solid #434b5d;background:#252b37;color:var(--txt);border-radius:11px;padding:11px 13px;font:inherit;font-weight:650;cursor:pointer;text-align:center;min-height:44px}.primary{background:#c93645;border-color:#c93645;color:white}.full{width:100%}button:disabled{opacity:.45;cursor:default}input,select{font:inherit;color:var(--txt);background:#10141c;border:1px solid #424a5b;border-radius:8px;padding:8px;max-width:100%}input[type=checkbox]{accent-color:var(--red);width:20px;height:20px}input[type=range]{width:100%;accent-color:var(--red);padding:0}label.check{display:flex;align-items:center;gap:5px}label.field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}video{width:100%;max-height:350px;background:#090b10;border-radius:10px;display:block}canvas{display:block;width:100%;height:auto;border-radius:7px;background:#080b10}#roiCanvas{touch-action:none;border:1px solid #596276}#sample{width:auto;max-width:100%;max-height:80px;min-height:30px;border:1px solid #404959;margin:8px 0}progress{width:100%;height:12px;accent-color:var(--green)}.status{padding:10px 12px;border-radius:9px;background:#111620;color:#d4dbe8;white-space:pre-wrap;overflow-wrap:anywhere}.status.bad{color:#ffabb0}.status.good{color:var(--green)}.clip{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#121721}.clip h3{margin:0;font-size:15px}.times{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.times input{width:100%}.tag{font-size:11px;color:var(--green);background:#1a3430;border-radius:7px;padding:3px 7px}.note{color:var(--muted);font-size:13px;margin:6px 0 12px}.empty{color:var(--muted);padding:12px 0}details summary{cursor:pointer;font-weight:650}#rawlog{max-height:160px;overflow:auto;white-space:pre-wrap;font:11px monospace;color:var(--muted)}[hidden]{display:none!important}.stat{flex:1;min-width:70px;background:#11151d;padding:9px;border-radius:10px}.stat strong{font-size:21px;display:block;font-variant-numeric:tabular-nums}.stat small{display:block}.divider{border-top:1px solid var(--line);margin:12px 0}.footer{font-size:12px;color:var(--muted);text-align:center}
@@ -18,7 +18,7 @@
 </style>
 </head>
 <body><main>
-<header><div class="logo">✂</div><div><h1>GRTC Studio</h1><div class="small">Già rồi tay chậm • Web Edition</div></div><span class="version">V0.1</span></header>
+<header><div class="logo">✂</div><div><h1>GRTC Studio</h1><div class="small">Già rồi tay chậm • Web Edition</div></div><span class="version">V0.1.1</span></header>
 
 <section class="panel">
 <div class="step">01 / VIDEO</div><h2>Chọn trận đấu</h2>
@@ -26,6 +26,7 @@
 <button id="choose" class="primary full">＋ Chọn video từ Tệp / Ảnh</button>
 <p id="fileInfo" class="note">MP4 / MOV nếu Safari đọc được. Video không được tải lên máy chủ.</p>
 <video id="video" controls playsinline preload="auto" hidden></video>
+<div id="scanView" hidden style="margin:8px 0"><canvas id="scanCanvas" width="640" height="360" aria-label="Khung hình đang phân tích"></canvas><div class="row" style="margin-top:5px"><span class="small grow" id="scanClock">00:00.0</span><span class="small">Đang phân tích · khung hình thực</span></div><progress id="scanViewProgress" max="100" value="0"></progress></div>
 <div id="loadStatus" class="status">Chưa chọn video.</div>
 </section>
 <section id="setup" class="panel" hidden>
@@ -56,7 +57,7 @@
 <section id="resultPanel" class="panel" hidden>
 <div class="step">04 / DỰNG HIGHLIGHT</div><h2>Chỉnh highlight, lời bình &amp; phụ đề</h2>
 <div class="row"><div class="stat"><strong id="count">0</strong><small>Phân đoạn</small></div><div class="stat"><strong id="eventsCount">0</strong><small>Sự kiện</small></div><div class="stat"><strong id="total">00:00</strong><small>Đã chọn</small></div></div>
-<p class="note">Mốc tính theo file video, không phải đồng hồ trận. Chọn, chỉnh mốc (giây), hoặc xem trước. Dấu ? = cần kiểm tra. Chỉnh từng đầu đoạn bằng nút ±1s / ±5s hoặc nhập số giây. Dấu ? = cần xem lại. Chỉ các đoạn được tích mới xuất; đoạn chồng lấn được gộp, không lặp hình.</p>
+<p class="note">Mốc tính theo file video, không phải đồng hồ trận. Chọn, chỉnh mốc (giây), hoặc xem trước. Dấu ? = cần kiểm tra. Chỉnh từng đầu đoạn bằng nút ±1s / ±5s hoặc nhập số giây. Dấu ? = cần xem lại; khoảng thời gian dài có thể do OCR mất mẫu. Chỉ các đoạn được tích mới xuất; đoạn chồng lấn được gộp, không lặp hình.</p>
 <div class="soundGroup" id="soundPanel">
 <h3>Thiết lập chung · Giọng AI &amp; phụ đề</h3>
 <p class="note">Đồng bộ cho mọi highlight. Supertonic 3 chạy trên thiết bị, không API key. Lần đầu tải mô hình có thể vài trăm MB. Chỉ tải khi tạo giọng; giữ Safari mở, dừng nếu máy nóng.</p>
@@ -161,11 +162,72 @@ function recallTracker(){
   return delta.flatMap((v,i)=>v?[{type:['Kill','Death','Assist'][i],count:v,time:first,before,after:now,sure}]:[]);
  }};
 }
+// Recall pass: reconstruct a consistent timeline from all samples, not just
+// consecutive OCR results. Values are KDA counters, not event timestamps.
+function reconcileRecall(samples,step){
+ const runs=[], active=new Map(),issues=[];
+ const gapLimit=Math.max(2.1,step*3.1);
+ const key=k=>k.join('/');
+ for(const r of samples){
+  if(!r.kda)continue;
+  const k=key(r.kda);let c=active.get(k);
+  if(!c||r.t-c.last>gapLimit){
+   c={kda:r.kda,first:r.t,last:r.t,n:0,conf:0,points:[]};runs.push(c);active.set(k,c);
+  }
+  c.last=r.t;c.n++;c.conf+=r.confidence||0;c.points.push(r.t);
+ }
+ const candidates=runs.filter(c=>c.n>=2).sort((a,b)=>a.first-b.first||a.last-b.last);
+ if(!candidates.length)return {events:[],issues:[{time:samples[0]?.t||0,before:[],after:[],reason:'Không có KDA được xác nhận ít nhất hai mẫu.'}],first:null,last:null,confirmed:0};
+ const dp=[],parent=[];
+ for(let i=0;i<candidates.length;i++){
+  const c=candidates[i],weight=2+Math.min(10,Math.log2(c.n)*2)+(c.conf/c.n)/100;
+  dp[i]=weight;parent[i]=-1;
+  for(let j=0;j<i;j++){
+   const p=candidates[j];
+   if(p.first>=c.first||c.kda.some((x,k)=>x<p.kda[k]))continue;
+   let prevEnd=p.last;
+   if(p.last>=c.first){
+    if(p.points[1]>=c.first)continue;
+    let k=p.points.length-1;while(p.points[k]>=c.first)k--;
+    prevEnd=p.points[k];
+   }
+   const delta=c.kda.reduce((sum,x,k)=>sum+x-p.kda[k],0);
+   // Penalize implausibly fast jumps without hard-rejecting real multi-kills.
+   const penalty=Math.max(0,delta-3-(c.first-prevEnd)/3)*1.5+(p.last>=c.first?1.5:0);
+   const score=dp[j]+weight-penalty;
+   if(score>dp[i]){dp[i]=score;parent[i]=j}
+  }
+ }
+ let best=0;for(let i=1;i<dp.length;i++)if(dp[i]>dp[best])best=i;
+ const path=[];for(let i=best;i>=0;i=parent[i])path.push(candidates[i]);path.reverse();
+ const out=[];let p=path[0];
+ for(const c of path.slice(1)){
+  if(eq(p.kda,c.kda)){p=c;continue}
+  const delta=c.kda.map((x,k)=>x-p.kda[k]),sum=delta.reduce((a,b)=>a+b,0);
+  const priorTime=p.last<c.first?p.last:p.points.filter(t=>t<c.first).at(-1);
+  const gap=c.first-priorTime;
+  const sure=sum===1&&gap<=step*2.1&&c.conf/c.n>=60;
+  const earliest=gap>step*2.1?Math.min(c.first,priorTime+step):c.first;
+  if(!sure)issues.push({time:c.first,before:p.kda,after:c.kda,reason:'Mốc chưa chắc; giữ đoạn để kiểm tra'+(gap>step*2.1?' (khoảng mất mẫu '+gap.toFixed(1)+'s)':'')});
+  delta.forEach((x,k)=>{if(x)out.push({type:['Kill','Death','Assist'][k],count:x,time:c.first,earliest,before:p.kda,after:c.kda,sure})});
+  p=c;
+ }
+ // A single strong observation between two confirmed states can narrow the
+ // onset of an already counted event, but never invents additional events.
+ for(const e of out){
+  const first=samples.find(r=>r.t>=e.earliest&&r.t<e.time&&r.kda&&eq(r.kda,e.after));
+  if(first)e.earliest=first.t;
+ }
+ const tail=samples.at(-1)?.t??p.last;
+ if(tail-p.last>gapLimit)issues.push({time:p.last,before:p.kda,after:p.kda,reason:'Đuôi video chưa có KDA xác nhận; có thể thiếu sự kiện.'});
+ if(path[0].first-(samples[0]?.t||0)>gapLimit)issues.push({time:path[0].first,before:[],after:path[0].kda,reason:'Mất KDA đầu phạm vi; không thể suy ra sự kiện trước mốc nền.'});
+ return {events:out,issues,first:path[0].kda,last:p.kda,confirmed:path.reduce((a,c)=>a+c.n,0)};
+}
 function plan(events,duration,include,long){
  const rules=long?{Kill:[12,4],Assist:[8,3],Death:[8,3]}:{Kill:[8,3],Assist:[6,2],Death:[6,2]};
  const out=[];
  for(const e of events.filter(e=>include.includes(e.type)).sort((a,b)=>a.time-b.time)){
-  const [pre,post]=rules[e.type],start=Math.max(0,e.time-pre),end=Math.min(duration,e.time+post),last=out.at(-1);
+  const [pre,post]=rules[e.type],start=Math.max(0,(e.earliest??e.time)-pre),end=Math.min(duration,e.time+post),last=out.at(-1);
   if(last&&start<=last.end+1.5){last.start=Math.min(last.start,start);last.end=Math.max(last.end,end);last.events.push(e)}
   else out.push({start,end,events:[e],selected:true});
  }
@@ -177,7 +239,7 @@ function label(c){const k=c.events.filter(e=>e.type==='Kill').reduce((s,e)=>s+e.
 <script>
 const $=id=>document.getElementById(id),v=$('video'),rc=$('roiCanvas'),sc=$('sample'), crop={x:.60,y:0,w:.40,h:.16};
 let lastExportKey='',sourceFile=null,outputFile=null,outputUrl=null,exporting=false,exportStop=false,activeOutput=null;
-let dur=0,url=null,roi=null,frame=null,worker=null,workerPromise=null,busy=false,stop=false,clips=[],events=[],previewEnd=null,raw=[],tested=false,scanIssues=[],scanAudit={};
+let dur=0,url=null,roi=null,frame=null,worker=null,workerPromise=null,busy=false,stop=false,clips=[],events=[],previewEnd=null,raw=[],tested=false,scanIssues=[],scanAudit={},scanSamples=[];
 const bounded=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
 function status(id,msg,style=''){const e=$(id);e.textContent=msg;e.className='status '+style}
 function lock(on){busy=on;for(const id of ['choose','grab','autoRoi','frameRange','resetRoi','test','scan','scope','step','scanStart','rule','kill','assist','death','addClip','manualStart','mode','allClips','noneClips','merge','quality','fps','copy','csv','json'])$(id).disabled=on;$('stop').disabled=!on||exporting;v.controls=!on;for(const e of $('clips').querySelectorAll('button,input,textarea,select'))e.disabled=on;for(const e of $('soundPanel').querySelectorAll('button,input,select'))if(e.id!=='cancelVoice')e.disabled=on;$('generateAll').disabled=on;if(!on){for(const c of clips)updateVoiceInfo(c);syncPreviewControls();scheduleSubPreview()}}
@@ -292,13 +354,25 @@ function makeSample(mode='gray'){
  if(!validROI())throw new Error('Chưa có vùng KDA hợp lệ.');
  sc.hidden=false;return sampleRegion(roi,sc,mode,900)
 }
-async function read(retry=true){
+async function read(retry=true,previous=null){
  const w=await getWorker();
  const one=async mode=>{const r=await w.recognize(makeSample(mode));return {raw:r.data.text,kda:parseKDA(r.data.text),confidence:Number(r.data.confidence)||0}};
  const a=await one($('mode').value==='recall'?'recall':'gray');
- if(!retry||(a.kda&&($('mode').value==='recall'||a.confidence>=60)))return a;
+ const recall=$('mode').value==='recall';
+ const unchanged=a.kda&&eq(a.kda,previous);
+ const plausible=a.kda&&(!previous||a.kda.every((x,i)=>x>=previous[i])&&a.kda.reduce((n,x,i)=>n+x-previous[i],0)<=3);
+ if(!retry||(a.kda&&(recall?(unchanged||(plausible&&a.confidence>=60)):a.confidence>=60)))return a;
  const b=await one('binary');
- if(a.kda&&b.kda&&!eq(a.kda,b.kda))return {raw:a.raw+' / '+b.raw,kda:null,confidence:0};
+ if(a.kda&&b.kda&&!eq(a.kda,b.kda)){
+  if(recall){
+   // A disagreement is not confirmation. Prefer the reading nearest to the
+   // previously observed KDA only when one reading agrees exactly.
+   if(previous&&eq(a.kda,previous))return {...a,confidence:Math.min(34,a.confidence),raw:a.raw+' / '+b.raw};
+   if(previous&&eq(b.kda,previous))return {...b,confidence:Math.min(34,b.confidence),raw:a.raw+' / '+b.raw};
+   if(Math.abs(a.confidence-b.confidence)>=25)return {...(a.confidence>b.confidence?a:b),confidence:34,raw:a.raw+' / '+b.raw};
+  }
+  return {raw:a.raw+' / '+b.raw,kda:null,confidence:0};
+ }
  return b.kda&&(!a.kda||b.confidence>a.confidence)?b:a;
 }
 function wordsIn(data){
@@ -311,7 +385,7 @@ function wordsIn(data){
 async function autoLocate(d){
  const w=await getWorker(), c=document.createElement('canvas'), search={x:.65,y:0,w:.35,h:.055}, found=[];
  const original=v.currentTime;
- const times=[...new Set([original,dur*.12,dur*.42].map(t=>bounded(t,0,Math.max(0,dur-.05))))].sort((a,b)=>a-b);
+ const times=[...new Set([original,dur*.12,dur*.42,dur*.8].map(t=>bounded(t,0,Math.max(0,dur-.05))))].sort((a,b)=>a-b);
  const sigs=[];
  try{
  await w.setParameters({tessedit_char_whitelist:'0123456789/',tessedit_pageseg_mode:'11'});
@@ -362,7 +436,7 @@ $('autoRoi').onclick=async()=>{
 };
 $('choose').onclick=()=>$('file').click();
 $('file').onchange=async()=>{
- const f=$('file').files[0];if(!f||busy)return;releaseTTS();$('voicePlayer').pause();if(listenURL){URL.revokeObjectURL(listenURL);listenURL=null;$('voicePlayer').removeAttribute('src');$('voicePlayer').hidden=true}clearOutput();sourceFile=f;dur=0;lock(true);v.pause();previewEnd=null;clips=[];events=[];raw=[];scanIssues=[];scanAudit={};$('rawlog').textContent='';$('frameCheck').textContent='';roi=null;frame=null;tested=false;
+ const f=$('file').files[0];if(!f||busy)return;releaseTTS();$('voicePlayer').pause();if(listenURL){URL.revokeObjectURL(listenURL);listenURL=null;$('voicePlayer').removeAttribute('src');$('voicePlayer').hidden=true}clearOutput();sourceFile=f;dur=0;lock(true);v.pause();previewEnd=null;clips=[];events=[];raw=[];scanIssues=[];scanAudit={};scanSamples=[];$('rawlog').textContent='';$('frameCheck').textContent='';roi=null;frame=null;tested=false;
  $('setup').hidden=$('scanPanel').hidden=$('resultPanel').hidden=$('mergePanel').hidden=true;resetSubPreview();sc.hidden=true;
  if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);v.hidden=false;
  $('fileInfo').textContent=f.name+' · '+(f.size/1048576).toFixed(1)+' MB';
@@ -392,14 +466,35 @@ $('test').onclick=async()=>{
  let d=null;try{d=await openDecoder();await decodeAt(d,+$('frameRange').value);grab();status('ocrStatus','Đang đọc…');const r=await read();tested=!!r.kda&&($('mode').value==='recall'||r.confidence>=35);$('frameCheck').textContent='Khung hình: '+frameMode;status('ocrStatus',tested?'Đọc được: '+r.kda.join('/')+' · '+Math.round(r.confidence)+'% OCR':'Không đọc được KDA. Ký tự thô: '+(r.raw.trim()||'(trống)')+'. Thử khoanh sát hơn.',tested?'good':'bad')}
  catch(e){status('ocrStatus',e.message,'bad')}finally{closeDecoder(d);lock(false)}
 };
+let scanPaintAt=-Infinity,scanLastTime=null;
+function beginScanView(){
+ scanPaintAt=-Infinity;scanLastTime=null;
+ $('scanViewProgress').value=0;$('scanClock').textContent='Đang mở video…';
+ $('scanView').hidden=false;v.hidden=true;
+ const c=$('scanCanvas');c.getContext('2d').clearRect(0,0,c.width,c.height);
+}
+function updateScanView(t,start,end,force=false){
+ scanLastTime=t;
+ $('scanViewProgress').value=Math.min(100,100*(t-start)/(end-start));
+ if(!decoded||(!force&&performance.now()-scanPaintAt<200))return;
+ $('scanClock').textContent=fmt(t)+' / '+fmt(dur);
+ const c=$('scanCanvas'),w=Math.min(640,decoded.width),h=Math.max(1,Math.round(w*decoded.height/decoded.width));
+ if(c.width!==w)c.width=w;if(c.height!==h)c.height=h;
+ c.getContext('2d',{alpha:false}).drawImage(decoded,0,0,w,h);scanPaintAt=performance.now();
+}
+function endScanView(){
+ $('scanView').hidden=true;v.hidden=false;
+ if(scanLastTime!==null)try{v.currentTime=bounded(scanLastTime,0,Math.max(0,dur-.05))}catch{}
+}
 $('scan').onclick=async()=>{
  if(!validROI()||!tested){status('scanStatus','Bấm Tự tìm KDA hoặc thử đọc KDA thành công trước khi phân tích.','bad');return}
  const start=bounded(Number($('scanStart').value)||0,0,dur),end=$('scope').value==='all'?dur:Math.min(dur,start+60),step=+$('step').value;
  if(end-start<step*2){status('scanStatus','Phạm vi quá ngắn.','bad');return}
  const include=['Kill','Assist','Death'].filter(k=>$(k.toLowerCase()).checked),long=$('rule').value==='long';
  if(!include.length){status('scanStatus','Chọn ít nhất một loại sự kiện.','bad');return}
- releaseTTS();$('voicePlayer').pause();lock(true);stop=false;events=[];clips=[];resetSubPreview();$('resultPanel').hidden=$('mergePanel').hidden=true;raw=[];scanIssues=[];scanAudit={};$('rawlog').textContent='';render();v.pause();previewEnd=null;
- let n=0,valid=0,formatOK=0,fail=null,d=null,missing=0;const tr=$('mode').value==='recall'?recallTracker():tracker();
+ releaseTTS();$('voicePlayer').pause();lock(true);stop=false;events=[];clips=[];resetSubPreview();$('resultPanel').hidden=$('mergePanel').hidden=true;raw=[];scanIssues=[];scanAudit={};scanSamples=[];$('rawlog').textContent='';render();v.pause();previewEnd=null;
+ let n=0,valid=0,formatOK=0,fail=null,d=null,missing=0,previous=null;const recall=$('mode').value==='recall',tr=recall?recallTracker():tracker(),observations=[];
+ beginScanView();
  try{
  await getWorker();d=await openDecoder();
  const expected=Math.ceil((end-.05-start)/step-1e-8);
@@ -410,23 +505,28 @@ $('scan').onclick=async()=>{
  if(stop){if(sample)sample.close();break}
  n++;
  let r={kda:null,confidence:0,raw:'Không có khung hình'};
- if(sample){captureSample(sample,t);r=await read()}else{missing++;if(missing>=10&&n===missing)throw new Error('Không có khung hình để phân tích.')}
+ if(sample){captureSample(sample,t);updateScanView(t,start,end);r=await read(true,previous)}else{missing++;if(missing>=10&&n===missing)throw new Error('Không có khung hình để phân tích.')}
  if(r.kda)formatOK++;if(r.kda&&r.confidence>=35)valid++;
- events.push(...tr.read(r.kda,t,step,r.confidence));
+ observations.push({t,kda:r.kda,confidence:r.confidence,raw:r.raw.trim()});
+  events.push(...tr.read(r.kda,t,step,r.confidence));previous=tr.stable;
  $('frameCheck').textContent='Khung hình: '+frameMode;
  raw.push(fmt(t)+' | '+(r.kda?r.kda.join('/'):'? '+r.raw.trim().slice(0,30))+' · '+Math.round(r.confidence)+'%');
  $('rawlog').textContent=(raw.length>40?[...raw.slice(0,8),'…',...raw.slice(-32)]:raw).join('\n');
  $('progress').value=Math.min(100,(t-start+step)/(end-start)*100);
- status('scanStatus',fmt(t)+' / '+fmt(end)+' · '+events.length+' sự kiện\nQua ngưỡng OCR '+valid+'/'+n+' mẫu');
+ status('scanStatus',fmt(t)+' / '+fmt(end)+' · '+events.length+' nhóm tạm tính'+(recall?' (sẽ đối chiếu cuối lượt)':'')+'\nQua ngưỡng OCR '+valid+'/'+n+' mẫu');
  if(n%12===0)await new Promise(r=>setTimeout(r,0));
  }
   if(!stop&&n!==expected)throw new Error('Bộ giải mã trả thiếu khung hình; kết quả chỉ là một phần.');
  }catch(e){fail=e.message}
  finally{
- closeDecoder(d);scanIssues=tr.issues;scanAudit={start,end,step,missing,decoder:'WebCodecs',mode:$('mode').value,samples:n,formatOK,accepted:valid,lastKDA:tr.stable,stopped:stop,error:fail};clips=plan(events,dur,include,long);$('resultPanel').hidden=$('mergePanel').hidden=false;render();if(tr.issues.length)$('rawlog').textContent+='\\n--- Bất thường ---\\n'+tr.issues.map(x=>fmt(x.time)+' | '+x.before.join('/')+' → '+x.after.join('/')+' | '+x.reason).join('\\n');
+ endScanView();closeDecoder(d);
+  let result=null;if(recall&&observations.length){status('scanStatus','Đang đối chiếu KDA toàn bộ lượt quét…');await sleep(0);result=reconcileRecall(observations,step);events=result.events}
+  scanSamples=observations;scanIssues=result?result.issues:tr.issues;
+  scanAudit={start,end,step,missing,decoder:'WebCodecs',mode:$('mode').value,samples:n,formatOK,accepted:valid,firstKDA:result?.first??null,lastKDA:result?result.last:tr.stable,confirmedSamples:result?.confirmed??null,stopped:stop,error:fail};
+  clips=plan(events,dur,include,long);$('resultPanel').hidden=$('mergePanel').hidden=false;render();if(scanIssues.length)$('rawlog').textContent+='\n--- Bất thường ---\n'+scanIssues.map(x=>fmt(x.time)+' | '+x.before.join('/')+' → '+x.after.join('/')+' | '+x.reason).join('\n');
  if(!stop&&!fail)$('progress').value=100;
  const total=events.reduce((s,e)=>s+e.count,0);
- status('scanStatus',(fail?'Lỗi: '+fail:stop?'Đã dừng (kết quả một phần).':'Hoàn tất.')+'\n'+total+' sự kiện · '+clips.length+' đoạn · '+valid+'/'+n+' mẫu qua ngưỡng OCR · '+formatOK+' đúng định dạng (không phải độ chính xác).'+(tr.issues.length?'\\n'+tr.issues.length+' khoảng KDA bất thường đã bỏ qua; xem nhật ký.':'')+(valid<Math.max(1,n*.6)?'\nOCR đọc được ít mẫu: kết quả có thể thiếu nhiều sự kiện.':''),fail||valid<Math.max(1,n*.6)?'bad':'good');lock(false)
+ status('scanStatus',(fail?'Lỗi: '+fail:stop?'Đã dừng (kết quả một phần).':'Hoàn tất.')+'\n'+total+' sự kiện · '+clips.length+' đoạn · '+valid+'/'+n+' mẫu qua ngưỡng OCR · '+formatOK+' đúng định dạng (không phải độ chính xác).'+(scanIssues.length?'\n'+scanIssues.length+' khoảng KDA cần kiểm tra; xem nhật ký.':'')+(result?.first&&result?.last?'\nKDA đối chiếu: '+result.first.join('/')+' → '+result.last.join('/')+' · '+result.confirmed+' mẫu xác nhận.':'')+(valid<Math.max(1,n*.6)?'\nOCR đọc được ít mẫu: kết quả có thể thiếu nhiều sự kiện.':''),fail||valid<Math.max(1,n*.6)?'bad':'good');lock(false)
  }
 };
 $('stop').onclick=()=>{stop=true;status('scanStatus','Đang dừng sau mẫu hiện tại…')};
@@ -451,7 +551,7 @@ function render(){
  const title=document.createElement('h3');title.className='grow';title.textContent='#'+(i+1)+' · '+label(c);
  const tag=document.createElement('span');tag.className='tag';top.append(cb,title,tag);card.append(top);
  const desc=document.createElement('div');desc.className='small';card.append(desc);
- const eventLine=document.createElement('div');eventLine.className='note';eventLine.textContent=c.events.map(e=>e.type+' '+fmt(e.time)+(e.sure?'':' ?')).join(' · ');card.append(eventLine);
+ const eventLine=document.createElement('div');eventLine.className='note';eventLine.textContent=c.events.map(e=>e.type+' '+(e.earliest!==undefined&&e.earliest<e.time?fmt(e.earliest)+'–':'')+fmt(e.time)+(e.sure?'':' ?')).join(' · ');card.append(eventLine);
  const ts=document.createElement('div');ts.className='times';const inputs={};
  function refresh(){for(const key of ['start','end'])inputs[key].value=c[key].toFixed(1);tag.textContent=(c.end-c.start).toFixed(1)+'s';desc.textContent=fmt(c.start)+' → '+fmt(c.end);stats();updateVoiceInfo(c)}
  function change(key,value){if(busy)return;if(!Number.isFinite(value))return refresh();c[key]=key==='start'?bounded(value,0,Math.max(0,c.end-.1)):bounded(value,Math.min(dur,c.start+.1),dur);refresh();syncPreviewList();}
@@ -472,7 +572,7 @@ $('addClip').onclick=()=>{if(!dur||busy)return;let start=bounded(v.currentTime,0
 function download(name,body,type){const u=URL.createObjectURL(new Blob([body],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
 $('copy').onclick=async()=>{const s=selected().map((c,i)=>'#'+(i+1)+' '+fmt(c.start)+' – '+fmt(c.end)+' | '+label(c)).join('\n');if(!s){$('exportStatus').textContent='Chưa chọn đoạn nào.';return}try{await navigator.clipboard.writeText(s);$('exportStatus').textContent='Đã sao chép.'}catch{window.prompt('Sao chép danh sách:',s)}};
 $('csv').onclick=()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';download('grtc-highlights.csv','\ufeffSTT,Bat_dau_giay,Ket_thuc_giay,Thoi_luong,Loai\n'+selected().map((c,i)=>[i+1,c.start.toFixed(2),c.end.toFixed(2),(c.end-c.start).toFixed(2),q(label(c))].join(',')).join('\n'),'text/csv;charset=utf-8')};
-$('json').onclick=()=>download('grtc-highlights.json',JSON.stringify({version:'0.1',duration:dur,roi,highlights:selected().map(({speech,...c})=>c),audioSettings:settingsNow(),events,scanAudit,scanIssues,raw},null,2),'application/json');
+$('json').onclick=()=>download('grtc-highlights.json',JSON.stringify({version:'0.1.1',duration:dur,roi,highlights:selected().map(({speech,...c})=>c),audioSettings:settingsNow(),events,scanAudit,scanIssues,samples:scanSamples,raw},null,2),'application/json');
 
 function clearOutput(){
  const player=$('outputVideo');player.pause();player.removeAttribute('src');player.load();
