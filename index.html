@@ -2,17 +2,21 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5fb;color:#211e36;font:15px/1.45 system-ui,-apple-system,sans-serif;--p:#6242db;--b:#e5e2ef}button,input,textarea,select{font:inherit;color:inherit;min-width:0}button,.btn,select{cursor:pointer}button,.btn{border:1px solid var(--b);background:white;padding:10px 14px;border-radius:12px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px}button:hover,.btn:hover{border-color:#9984f3}button:active{transform:scale(.98)}button:disabled{opacity:.5}button.primary,.primary{background:var(--p);color:white;border-color:transparent}.soft{color:var(--p);background:#f1edff;border-color:transparent}header,.row,nav,.tools{display:flex;align-items:center;gap:10px}header{background:white;border-bottom:1px solid var(--b);padding:14px max(4%,calc(50% - 565px));position:relative}header strong{font-size:17px;letter-spacing:-.6px}header small{color:#817995}header button{margin-left:auto}svg{flex-shrink:0}main{max-width:1160px;margin:auto;padding:22px 18px 50px}h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:-.7px}h2{font-size:17px}small,.muted{color:#746e89;font-size:13px}.between{justify-content:space-between}.tools{flex-wrap:wrap;margin:0 0 18px}.tools input{flex:1;font-size:23px;letter-spacing:-.5px;font-weight:750;border:none;background:transparent;padding:4px;width:120px}.grid{display:grid;grid-template-columns:minmax(330px, .8fr) 1.2fr;gap:20px;align-items:start}.panel{background:white;padding:18px;border:1px solid var(--b);border-radius:20px;box-shadow:0 5px 24px #30205f05}.screen{background:#242038;border-radius:17px;padding:14px;position:relative;overflow:hidden;color:white}.screen canvas{display:block;width:min(100%,34vh);aspect-ratio:9/16;margin:auto;border-radius:9px;cursor:pointer}.bar{margin-top:12px;font-variant-numeric:tabular-nums;font-size:13px}.bar input{flex:1;accent-color:#b6a3ff;width:50px}.bar button{padding:0;width:42px;min-height:42px;border-radius:50%;background:#fff;color:#241c39}.bar span{white-space:nowrap}.tag{display:inline-block;border-radius:9px;background:#f0edff;color:#6445cd;font-size:12px;padding:5px 9px;font-weight:bold}.belt{display:flex;gap:8px;overflow:auto;padding:10px 0 12px}.belt button{display:block;padding:4px;font-size:12px;flex:none;border:2px solid transparent;background:#f4f3f9;border-radius:11px}.belt .active{border-color:var(--p);background:#efebff;color:var(--p)}.belt canvas{display:block;border-radius:7px;width:73px;height:70px;object-fit:cover;margin-bottom:3px}nav{gap:5px;border-bottom:1px solid var(--b);margin-bottom:16px}nav button{background:none;flex:1;border:none;border-radius:0;font-size:14px;color:#736d88;white-space:nowrap;padding:9px 2px;border-bottom:3px solid transparent}nav .active{border-color:var(--p);color:var(--p)}label:not(.btn){display:block;font-size:13px;font-weight:650;margin:12px 0 6px}textarea,select,input:not([type=range]){width:100%;border:1px solid #dedbe8;border-radius:11px;background:#fcfbff;padding:10px}textarea{resize:vertical;display:block}select{height:46px}input[type=range]{accent-color:var(--p)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.stack>*+*{margin-top:12px}.wrap{flex-wrap:wrap}.row>button.grow,.grow{flex:1}.danger{color:#ad3853}.hint{font-size:13px;color:#635880;background:#f5f2ff;padding:12px;border-radius:12px;margin-top:12px}details{margin-top:14px;font-size:14px}summary{cursor:pointer;font-weight:650}.footer{margin-top:14px;font-size:12px;color:#706886}dialog{width:min(92vw,460px);border:none;border-radius:20px;padding:22px;color:inherit}dialog::backdrop{background:#17122ab5}video{max-width:100%;max-height:43vh;display:block;margin:auto}progress{width:100%;accent-color:var(--p)}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;color:white;background:#28203e;padding:12px 18px;border-radius:14px;z-index:10} [hidden]{display:none!important}a{color:var(--p)}@media(max-width:750px){header{padding:10px 12px;gap:6px}header small{display:none}header strong{font-size:15px}header button{font-size:13px;padding:7px 10px}.grid{display:block}.panel{padding:13px;border-radius:16px}main{padding:10px}.screen{padding:9px}.screen canvas{width:min(100%,24svh)}.tools{gap:5px;margin:0 0 9px}.tools input#title{font-size:18px;padding:6px}.tools button{padding:7px 9px;font-size:13px}.bar{margin-top:7px}.bar button{min-height:37px;width:37px}.belt canvas{width:60px;height:50px}.belt{padding:8px 0}input,textarea,select{font-size:16px}.panel+.panel{margin-top:10px}.row{gap:7px}button,.btn{padding:9px 11px;font-size:14px}.grid>.panel:first-child{padding:8px}.grid>.panel:first-child>.between{padding:0 5px}.footer{text-align:center}}
 .auto .tools,.auto .grid,.auto #export{display:none}#autoPanel{max-width:600px;margin:2vh auto;padding:clamp(16px,4vw,32px)}#autoPanel h1{font-size:clamp(23px,5vw,31px)}#brief{font-size:17px;background:#faf9ff;line-height:1.6}#home{margin-left:auto}#autoPanel summary{margin-bottom:8px}#autoPanel .row{gap:6px}#autoPanel .muted{font-size:13px}#stage{font-weight:600}#out{max-height:92svh;overflow:auto}#slot{margin-bottom:8px}#review textarea{margin:8px 0}#autoPanel #secret{width:100%}.auto .footer{text-align:center}</style></head><body>
-<header><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="23" cy="27" r="17" fill="#ff8738"/><path fill="#43bc87" d="M24 11Q22 0 38 3Q35 13 24 11"/><path d="M9 26C-13 40 21 47 43 22" stroke="#7650e8" stroke-width="3" fill="none"/><path fill="white" d="M18 18L32 26L18 34Z"/><path d="M33 20a4 4 0 0 1 2-8 5 5 0 0 1 10 1 4 4 0 0 1-1 7Z" fill="#f4f0ff" stroke="#7353dd" stroke-width="1.5"/></svg><strong>GRTC Cartoon Studio</strong><small>v0.4.1</small><button class="primary" id="export"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13V2M5 7L10 2L15 7M3 12V17H17V12"/></svg>Xuất video</button><button id="home">✦ Đạo diễn AI</button></header>
+<header><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="23" cy="27" r="17" fill="#ff8738"/><path fill="#43bc87" d="M24 11Q22 0 38 3Q35 13 24 11"/><path d="M9 26C-13 40 21 47 43 22" stroke="#7650e8" stroke-width="3" fill="none"/><path fill="white" d="M18 18L32 26L18 34Z"/><path d="M33 20a4 4 0 0 1 2-8 5 5 0 0 1 10 1 4 4 0 0 1-1 7Z" fill="#f4f0ff" stroke="#7353dd" stroke-width="1.5"/></svg><strong>GRTC Cartoon Studio</strong><small>v0.5.0</small><button class="primary" id="export"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13V2M5 7L10 2L15 7M3 12V17H17V12"/></svg>Xuất video</button><button id="home">✦ Đạo diễn AI</button></header>
 <main><section id="autoPanel" class="panel stack">
-<div class="row between"><span class="tag">GRTC 0.4.1 · ĐẠO DIỄN AI</span><small>9:16 · Full HD</small></div>
+<div class="row between"><span class="tag">GRTC 0.5.0 · ĐẠO DIỄN AI</span><small>9:16 · Full HD</small></div>
 <h1>Hôm nay kể chuyện gì?</h1>
+<label for="lengthMode">Thời lượng mục tiêu</label>
+<select id="lengthMode"><option value="long">Shorts · gần 3 phút (2:50–2:58)</option><option value="short">Clip ngắn · 20–35 giây</option></select>
+<small id="budget"></small><label class="row"><input id="slow" type="checkbox" checked style="width:auto"> Gói miễn phí · cách mỗi lượt giọng 21 giây</label>
+<div id="resumeBox" class="hint" hidden><p id="savedTitle"></p><button id="recover">Mở bản đã lưu trên máy</button> <button id="erase">Xóa bản lưu</button></div>
 <textarea id="brief" maxlength="1600" rows="5" placeholder="Tao đi net cả đêm, sáng về rón rén mở cửa mới nhớ mình sống một mình."></textarea>
 <div class="row wrap"><button class="soft" id="dictate" hidden>● Nói ý tưởng</button><button id="example">Mẫu</button><button id="advanced">Mở bàn dựng</button></div>
 <details id="connect" open><summary>Kết nối Gemini</summary><div id="slot"></div><small role="status" id="keyHint">Chưa nhập khóa.</small><p class="muted">Chỉ nhập khóa trên máy riêng. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Lấy khóa</a> · Không lưu khóa khi tải lại.</p></details>
 <button id="produce" class="primary" style="width:100%;font-size:17px;padding:15px">✦ Tạo phim để duyệt</button>
-<p class="muted">Bấm tạo để gửi ý tưởng, lời diễn và góp ý (nếu có) đến Google. 1 kịch bản và tối đa 12 câu. Khi dịch vụ tạm lỗi, mỗi yêu cầu có thể thử lại 2 lần. Có thể phát sinh phí. Giữ trang mở. Chưa đăng video.</p>
+<p class="muted">Bấm tạo để gửi ý tưởng, lời diễn và góp ý (nếu có) đến Google. Mỗi câu mới dùng một lượt lồng tiếng. Máy lưu bản AI gần nhất kèm giọng, không lưu khóa. Khi dịch vụ tạm lỗi, mỗi yêu cầu có thể thử lại 2 lần. Có thể phát sinh phí. Giữ trang mở. Chưa đăng video.</p>
 <progress id="meter" max="1" value="0" hidden></progress><p id="stage" role="status" class="hint">AI chọn vai, giọng, biểu cảm, góc máy và dựng video. Hai giọng Việt, 5 nhân vật, 4 nền. Khẩu hình ước lượng theo chữ và âm lượng.</p>
-<button id="halt" hidden>Dừng</button>
+<small id="disk" role="status"></small><button id="halt" hidden>Dừng</button>
 <details id="past" hidden><summary>Bản gần nhất</summary><button id="again">Xem lại bản dựng</button></details>
 </section>
 <div class="tools"><input aria-label="Tên tập" id="title" maxlength="70"><button id="undo">↶ Hoàn tác</button><button id="project">Dự án ▾</button></div>
@@ -1660,6 +1664,7 @@ function delayFor(ms,signal){
   if(signal.aborted)cancel();else signal.addEventListener('abort',cancel,{once:true})
  })
 }
+let lastSpeech=0
 async function geminiCall(body,key,signal){
  const speech=body.response_format.type==='audio'
  const target=busy?'result':'stage'
@@ -1670,6 +1675,11 @@ async function geminiCall(body,key,signal){
   const alternate=!serverMode&&!speech&&i===2
   const route=alternate?'models/'+body.model+':generateContent':'interactions'
   const payload=alternate?{contents:[{role:'user',parts:[{text:body.input}]}],generationConfig:{responseMimeType:'application/json',responseJsonSchema:body.response_format.schema}}:body
+  if(speech&&$('slow').checked&&lastSpeech){
+   let remaining=21000-(Date.now()-lastSpeech)
+   if(remaining>0){$(target).textContent=original+' · Chờ '+Math.ceil(remaining/1000)+' giây theo hạn mức.';await delayFor(remaining,signal);$(target).textContent=original}
+  }
+  if(speech)lastSpeech=Date.now()
   const r=await fetch(serverMode?'/api/studio':'https://generativelanguage.googleapis.com/v1beta/'+route,{method:'POST',headers:serverMode?{'Content-Type':'application/json'}:{'Content-Type':'application/json','x-goog-api-key':key},credentials:serverMode?'same-origin':'omit',referrerPolicy:'no-referrer',body:JSON.stringify(payload),signal})
   if(r.ok){
    if(!serverMode&&$('secret').value.trim()===key)$('keyHint').textContent='Google đã phản hồi thành công.'
@@ -1689,6 +1699,15 @@ async function geminiCall(body,key,signal){
    await delayFor(sec*1000,signal);continue
   }
   const err=await r.json().catch(()=>null)
+  if(code===429&&speech){
+   const daily=/perday|per.day|daily|requestsday/i.test(JSON.stringify(err?.error?.details||[]))
+   if(!daily&&i===0&&(!wait||wait<=90)){
+    const sec=Math.max(65,wait||0)
+    $(target).textContent=original+' · HTTP 429 · Thử lại một lần sau '+sec+' giây.'
+    await delayFor(sec*1000,signal);continue
+   }
+   throw Error(daily?'HTTP 429 · Hết lượt lồng tiếng trong ngày. Tiếp tục khi có hạn mức mới.':'HTTP 429 · Kiểm tra hạn mức lồng tiếng trước khi tiếp tục.')
+  }
   const badKey=err?.error?.details?.some?.(x=>x.reason==='API_KEY_INVALID')||/API key not valid/i.test(err?.error?.message||'')
   const detail=badKey?'Google không chấp nhận khóa. Kiểm tra khóa đã sao chép.':transient?'Dịch vụ tạm không khả dụng. Thử lại sau vài phút.':({400:'Google không chấp nhận yêu cầu. Cần kiểm tra định dạng hoặc model.',401:'Google không xác thực được khóa.',402:'Kiểm tra hạn mức thanh toán của dự án.',403:'Google từ chối quyền truy cập. Kiểm tra giới hạn khóa và quyền dùng model.',404:'Model chưa khả dụng với dự án này.',429:'Đã chạm hạn mức hoặc giới hạn tốc độ. Thử lại sau.'})[code]||'Yêu cầu không thành công.'
   throw Error(step+' · '+body.model+' · HTTP '+code+' · '+detail)
@@ -1739,7 +1758,8 @@ if(!track)P.scenes.forEach((s,i)=>{let a=takes.get(sig(s)),at=startOf(i);if(!a||
 if(track&&from<track.duration){let n=ac.createBufferSource();n.buffer=track;connect(n,P.vol);n.start(base,from,Math.min(end,track.duration)-from)}
 P.scenes.forEach((s,i)=>{let t=startOf(i),j=s.sfx;if(!j||t<from-.001||t>=end-.001)return;let at=base+t-from,n=ac.createOscillator(),d=[0,.06,.18,.35,.22][j];n.type=j===1?'square':j===4?'sawtooth':'sine';n.frequency.setValueAtTime([0,840,270,1260,330][j],at);n.frequency.exponentialRampToValueAtTime([0,180,55,1220,46][j],at+d);let g=connect(n,0);g.setValueAtTime(0,at);g.linearRampToValueAtTime(Math.max(.0001,P.noise*(j===1||j===4?.32:1)),at+.006);g.exponentialRampToValueAtTime(.0001,at+d);n.start(at);n.stop(at+d)})
 return base}
-async function run(from,end,target,done){stop();let id=task;try{await context().resume();if(id!==task)return;running=true;$('play').textContent='Ⅱ';draw(from);let base=schedule(from,end,target||ac.destination);function tick(){if(id!==task)return;let t=from+Math.max(0,ac.currentTime-base);draw(Math.min(end-.0001,t));if(printing)$('out').querySelector('progress').value=Math.min(1,t/end);if(t<end)raf=requestAnimationFrame(tick);else{stop();done?.()}}tick()}catch(e){stop();if(printing)abortExport();notify('Không mở được âm thanh. Hãy chạm phát lại.')}}
+async function run(from,end,target,done){stop();let id=task;try{await context().resume();if(id!==task)return;running=true;$('play').textContent='Ⅱ';draw(from);let base=schedule(from,end,target||ac.destination);function tick(){if(id!==task)return;let t=from+Math.max(0,ac.currentTime-base);draw(Math.min(end-.0001,t));if(printing){pr.value=Math.min(1,t/end);if(t>latestTick){watch=Date.now();latestTick=t}
+$('info').textContent='Đang xuất · '+format(t)+' / '+format(Math.round(end))+' · '+Math.round(pr.value*100)+'% · Giữ màn hình sáng.'}if(t<end)raf=requestAnimationFrame(tick);else{stop();done?.()}}tick()}catch(e){stop();if(printing)abortExport();notify('Không mở được âm thanh. Hãy chạm phát lại.')}}
 $('play').onclick=film.onclick=()=>running?stop():run(time>=total()-.01?0:time,total());$('one').onclick=()=>running?stop():run(startOf(index),startOf(index+1))
 for(let k of ['vol','noise'])$(k).oninput=()=>{P[k]=+$(k).value;save()}
 function drop(){stop();track=null;P.sample=false;if(blobURL)URL.revokeObjectURL(blobURL);blobURL='';$('downloadVoice').hidden=true;audioInfo();save()}
@@ -1751,7 +1771,7 @@ $('rec').onclick=async()=>{if(mic){mic.stop();return}stop();let stream;try{strea
 function voices(){let list=window.speechSynthesis?.getVoices().filter(v=>v.lang.startsWith('vi'))||[];$('voices').replaceChildren(new Option('Tiếng Việt mặc định',''));list.forEach(v=>$('voices').add(new Option(v.name,v.voiceURI)))}
 voices();window.speechSynthesis?.addEventListener('voiceschanged',voices)
 $('speak').onclick=()=>{if(!window.speechSynthesis)return notify('Trình duyệt không có giọng đọc');let on=speechSynthesis.speaking;stop();if(on)return;let u=new SpeechSynthesisUtterance(P.scenes.map(s=>s.line).join(' '));u.lang='vi-VN';let v=speechSynthesis.getVoices().find(v=>v.voiceURI===$('voices').value);if(v)u.voice=v;u.onerror=()=>notify('Hãy kiểm tra giọng tiếng Việt trên máy.');speechSynthesis.speak(u)}
-$('prompt').onclick=async()=>{let idea=$('idea').value.trim();if(!idea)return notify('Nhập ý tưởng trước nhé.');let prompt='Viết một tập hoạt hình hài Việt nguyên bản 20–35 giây dựa trên ý tưởng sau '+JSON.stringify(idea)+'. Kể ngôi tôi đời thường, mở bằng hậu quả, giấu đạo cụ đến cảnh lật, chốt tỉnh bơ. Một nhân vật mỗi cảnh, đổi vai nam nữ theo tình huống, chọn role theo người nói và mood theo cảm xúc từng câu, note là chỉ đạo diễn xuất ngắn, giữ đúng vai. Chia 7–12 cảnh, khoảng 4 tiếng/giây. Chỉ trả JSON theo ví dụ '+JSON.stringify({title:'Tên tập',scenes:[shot('Tôi có chuyện này.',1.5)]})+'. line là lời đọc, bubble là chữ hiệu ứng tối đa 24 ký tự, dur tính giây. Trường còn lại là chỉ số từ 0 theo đúng thứ tự '+JSON.stringify(options);try{await navigator.clipboard.writeText(prompt);notify('Đã sao chép. Dán vào ChatGPT hoặc Claude.')}catch{$('raw').value=prompt;$('raw').select();notify('Sao chép phần đã chọn rồi dán vào AI.')}}
+$('prompt').onclick=async()=>{let idea=$('idea').value.trim();if(!idea)return notify('Nhập ý tưởng trước nhé.');let prompt='Viết một tập hoạt hình hài Việt nguyên bản '+(longMode()?'170–178 giây':'20–35 giây')+' dựa trên ý tưởng sau '+JSON.stringify(idea)+'. Kể ngôi tôi đời thường, mở bằng hậu quả, giấu đạo cụ đến cảnh lật, chốt tỉnh bơ. Một nhân vật mỗi cảnh, đổi vai nam nữ theo tình huống, chọn role theo người nói và mood theo cảm xúc từng câu, note là chỉ đạo diễn xuất ngắn, giữ đúng vai. Chia '+(longMode()?'48–60':'7–12')+' cảnh, khoảng 4 tiếng/giây. Chỉ trả JSON theo ví dụ '+JSON.stringify({title:'Tên tập',scenes:[shot('Tôi có chuyện này.',1.5)]})+'. line là lời đọc, bubble là chữ hiệu ứng tối đa 24 ký tự, dur tính giây. Trường còn lại là chỉ số từ 0 theo đúng thứ tự '+JSON.stringify(options);try{await navigator.clipboard.writeText(prompt);notify('Đã sao chép. Dán vào ChatGPT hoặc Claude.')}catch{$('raw').value=prompt;$('raw').select();notify('Sao chép phần đã chọn rồi dán vào AI.')}}
 $('read').onclick=()=>$('raw').value=P.scenes.map(s=>s.line).join('\n')
 async function replace(x,imported=new Map()){if(busy)return notify('Hãy dừng tạo giọng trước.');if(!confirm('Thay cảnh hiện tại và gỡ âm thanh đang dùng?'))return;stop();historyQ=[];drop();takes=imported;P=x;refresh(0);$('files').close();tab('edit');if(P.sample)await sampleAudio()}
 $('build').onclick=()=>{try{let r=$('raw').value.trim().replace(/^`{3}(json)?\s*|\s*`{3}$/gi,'');let x=/^[\[{]/.test(r)?JSON.parse(r):{title:P.title,scenes:r.split('\n').filter(s=>s.trim()).map((line,i)=>shot(line,Math.max(1,words(line).length/4+.3),i%3,i%4))};replace(normalize(x))}catch(e){notify(e instanceof SyntaxError?'JSON chưa hợp lệ. Kiểm tra dấu ngoặc.':e.message)}}
@@ -1760,11 +1780,13 @@ $('savefile').onclick=()=>{let a=document.createElement('a');a.href=URL.createOb
 $('loadfile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text()),x=normalize(data);await replace(x,await unpack(x,data.voices))}catch{notify('Tệp dự án không hợp lệ.');$('files').close()}e.target.value=''}
 $('blank').onclick=()=>replace(normalize([shot('')]))
 $('sample').onclick=()=>replace(demo())
-let mime='',fileOut=null,streams=[],v=$('out').querySelector('video'),pr=$('out').querySelector('progress')
-function cleanup(){stop();printing=false;streams.forEach(s=>s.getTracks().forEach(t=>t.stop()));streams=[];pr.hidden=true;$('close').textContent='Đóng'}
+let guard,watch,latestTick=0;let mime='',fileOut=null,streams=[],v=$('out').querySelector('video'),pr=$('out').querySelector('progress')
+function cleanup(){clearInterval(guard);stop();printing=false;streams.forEach(s=>s.getTracks().forEach(t=>t.stop()));streams=[];pr.hidden=true;$('close').textContent='Đóng'}
 function abortExport(){cancelled=true;if(recorder?.state==='recording')recorder.stop();cleanup();$('info').textContent='Đã hủy xuất. Mở lại cửa sổ để thử lại.'}
 $('export').onclick=()=>{if(busy)return notify('Chờ tạo giọng xong.');if(mic)return notify('Dừng thu giọng trước khi xuất.');stop();v.pause();v.removeAttribute('src');if(outputURL)URL.revokeObjectURL(outputURL);mime=window.MediaRecorder&&film.captureStream&&['video/mp4;codecs=avc1.42E028,mp4a.40.2','video/mp4','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));$('begin').hidden=!mime;v.hidden=$('download').hidden=$('share').hidden=pr.hidden=true;$('info').textContent=mime?mime.split(';')[0].slice(6).toUpperCase()+' · 1080 × 1920 · '+total().toFixed(1)+' giây. '+(track?'Kèm '+voiceName+(track.duration>total()+.08?' (cắt đuôi)':''):summary())+' Giữ màn hình sáng, không đổi tab.':'Máy này chưa hỗ trợ xuất video trực tiếp. Lưu dự án JSON để mở trên trình duyệt khác.';$('out').showModal()}
-$('begin').onclick=async()=>{try{printing=true;cancelled=false;$('begin').hidden=true;$('close').textContent='Hủy';await context().resume();if(cancelled)return;draw(0);let stream=film.captureStream(30),dest=ac.createMediaStreamDestination();streams=[stream,dest.stream];stream.addTrack(dest.stream.getAudioTracks()[0]);let chunks=[],m=recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:12000000,audioBitsPerSecond:160000});m.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};m.onerror=abortExport;m.onstop=()=>{if(m!==recorder||cancelled)return;cleanup();if(!chunks.length){$('info').textContent='Không ghi được dữ liệu. Hãy thử trình duyệt khác.';return}let ext=mime.includes('mp4')?'mp4':'webm';fileOut=new File(chunks, (P.title||'GRTC')+'.'+ext,{type:'video/'+ext});outputURL=URL.createObjectURL(fileOut);v.src=$('download').href=outputURL;v.hidden=$('download').hidden=false;$('download').download=fileOut.name;$('share').hidden=!navigator.canShare?.({files:[fileOut]});$('info').textContent='Đã xuất · '+(fileOut.size/1e6).toFixed(1)+' MB. Xem lại trước khi lưu.';if(reviewing){$('download').hidden=$('share').hidden=true;$('accept').hidden=$('review').hidden=false;$('info').textContent='Bản duyệt · '+P.title;v.play().catch(()=>{})}};pr.hidden=false;pr.value=0;m.start();run(0,total(),dest,()=>{if(m.state==='recording')m.stop()})}catch{abortExport();$('info').textContent='Không ghi được video trên trình duyệt này. Thử mở bằng Safari hoặc Chrome.'}}
+$('begin').onclick=async()=>{try{printing=true;cancelled=false;$('begin').hidden=true;$('close').textContent='Hủy';$('info').textContent='Đang mở bộ ghi hình…';latestTick=0;watch=Date.now()
+guard=setInterval(()=>{if(printing&&Date.now()-watch>20000){abortExport();$('info').textContent='Bộ ghi đứng quá 20 giây. Đã giữ giọng. Đóng rồi thử xuất lại.'}},2000)
+let runId=task;await context().resume();if(runId!==task)return;if(cancelled)return;draw(0);let stream=film.captureStream(30),dest=ac.createMediaStreamDestination();streams=[stream,dest.stream];stream.addTrack(dest.stream.getAudioTracks()[0]);let chunks=[],m=recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:12000000,audioBitsPerSecond:160000});m.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};m.onerror=abortExport;m.onstop=()=>{if(m!==recorder||cancelled)return;cleanup();if(!chunks.length){$('info').textContent='Không ghi được dữ liệu. Hãy thử trình duyệt khác.';return}let ext=mime.includes('mp4')?'mp4':'webm';fileOut=new File(chunks, (P.title||'GRTC')+'.'+ext,{type:'video/'+ext});outputURL=URL.createObjectURL(fileOut);v.src=$('download').href=outputURL;v.hidden=$('download').hidden=false;$('download').download=fileOut.name;$('share').hidden=!navigator.canShare?.({files:[fileOut]});$('info').textContent='Đã xuất · '+(fileOut.size/1e6).toFixed(1)+' MB. Xem lại trước khi lưu.';if(reviewing){$('download').hidden=$('share').hidden=true;$('accept').hidden=$('review').hidden=false;$('info').textContent='Bản duyệt · '+P.title;v.play().catch(()=>{})}};pr.hidden=false;pr.value=0;m.start(2000);run(0,total(),dest,()=>{if(m.state==='recording')m.stop()})}catch{abortExport();$('info').textContent='Không ghi được video trên trình duyệt này. Thử mở bằng Safari hoặc Chrome.'}}
 $('close').onclick=()=>{if(printing)abortExport();v.pause();$('out').close()}
 $('out').oncancel=()=>{if(printing)abortExport();v.pause()}
 $('share').onclick=()=>navigator.share({files:[fileOut]}).catch(()=>{})
@@ -1782,29 +1804,103 @@ $('advanced').onclick=()=>mode(false)
 $('home').onclick=()=>{if(!mic&&!busy&&!printing){stop();mode(true)}else notify('Dừng tác vụ hiện tại trước nhé.')}
 $('example').onclick=()=>{$('brief').value=$('brief').placeholder;draft=null}
 function progressAI(text,n){$('stage').textContent=text;$('meter').value=n}
-function lockAI(on){autoBusy=on;for(let k of ['advanced','brief','produce','example','secret','forget','again','dictate'])$(k).disabled=on;$('meter').hidden=$('halt').hidden=!on}
+function lockAI(on){autoBusy=on;for(let k of ['slow','recover','erase','lengthMode','advanced','brief','produce','example','secret','forget','again','dictate'])$(k).disabled=on;$('meter').hidden=$('halt').hidden=!on}
 $('halt').onclick=()=>aborter?.abort()
+const longMode=()=>$('lengthMode').value==='long'
+function budget(){
+ $('budget').textContent=longMode()?'48–60 câu riêng, tối đa 60 lượt tạo giọng trước khi thử lại. Gói 10 lượt/ngày cần khoảng 5–6 ngày nếu tạo đủ.':'6–10 câu, tối đa 12 lượt tạo giọng trước khi thử lại.'
+}
+budget()
+$('lengthMode').onchange=()=>{budget();$('brief').oninput()}
+const dbReady=new Promise(resolve=>{
+ try{
+  let r=indexedDB.open('grtc-shorts-v1',1)
+  r.onupgradeneeded=()=>r.result.createObjectStore('film')
+  r.onsuccess=()=>resolve(r.result)
+  r.onblocked=r.onerror=()=>resolve(null)
+ }catch{resolve(null)}
+})
+async function dbOp(op,value){
+ let db=await dbReady
+ if(!db)throw Error('Không mở được bộ nhớ máy.')
+ return new Promise((resolve,reject)=>{
+  let tx=db.transaction('film',op==='get'?'readonly':'readwrite'),st=tx.objectStore('film')
+  let r=op==='put'?st.put(value,'last'):st[op]('last')
+  tx.oncomplete=()=>resolve(r.result)
+  tx.onabort=tx.onerror=()=>reject(Error('Lỗi lưu dự án'))
+ })
+}
+function banner(d){
+ $('resumeBox').hidden=!d
+ if(d)$('savedTitle').textContent=d.x.title+' · '+(d.finished?'Đã dựng · '+format(Math.round(sum(d.x.scenes))):d.count+'/'+d.x.scenes.length+' cảnh có giọng')
+}
+async function checkpoint(d,finished=false){
+ let voices=[],seen=new Set(),count=0
+ d.x.scenes.forEach((s,i)=>{let id=sig(s),clip=d.clips.get(id);if(clip){count++;if(!seen.has(id)){voices.push({i,data:clip.data});seen.add(id)}}})
+ let record={token:d.token,x:d.x,voices,finished,count}
+ try{await dbOp('put',record);banner(record);$('disk').textContent='Đã lưu trên máy · '+count+' cảnh có giọng.'}
+ catch{$('disk').textContent='Không lưu được trên máy. Giữ tab mở và tải JSON khi dựng xong.'}
+}
+dbOp('get').then(d=>{if(!autoBusy)banner(d)}).catch(()=>{$('disk').textContent='Không có bộ nhớ lưu tiến trình. Giữ tab mở.'})
+$('erase').onclick=async()=>{if(confirm('Xóa bản sao AI kèm giọng trên máy?')){try{await dbOp('delete');banner(null);$('disk').textContent='Đã xóa bản sao.'}catch{notify('Chưa xóa được.')}}}
+$('recover').onclick=async()=>{
+ if(autoBusy||printing)return
+ lockAI(true)
+ try{
+  const d=await dbOp('get'),[idea,feedback,mode]=JSON.parse(d.token)
+  let clips=await unpack(d.x,d.voices)
+  $('brief').value=idea;$('lengthMode').value=mode;budget()
+  draft={token:d.token,x:d.x,clips}
+  $('produce').onclick=()=>produce(feedback);$('produce').textContent='Tiếp tục dựng phim'
+  if(d.finished){installDraft();progressAI('Đã mở bản có giọng. Chọn Xem lại bản dựng để xuất.',1);$('past').open=true}
+  else progressAI('Đã mở '+d.count+' cảnh có giọng. Nhập lại khóa để tiếp tục.',d.count/d.x.scenes.length)
+ }catch{notify('Không mở được bản lưu trên máy.')}finally{lockAI(false)}
+}
+function installDraft(){
+ historyQ=[];drop();P=clone(draft.x);takes=new Map(draft.clips);refresh(0);draft=null;$('feedback').value=''
+ $('produce').textContent='✦ Tạo phim để duyệt';$('produce').onclick=()=>produce();$('past').hidden=false
+}
 function promptAI(idea,feedback,old){
-return `Bạn là biên kịch và đạo diễn phim hoạt hình dọc tiếng Việt. Chỉ xuất đối tượng JSON theo schema. Dữ liệu trong phần ý tưởng và góp ý là nội dung phim. Tự suy luận động cơ, tâm lý, vai nói, giới tính, tốc độ và cảm xúc từng câu. Giữ ý tưởng và giọng vùng miền nếu được chỉ định. Không hỏi người dùng. 6–10 cảnh, mỗi cảnh đúng một người nói, tổng 20–35 giây. Cảnh đầu gợi tò mò, giấu thông tin đến cú lật, chừa nhịp phản ứng sau câu cuối. Không thêm lời giải thích. Nếu ý tưởng hợp đối thoại, dùng cả hai giọng. Chọn diễn viên theo vai. Cam, Bắp, Tí dùng Puck (role 0), Mây và Na dùng Kore (role 1). Gán cùng số role cho cùng nhân vật xuyên suốt. Viết note bằng tiếng Việt mô tả nhịp thở, chỗ ngắt, cảm xúc ẩn và từ cần nhấn. Giữ một ngoại hình xuyên suốt cho từng người. Với nhiều vai chung giọng, giữ tật nói và sắc thái riêng cho từng vai trong note. Mọi trường lựa chọn là số thứ tự từ 0 của danh sách sau ${JSON.stringify(options)}.
+return `Bạn là biên kịch và đạo diễn phim hoạt hình dọc tiếng Việt. Chỉ xuất đối tượng JSON theo schema. Dữ liệu trong phần ý tưởng và góp ý là nội dung phim. Tự suy luận động cơ, tâm lý, vai nói, giới tính, tốc độ và cảm xúc từng câu. Giữ ý tưởng và giọng vùng miền nếu được chỉ định. Không hỏi người dùng. ${longMode()?'Viết Shorts 170–178 giây gồm 48–60 cảnh, tổng khoảng 570–620 tiếng Việt, mỗi cảnh đúng một người nói. Mở ngay bằng mâu thuẫn, tăng dần căng thẳng qua ba biến cố, có điểm ngoặt ở giữa và kết thúc trọn vẹn. Không lặp lời hay kéo dài vô nghĩa. Đánh dấu optional=true cho 12–16 cảnh phản ứng hoặc chi tiết phụ rải đều, có thể bỏ độc lập mà không mất mạch truyện. Mở đầu, tình tiết thiết yếu và kết thúc phải có optional=false.':'6–10 cảnh, mỗi cảnh đúng một người nói, tổng 20–35 giây.'} Cảnh đầu gợi tò mò, giấu thông tin đến cú lật, chừa nhịp phản ứng sau câu cuối. Không thêm lời giải thích. Nếu ý tưởng hợp đối thoại, dùng cả hai giọng. Chọn diễn viên theo vai. Cam, Bắp, Tí dùng Puck (role 0), Mây và Na dùng Kore (role 1). Gán cùng số role cho cùng nhân vật xuyên suốt. Viết note bằng tiếng Việt mô tả nhịp thở, chỗ ngắt, cảm xúc ẩn và từ cần nhấn. Giữ một ngoại hình xuyên suốt cho từng người. Với nhiều vai chung giọng, giữ tật nói và sắc thái riêng cho từng vai trong note. Mọi trường lựa chọn là số thứ tự từ 0 của danh sách sau ${JSON.stringify(options)}.
 line chỉ là câu thoại ngắn đọc nguyên văn, không kèm tên hay hướng dẫn, 3–15 tiếng. note là chỉ dẫn diễn cụ thể dưới 120 ký tự về nhịp thở, từ nhấn, cách hạ giọng; khớp mood, face với dụng ý, kể cả khi nói mỉa. bubble là hiệu ứng chữ 0–16 ký tự, thường để trống. Dùng cắt thẳng chủ yếu, đổi camera theo nhịp, hạn chế sfx. Chọn bối cảnh sát nhất có sẵn và đạo cụ đúng lúc. Không lạm dụng phích điện vì sẽ tắt đèn. Giữ cảnh và lời không cần sửa khi nhận góp ý.\n${JSON.stringify({idea,feedback,old})}`}
 async function direct(idea,key,feedback,old,signal){
 let props={line:{type:'string'},note:{type:'string'},bubble:{type:'string'}}
 for(let [k,a] of Object.entries(options))props[k]={type:'integer',minimum:0,maximum:a.length-1}
-let schema={type:'object',properties:{title:{type:'string'},scenes:{type:'array',minItems:3,maxItems:12,items:{type:'object',properties:props,required:Object.keys(props)}}},required:['title','scenes']}
+if(longMode())props.optional={type:'boolean'}
+let schema={type:'object',properties:{title:{type:'string'},scenes:{type:'array',minItems:longMode()?48:3,maxItems:longMode()?60:12,items:{type:'object',properties:props,required:Object.keys(props)}}},required:['title','scenes']}
 let body={model:'gemini-3.5-flash',store:false,input:promptAI(idea,feedback,old),response_format:{type:'text',mime_type:'application/json',schema}}
 let data=await geminiCall(body,key,signal),raw=data.output_text||data.steps?.filter(x=>x.type==='model_output').flatMap(x=>x.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('')
 if(!raw)throw Error('Chưa nhận được kịch bản từ Gemini.')
 let plan;try{plan=JSON.parse(JSONRepair.jsonrepair(raw))}catch{throw Error('Kịch bản trả về không đọc được. Thử tạo lại.')}
-if(!Array.isArray(plan.scenes)||plan.scenes.length<3||plan.scenes.length>12||plan.scenes.some(s=>!s?.line?.trim()||s.line.length>180||!s.note?.trim()||Object.entries(options).some(([k,a])=>!Number.isInteger(s[k])||!a[s[k]])))throw Error('Thiếu chỉ dẫn cảnh. Thử tạo lại.')
-let x=normalize({title:plan.title,scenes:plan.scenes});const cast=new Map();for(let s of x.scenes){
+if(!Array.isArray(plan.scenes)||plan.scenes.length<(longMode()?48:3)||plan.scenes.length>(longMode()?60:12)||plan.scenes.some(s=>!s?.line?.trim()||s.line.length>180||!s.note?.trim()||Object.entries(options).some(([k,a])=>!Number.isInteger(s[k])||!a[s[k]])))throw Error('Thiếu chỉ dẫn cảnh. Thử tạo lại.')
+let x=normalize({title:plan.title,scenes:plan.scenes});const cast=new Map();for(let [i,s] of x.scenes.entries()){
+if(longMode()&&i>0&&i<x.scenes.length-3&&plan.scenes[i].optional===true)s.optional=true
 if(!cast.has(s.who))cast.set(s.who,s.role)
 s.role=cast.get(s.who)
 }return x
 }
+function fitShort(a){
+ // Only drop complete optional beats. Never cut speech or change playback speed.
+ while(sum(a)>178){
+  let choices=a.filter(v=>v.optional)
+  if(!choices.length)break
+  let excess=sum(a)-178
+  let drop=choices.filter(v=>v.dur>=excess).sort((u,v)=>u.dur-v.dur)[0]||choices.sort((u,v)=>v.dur-u.dur)[0]
+  a.splice(a.indexOf(drop),1)
+ }
+ // Short reaction holds after lines, bounded to avoid padding.
+ let ticks=Math.max(0,Math.floor((175-sum(a))*10))
+ for(let pass=0;pass<4&&ticks;pass++)for(let v of a){
+  if(!ticks)break
+  if(v.dur<29.9){v.dur=Math.round((v.dur+.1)*10)/10;ticks--}
+ }
+}
 function exportAuto(){
 automatic=true;reviewing=true;approved=false;$('accept').hidden=true;$('review').hidden=true;$('past').hidden=false
 $('export').click()
-if(mime){$('info').textContent='Đang ghép hình, tiếng và phụ đề. Giữ màn hình sáng.';$('begin').click()}
+if(mime){
+ $('info').textContent=P.title+' · '+format(Math.round(total()))+' · '+P.scenes.length+' cảnh. '+(total()>178?'Có thể vượt 3 phút. Đóng và rút gọn trong bàn dựng trước khi đăng Shorts. ':longMode()&&total()<170?'Bản này ngắn hơn mục tiêu để giữ nhịp thoại. ':'')+'Bấm Bắt đầu để xuất Full HD. Giữ màn hình sáng và không đổi tab.'
+}
 else{$('info').textContent='Đã dựng xong nhưng máy không ghi video được. Mở bàn dựng để phát thử hoặc tải JSON kèm giọng.'}
 }
 async function produce(feedback=''){
@@ -1815,19 +1911,31 @@ if(!api){$('connect').open=true;$('secret').focus();return progressAI('Cần kh�
 stop();lockAI(true);aborter=new AbortController();let signal=aborter.signal
 try{
 await context().resume()
-let token=JSON.stringify([idea,feedback]);if(draft?.token!==token){
+let token=JSON.stringify([idea,feedback,$('lengthMode').value]);if(draft?.token!==token){
+if(!$('resumeBox').hidden&&!feedback&&!confirm('Kịch bản mới sẽ thay bản sao AI trên máy khi bắt đầu lồng tiếng. Tiếp tục?'))return
 progressAI('Đang viết thoại, phân vai và chọn cách diễn…',.06)
 let old=feedback?P.scenes:null,x=await direct(idea,api,feedback,old,signal)
 draft={token,x,clips:new Map(feedback?takes:[])}
+await checkpoint(draft)
 }
 let {x,clips}=draft
-for(let [i,s] of x.scenes.entries()){
+for(let i=0;i<x.scenes.length;i++){
 signal.throwIfAborted()
+let s=x.scenes[i]
+if(longMode()&&s.optional&&!clips.has(sig(s))&&i>=8){
+ let prev=x.scenes.slice(0,i),left=x.scenes.slice(i+1)
+ let pace=sum(prev)/prev.reduce((n,v)=>n+words(v.line).length,0)
+ if(sum(prev)+pace*left.filter(v=>!v.optional).reduce((n,v)=>n+words(v.line).length,0)>175){x.scenes.splice(i--,1);continue}
+}
 progressAI('Cảnh '+(i+1)+'/'+x.scenes.length+' · '+options.who[s.who]+' · '+options.mood[s.mood],.15+.8*i/x.scenes.length)
 let id=sig(s);if(!clips.has(id))clips.set(id,await requestVoice(s,api,signal))
-s.dur=Math.ceil((clips.get(id).buffer.duration+(i===x.scenes.length-1?.65:.1))*10)/10
+s.dur=Math.min(30,Math.max(.6,Math.ceil((clips.get(id).buffer.duration+(i===x.scenes.length-1?.65:.1))*10)/10))
+await checkpoint(draft)
 }
-signal.throwIfAborted();historyQ=[];drop();P=clone(x);takes=new Map(clips);refresh(0);draft=null;$('feedback').value='';progressAI('Đã dựng “'+P.title+'”. Xem lại và duyệt khi ưng ý.',1);exportAuto()
+signal.throwIfAborted()
+if(longMode())fitShort(x.scenes)
+await checkpoint(draft,true)
+installDraft();progressAI('Đã dựng “'+P.title+'” · '+format(Math.round(total()))+'.',1);exportAuto()
 }catch(e){let partial=draft?' Đã giữ các câu tạo xong trong tab này. Bấm tiếp tục để thử lại.':'';progressAI((signal.aborted?'Đã dừng.':e instanceof TypeError?'Không kết nối được dịch vụ. Kiểm tra kết nối mạng.':e.message)+partial,0);if(draft){$('produce').textContent='Tiếp tục dựng phim';$('produce').onclick=()=>produce(feedback)}}
 finally{lockAI(false);if(!draft){$('produce').textContent='✦ Tạo phim để duyệt';$('produce').onclick=()=>produce()}}}
 $('produce').onclick=()=>produce()
