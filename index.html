@@ -2,9 +2,9 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5fb;color:#211e36;font:15px/1.45 system-ui,-apple-system,sans-serif;--p:#6242db;--b:#e5e2ef}button,input,textarea,select{font:inherit;color:inherit;min-width:0}button,.btn,select{cursor:pointer}button,.btn{border:1px solid var(--b);background:white;padding:10px 14px;border-radius:12px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px}button:hover,.btn:hover{border-color:#9984f3}button:active{transform:scale(.98)}button:disabled{opacity:.5}button.primary,.primary{background:var(--p);color:white;border-color:transparent}.soft{color:var(--p);background:#f1edff;border-color:transparent}header,.row,nav,.tools{display:flex;align-items:center;gap:10px}header{background:white;border-bottom:1px solid var(--b);padding:14px max(4%,calc(50% - 565px));position:relative}header strong{font-size:17px;letter-spacing:-.6px}header small{color:#817995}header button{margin-left:auto}svg{flex-shrink:0}main{max-width:1160px;margin:auto;padding:22px 18px 50px}h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:-.7px}h2{font-size:17px}small,.muted{color:#746e89;font-size:13px}.between{justify-content:space-between}.tools{flex-wrap:wrap;margin:0 0 18px}.tools input{flex:1;font-size:23px;letter-spacing:-.5px;font-weight:750;border:none;background:transparent;padding:4px;width:120px}.grid{display:grid;grid-template-columns:minmax(330px, .8fr) 1.2fr;gap:20px;align-items:start}.panel{background:white;padding:18px;border:1px solid var(--b);border-radius:20px;box-shadow:0 5px 24px #30205f05}.screen{background:#242038;border-radius:17px;padding:14px;position:relative;overflow:hidden;color:white}.screen canvas{display:block;width:min(100%,34vh);aspect-ratio:9/16;margin:auto;border-radius:9px;cursor:pointer}.bar{margin-top:12px;font-variant-numeric:tabular-nums;font-size:13px}.bar input{flex:1;accent-color:#b6a3ff;width:50px}.bar button{padding:0;width:42px;min-height:42px;border-radius:50%;background:#fff;color:#241c39}.bar span{white-space:nowrap}.tag{display:inline-block;border-radius:9px;background:#f0edff;color:#6445cd;font-size:12px;padding:5px 9px;font-weight:bold}.belt{display:flex;gap:8px;overflow:auto;padding:10px 0 12px}.belt button{display:block;padding:4px;font-size:12px;flex:none;border:2px solid transparent;background:#f4f3f9;border-radius:11px}.belt .active{border-color:var(--p);background:#efebff;color:var(--p)}.belt canvas{display:block;border-radius:7px;width:73px;height:70px;object-fit:cover;margin-bottom:3px}nav{gap:5px;border-bottom:1px solid var(--b);margin-bottom:16px}nav button{background:none;flex:1;border:none;border-radius:0;font-size:14px;color:#736d88;white-space:nowrap;padding:9px 2px;border-bottom:3px solid transparent}nav .active{border-color:var(--p);color:var(--p)}label:not(.btn){display:block;font-size:13px;font-weight:650;margin:12px 0 6px}textarea,select,input:not([type=range]){width:100%;border:1px solid #dedbe8;border-radius:11px;background:#fcfbff;padding:10px}textarea{resize:vertical;display:block}select{height:46px}input[type=range]{accent-color:var(--p)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.stack>*+*{margin-top:12px}.wrap{flex-wrap:wrap}.row>button.grow,.grow{flex:1}.danger{color:#ad3853}.hint{font-size:13px;color:#635880;background:#f5f2ff;padding:12px;border-radius:12px;margin-top:12px}details{margin-top:14px;font-size:14px}summary{cursor:pointer;font-weight:650}.footer{margin-top:14px;font-size:12px;color:#706886}dialog{width:min(92vw,460px);border:none;border-radius:20px;padding:22px;color:inherit}dialog::backdrop{background:#17122ab5}video{max-width:100%;max-height:43vh;display:block;margin:auto}progress{width:100%;accent-color:var(--p)}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;color:white;background:#28203e;padding:12px 18px;border-radius:14px;z-index:10} [hidden]{display:none!important}a{color:var(--p)}@media(max-width:750px){header{padding:10px 12px;gap:6px}header small{display:none}header strong{font-size:15px}header button{font-size:13px;padding:7px 10px}.grid{display:block}.panel{padding:13px;border-radius:16px}main{padding:10px}.screen{padding:9px}.screen canvas{width:min(100%,24svh)}.tools{gap:5px;margin:0 0 9px}.tools input#title{font-size:18px;padding:6px}.tools button{padding:7px 9px;font-size:13px}.bar{margin-top:7px}.bar button{min-height:37px;width:37px}.belt canvas{width:60px;height:50px}.belt{padding:8px 0}input,textarea,select{font-size:16px}.panel+.panel{margin-top:10px}.row{gap:7px}button,.btn{padding:9px 11px;font-size:14px}.grid>.panel:first-child{padding:8px}.grid>.panel:first-child>.between{padding:0 5px}.footer{text-align:center}}
 .auto .tools,.auto .grid,.auto #export{display:none}#autoPanel{max-width:600px;margin:2vh auto;padding:clamp(16px,4vw,32px)}#autoPanel h1{font-size:clamp(23px,5vw,31px)}#brief{font-size:17px;background:#faf9ff;line-height:1.6}#home{margin-left:auto}#autoPanel summary{margin-bottom:8px}#autoPanel .row{gap:6px}#autoPanel .muted{font-size:13px}#stage{font-weight:600}#out{max-height:92svh;overflow:auto}#slot{margin-bottom:8px}#review textarea{margin:8px 0}#autoPanel #secret{width:100%}.auto .footer{text-align:center}</style></head><body>
-<header><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="23" cy="27" r="17" fill="#ff8738"/><path fill="#43bc87" d="M24 11Q22 0 38 3Q35 13 24 11"/><path d="M9 26C-13 40 21 47 43 22" stroke="#7650e8" stroke-width="3" fill="none"/><path fill="white" d="M18 18L32 26L18 34Z"/><path d="M33 20a4 4 0 0 1 2-8 5 5 0 0 1 10 1 4 4 0 0 1-1 7Z" fill="#f4f0ff" stroke="#7353dd" stroke-width="1.5"/></svg><strong>GRTC Cartoon Studio</strong><small>v0.5.0</small><button class="primary" id="export"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13V2M5 7L10 2L15 7M3 12V17H17V12"/></svg>Xuất video</button><button id="home">✦ Đạo diễn AI</button></header>
+<header><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="23" cy="27" r="17" fill="#ff8738"/><path fill="#43bc87" d="M24 11Q22 0 38 3Q35 13 24 11"/><path d="M9 26C-13 40 21 47 43 22" stroke="#7650e8" stroke-width="3" fill="none"/><path fill="white" d="M18 18L32 26L18 34Z"/><path d="M33 20a4 4 0 0 1 2-8 5 5 0 0 1 10 1 4 4 0 0 1-1 7Z" fill="#f4f0ff" stroke="#7353dd" stroke-width="1.5"/></svg><strong>GRTC Cartoon Studio</strong><small>v0.6.0</small><button class="primary" id="export"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13V2M5 7L10 2L15 7M3 12V17H17V12"/></svg>Xuất video</button><button id="home">✦ Đạo diễn AI</button></header>
 <main><section id="autoPanel" class="panel stack">
-<div class="row between"><span class="tag">GRTC 0.5.0 · ĐẠO DIỄN AI</span><small>9:16 · Full HD</small></div>
+<div class="row between"><span class="tag">GRTC 0.6.0 · ĐẠO DIỄN AI</span><small>9:16 · Full HD</small></div>
 <h1>Hôm nay kể chuyện gì?</h1>
 <label for="lengthMode">Thời lượng mục tiêu</label>
 <select id="lengthMode"><option value="long">Shorts · gần 3 phút (2:50–2:58)</option><option value="short">Clip ngắn · 20–35 giây</option></select>
@@ -12,10 +12,16 @@
 <div id="resumeBox" class="hint" hidden><p id="savedTitle"></p><button id="recover">Mở bản đã lưu trên máy</button> <button id="erase">Xóa bản lưu</button></div>
 <textarea id="brief" maxlength="1600" rows="5" placeholder="Tao đi net cả đêm, sáng về rón rén mở cửa mới nhớ mình sống một mình."></textarea>
 <div class="row wrap"><button class="soft" id="dictate" hidden>● Nói ý tưởng</button><button id="example">Mẫu</button><button id="advanced">Mở bàn dựng</button></div>
+<details id="tour"><summary>Xem thử 9 cảnh miễn phí</summary>
+<p class="muted">Hoạt hình mẫu không tiếng · Không dùng API. Bản đang dựng vẫn được giữ nguyên.</p>
+<canvas id="storyView" aria-label="Xem thử các cảnh hoạt hình" width="540" height="960" style="width:min(100%,31vh);display:block;margin:8px auto;border-radius:14px"></canvas>
+<div id="tourName" style="text-align:center;font-weight:700"></div>
+<div class="row wrap" style="justify-content:center;margin:10px 0"><button id="backScene">‹ Trước</button><button id="pauseScene" class="soft">Tạm dừng</button><button id="nextScene">Sau ›</button></div>
+<button id="storyIdea" class="soft" style="width:100%">Dùng ý tưởng mẫu</button></details>
 <details id="connect" open><summary>Kết nối Gemini</summary><div id="slot"></div><small role="status" id="keyHint">Chưa nhập khóa.</small><p class="muted">Chỉ nhập khóa trên máy riêng. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Lấy khóa</a> · Không lưu khóa khi tải lại.</p></details>
 <button id="produce" class="primary" style="width:100%;font-size:17px;padding:15px">✦ Tạo phim để duyệt</button>
 <p class="muted">Bấm tạo để gửi ý tưởng, lời diễn và góp ý (nếu có) đến Google. Mỗi câu mới dùng một lượt lồng tiếng. Máy lưu bản AI gần nhất kèm giọng, không lưu khóa. Khi dịch vụ tạm lỗi, mỗi yêu cầu có thể thử lại 2 lần. Có thể phát sinh phí. Giữ trang mở. Chưa đăng video.</p>
-<progress id="meter" max="1" value="0" hidden></progress><p id="stage" role="status" class="hint">AI chọn vai, giọng, biểu cảm, góc máy và dựng video. Hai giọng Việt, 5 nhân vật, 4 nền. Khẩu hình ước lượng theo chữ và âm lượng.</p>
+<progress id="meter" max="1" value="0" hidden></progress><p id="stage" role="status" class="hint">AI chọn vai, giọng, biểu cảm, góc máy và dựng video. Hai giọng Việt, 5 nhân vật, 13 bối cảnh. Khẩu hình ước lượng theo chữ và âm lượng.</p>
 <small id="disk" role="status"></small><button id="halt" hidden>Dừng</button>
 <details id="past" hidden><summary>Bản gần nhất</summary><button id="again">Xem lại bản dựng</button></details>
 </section>
@@ -1498,7 +1504,7 @@ THE SOFTWARE.
 </script><script>
 'use strict'
 const $=id=>document.getElementById(id),film=$('film'),ctx=film.getContext('2d'),tau=2*Math.PI,ink='#221731',cream='#ffdeb0',paper='#fff6e3'
-const options={role:['Nam · Puck','Nữ · Kore'],mood:['Tự nhiên','Cà khịa','Vui vẻ','Hoảng hốt','Cáu gắt','Nghẹn ngào','Thì thầm','Ngạc nhiên','Tỉnh bơ'],who:['Cam','Mây','Bắp','Na','Tí'],face:['Bình thản','Tự tin','Hoảng hốt','Bực mình','Khóc','Cười','Ngơ ngác','Buồn ngủ'],place:['Quán net','Phòng ngủ','Vỉa hè','Tia truyện tranh'],camera:['Trung cảnh','Cận mặt','Toàn cảnh','Tiến gần'],fx:['Cắt thẳng','Rung','Chớp sáng','Bật nảy','Trượt vào'],prop:['Không','Phích điện','Điện thoại','Ly trà sữa','Bàn phím','Chậu cây'],sfx:['Không','Cạch','Bụp','Ting','Rẹt']}
+const options={role:['Nam · Puck','Nữ · Kore'],mood:['Tự nhiên','Cà khịa','Vui vẻ','Hoảng hốt','Cáu gắt','Nghẹn ngào','Thì thầm','Ngạc nhiên','Tỉnh bơ'],who:['Cam','Mây','Bắp','Na','Tí'],face:['Bình thản','Tự tin','Hoảng hốt','Bực mình','Khóc','Cười','Ngơ ngác','Buồn ngủ'],place:['Quán net','Phòng ngủ','Vỉa hè','Tia truyện tranh','Net · Dãy máy','Net · Hát, cả quán nhăn mặt','Lớp · Ngồi tại bàn','Lớp · Đứng học','Lớp · Tựa bục giảng','WC trường · Rửa mặt','Gọi nhau đêm khuya','Nhà thờ Đức Bà · 9 giờ','Hai thành phố · 100 km'],camera:['Trung cảnh','Cận mặt','Toàn cảnh','Tiến gần'],fx:['Cắt thẳng','Rung','Chớp sáng','Bật nảy','Trượt vào'],prop:['Không','Phích điện','Điện thoại','Ly trà sữa','Bàn phím','Chậu cây'],sfx:['Không','Cạch','Bụp','Ting','Rẹt']}
 const shot=(line,dur=2.5,face=0,camera=0,fx=0,prop=0,sfx=0,bubble='')=>({line,dur,role:0,mood:[0,1,3,4,5,2,7,8][face],note:"",who:0,face,place:0,camera,fx,prop,sfx,bubble})
 const demo=()=>({title:'Ổ điện định mệnh',subs:true,vol:1,noise:.24,sample:true,scenes:[shot('Tôi chỉ tắt máy tôi.',1.65,1,1),shot('Thế mà cả quán net đòi đập tôi.',2.55,2,0,1,0,2,'ỦA?!'),{...shot('Ông làm gì đấy?',1.4,3,0,0,4,1),who:3,role:1},shot('Máy đơ, tôi rút điện khởi động lại.',2,0,3),shot('Tôi rút nhầm…',2.2,6,1,1,0,4),shot('Ổ tổng.',2.2,4,2,3,1,2,'AI RÚT ĐIỆN?!')]})
 function words(s){return s.trim().split(/\s+/).filter(Boolean)}
@@ -1570,7 +1576,122 @@ function line(a,b,x,y,w,col=ink){c.beginPath();c.moveTo(a,b);c.lineTo(x,y);strok
 function txt(str,x,y,n,col,w=0,max=468){c.font='900 '+n+'px Arial,sans-serif';c.textAlign='center';if(w){c.strokeStyle=ink;c.lineWidth=w;c.strokeText(str,x,y,max)}c.fillStyle=col;c.fillText(str,x,y,max)}
 function local(x,y,fn,z=1,r=0){c.save();c.translate(x,y);c.scale(z,z);c.rotate(r);fn();c.restore()}
 c.save();c.scale(c.canvas.width/540,c.canvas.height/960);c.lineJoin=c.lineCap='round'
-let g=c.createLinearGradient(0,0,0,940);g.addColorStop(0,['#221d4e','#4a387d','#76d7fc','#ffb739'][b]);g.addColorStop(1,['#b24590','#ffa884','#ffe8a6','#f46a51'][b]);box(0,0,540,960,0,g)
+const net=b===4||b===5,school=b>=6&&b<=9,nap=school&&f===7
+const wave=Math.sin(3*t),nod=nap?(.5-.5*Math.cos(3.6*t)):0
+function wash(a,z){let grad=c.createLinearGradient(0,0,0,920);grad.addColorStop(0,a);grad.addColorStop(1,z);box(0,0,540,960,0,grad)}
+function clockAt(x,y,r,h,m){
+ oval(x,y,r,r,'#fff7da',5)
+ local(x,y,()=>{for(let i=0;i<12;i++)local(0,0,()=>line(0,5-r,0,9-r,2),1,i*tau/12)
+ line(0,0,Math.sin(h*tau/12)*r*.49,-Math.cos(h*tau/12)*r*.49,5)
+ line(0,0,Math.sin(m*tau/60)*r*.71,-Math.cos(m*tau/60)*r*.71,3);oval(0,0,4,4,'#ff6c45')})
+}
+function extra(x,y,j,z,angry=false,teacher=false){
+ const look=angry?Math.min(1,Math.max(0,(t-.16*j)*2.7)):0
+ const hair=['#37243a','#703938','#263752','#552441'][j%4],top=teacher?'#e6777e':school?'#fffdf1':['#fd7884','#7edcd2','#f5ba53'][j%3]
+ local(x,y,()=>{
+ box(-46,29,92,100,27,top,5)
+ if(school)path('M-25 43L0 65L25 43L19 75L0 66L-20 75Z','#acdcf4',3)
+ if(teacher){line(30,65,70,33,17,top);oval(70,33,10,10,'#ffcca3',3);line(70,33,119,-49+wave*7,4)}
+ local(look*(270-x)*.065,Math.sin(2*t+j)*2,()=>{
+ oval(0,0,58,55,'#ffd3a8',5)
+ path(j%2?'M-56 3Q-77 -65 0 -60Q76 -60 56 6L35 -23L23 -8L1 -30L-37 -15Z':'M-58 3Q-70 -49 -25 -52L-34 -70L9 -57Q65 -64 58 5L25 -26Q8 -10 -30 -15L-48 7Z',hair,5)
+ for(let q of [-1,1]){
+ let ex=q*21,glance=(x<270?1:-1)*(look*9-3)
+ line(ex-q*10,-5+look*6,ex+q*11,-5-look*6,4)
+ oval(ex+glance,12,4,7,ink)
+ if(teacher)box(ex-18,-1,36,27,9,null,3)
+ if(net)box(q*56-9,-2,18,32,7,top,4)
+ }
+ if(net)path('M-58 5C-69 -87 69 -87 58 5',null,8)
+ if(look>.45){path('M-13 36Q0 20 13 36',null,4);line(31,-30,39,-20,4,'#f8463e');line(32,-19,42,-29,4,'#f8463e')}
+ else line(-8,31,8,31,4)
+ },1,look*(x>270?-.17:.17))
+ },z)
+}
+function monitor(x,y,j){
+ local(x,y,()=>{
+ box(-79,-54,158,104,8,'#141b38',5);box(-71,-46,142,82,3,'#244482')
+ path('M-70 19L-37 -25L-17 -8L0 -28L48 5L71 -15V36H-70Z','#358b99')
+ for(let h=0;h<4;h++)box(-63+h*14,19,10,10,2,['#ee8390','#f3bc51','#6fdcb7','#fff4d3'][h])
+ oval(50,-23,17,17,'#172b4f');line(41,-14,59,-32,3,'#6cf6cf')
+ box(-62,-39,68,5,2,'#1c2344');box(-62,-39,48+12*Math.sin(t+j),5,2,'#74e5ad')
+ oval(0,43,3,2,'#61f5c1');line(0,51,0,70,13);line(-26,70,26,70,6)
+ })
+}
+function desk(x,y,w){
+ box(x-w/2+9,y,21,194,4,'#855349',4);box(x+w/2-30,y,21,194,4,'#855349',4)
+ box(x-w/2,y+14,w,66,5,'#b86946',5);box(x-w/2,y,w,23,6,'#ffbc6b',5)
+ line(x-w/2+9,y+6,x+w/2-10,y+6,4,'#ffdc92')
+}
+if(net){
+ wash('#191938','#853272')
+ for(let i=-3;i<=3;i++)line(270+80*i,0,270+148*i,210,4,'#503f86')
+ for(let y of [60,174,185])line(0,y,540,y,4,y===174?'#ff6fba':'#5fe5ff')
+ box(95,80,350,74,20,'#121530',5);txt('NET  •  24H',270,132,42,'#77ffe4')
+ for(let i=0;i<3;i++)monitor(89+i*181,257,i)
+ box(0,329,540,28,0,'#72549b',5)
+ for(let i=0;i<3;i++){let x=86+i*183;box(x-68,364,136,204,23,'#2a2250',6);extra(x,387,i,.92,b===5)}
+ box(0,457,540,78,0,'#433569',5)
+ for(let x of [86,269,452]){box(x-65,466,130,25,5,ink);for(let i=0;i<10;i++)box(x-60+i*12,472,9,11,2,i%3?'#7385dd':'#53eac1')}
+ box(143,470,254,314,53,'#202240',8);box(151,482,238,276,45,'#545786',5)
+ if(b===5)for(let j=0;j<4;j++){
+ let a=(t*.68+j*.25)%1
+ txt(j%2?'♪':'♫',270+(j%2?-1:1)*(139+32*Math.sin(a*4)),582-a*335,37+12*a,j%2?'#ffda6b':'#98ffeb',5)
+ }
+}else if(b>=6&&b<=8){
+ wash('#ffe9b4','#f2ae73')
+ box(0,394,540,230,0,'#8ec3b0');box(0,617,540,350,0,'#cd865b')
+ for(let i=-3;i<=3;i++)line(270+80*i,617,270+160*i,960,3,'#995e50')
+ box(16,139,508,251,7,'#ac633e',5);box(27,150,486,225,4,'#226357',4)
+ for(let y=180;y<360;y+=34)line(34,y,507,y,1,'#f9ffda25')
+ txt('LỚP 10',270,207,31,'#f5f6ca');txt('a² + b² = c²',172,267,31,'#fcf1cd')
+ path('M339 317V228L466 317Z M339 300H356V317',null,3,'#f9efb4')
+ box(56,369,87,9,3,'#fffada');clockAt(270,81,44,8,Math.floor(t*2)%60)
+ for(let x of [72,468]){line(x,0,x,64,4);box(x-56,58,112,15,6,'#fffced',3)}
+ extra(83,352,1,.85,true,true)
+ if(b!==8){extra(455,410,2,.83);desk(451,487,176);desk(86,453,166)}
+ else{box(0,601,540,30,2,'#ffc987',5)}
+}else if(b===9){
+ wash('#c4f4f2','#55a3ae')
+ for(let i=0;i<10;i++){line(i*68,0,i*68,960,3,'#ffffff99');line(0,i*68,540,i*68,3,'#ffffff99')}
+ box(0,127,540,22,0,'#398697')
+ box(42,77,456,409,23,'#f9fff1',6);box(53,88,434,387,16,'#8bc7dd',4)
+ path('M53 263L220 89H300L53 347ZM170 475L487 137V165L198 475Z','#dffffc8c')
+ box(165,39,210,24,11,'#fffddc',4);box(406,266,102,148,15,'#eff8f0',5);box(432,295,50,64,8,'#62c9c7',4);box(443,406,30,21,5,ink)
+ txt('WC',107,148,32,'#edfaff',4)
+}else if(b===10){
+ wash('#292454','#955889')
+ oval(441,100,48,48,'#ffefb3');oval(422,82,46,46,'#302757')
+ for(let j=0;j<25;j++)oval((j*73)%540,50+j*27,1+j%3,1+j%3,'#ffedbe')
+ box(51,155,438,627,36,'#373466',7);box(67,172,406,580,26,'#5d69ab')
+ box(130,194,280,60,25,'#293267');oval(163,224,8,8,'#57ecc2');txt('Đang gọi…',285,232,24,'white')
+ for(let j=-13;j<=13;j++){let h=4+21*Math.abs(Math.cos(t*6+j*.6));line(270+j*12,605-h,270+j*12,605+h,6,'#79efe2')}
+}else if(b===11){
+ wash('#6fc9fc','#fff2c7');oval(407,134,71,71,'#fff5cd')
+ for(let x of [40,354])for(let i=0;i<3;i++)oval(x+i*52+t*3,202,52,22+i%2*14,'#fffceb')
+ box(0,583,540,386,0,'#f6bc83')
+ path('M98 611V377L270 247L442 377V611Z','#be5740',6)
+ for(let x of [111,429])local(x,0,()=>{
+ box(-56,232,112,382,2,'#d5684b',6)
+ path('M-58 237L0 94L58 237Z','#696d86',5);line(0,73,0,109,4);line(-12,83,12,83,4)
+ for(let y of [255,364,474]){for(let q of [-1,1]){box(q*21-13,y+19,26,59,4,'#4d445a',3);oval(q*21,y+22,13,18,'#4d445a',3)}
+ box(-60,y+82,120,14,2,'#ffdeaa',4)}
+ })
+ for(let x of [210,270,330]){box(x-25,526,50,84,0,'#573748',4);oval(x,528,25,33,'#573748',4)}
+ clockAt(270,356,47,9,0);oval(270,447,34,34,'#ffe2ab',5)
+ for(let i=0;i<8;i++)local(270,447,()=>oval(0,-17,5,11,'#754451'),1,i*tau/8)
+ for(let x of [4,533])for(let j=0;j<4;j++)oval(x,480+j*47,50+j*5,75,'#429576',4)
+ box(103,746,334,64,26,'#fff2d7',5);txt('THỨ BẢY  •  09:00',270,789,28,ink)
+}else if(b===12){
+ wash('#ffeac9','#8fdbc3')
+ for(let i=0;i<12;i++){line(0,i*85,540,i*85+130,10,'#fff8de');line(i*78,0,i*78-300,960,9,'#fff8de')}
+ path('M-10 373Q170 225 271 332T560 232',null,69,'#71c2ec')
+ c.save();c.setLineDash([10,15]);c.lineDashOffset=-t*36;path('M95 394C85 206 470 480 435 196',null,7,'#5b4477');c.restore()
+ for(let [x,y] of [[95,394],[435,196]])local(x,y,()=>{path('M0 0Q-64 -79 0 -86Q64 -79 0 0','#fa6549',5);oval(0,-54,12,12,paper)})
+ box(169,107,202,63,22,paper,5);txt('100 km',270,152,37,ink)
+}
+
+if(b<4){let g=c.createLinearGradient(0,0,0,940);g.addColorStop(0,['#221d4e','#4a387d','#76d7fc','#ffb739'][b]);g.addColorStop(1,['#b24590','#ffa884','#ffe8a6','#f46a51'][b]);box(0,0,540,960,0,g)
 if(b===0){
 for(let i=0;i<5;i++){let x=i*137;line(x,0,270+(x-270)*1.8,170,5,'#7460a6')}
 for(let y of [90,102,230]){line(0,y,540,y,5,y===90?'#fc74c5':'#62e7ef')}
@@ -1585,24 +1706,37 @@ oval(394,128,68,68,'#fff6c1');for(let i=0;i<5;i++){let y=240+(i*71)%140;box(i*12
 box(0,473,540,156,0,'#615973');line(0,577,540,577,6,'#fff5ce')
 }else{for(let i=0;i<18;i++)local(270,416,()=>path('M0 0L-55 -780H55Z','#ffe58c'),1,i*tau/18);for(let i=0;i<15;i++)for(let j=0;j<6;j++)oval(i*40,j*32+754,j+1,j+1,'#eb7156')}
 if(b!==3){box(0,626,540,340,0,['#34234b','#774452','#d99980'][b]);for(let i=-4;i<=4;i++)line(270+i*84,628,270+i*230,960,3,'#ffffff24');for(let y of [676,762,913])line(0,y,540,y,3,'#ffffff22')}
+}
 if(s.prop===1)box(0,0,540,960,0,'#100d32a6')
 let scale=[1.16,1.81,.87,1.02+.47*TWEEN.Easing.Cubic.InOut(p)][s.camera],xx=270,yy=[392,429,343,387][s.camera]
+if(b>=4){
+ let settings={4:[270,536,.84],5:[270,536,.84],6:[270,426,.88],7:[270,353,.87],8:[285,373,.85],9:[301,409,.95],10:[270,402,1],11:[270,527,.52],12:[270,558,.86]}
+ ;[xx,yy,scale]=settings[b]
+ scale*=[1,1.17,.88,1+.13*Math.min(1,p)][s.camera]
+ if(b===6){yy+=nap?48+nod*15:0;scale=Math.min(scale,.94)}
+ if(b===11)scale=Math.min(scale,.54);if(b===8&&nap){xx-=22;yy+=12+nod*18}
+ if(b===9){yy+=nap?36+nod*17:Math.sin(5*t)*9;xx-=20}
+}
 if(s.fx===1)xx+=Math.sin(68*t)*Math.max(0,1-t*3)*20
 if(s.fx===3)scale*=1+.24*Math.exp(-7*t)*Math.sin(18*t)
 if(s.fx===4)xx-=500*(1-TWEEN.Easing.Cubic.Out(Math.min(1,4*t)))
 local(xx,yy,()=>{
 let shirt=['#ff893f','#55dfc8','#ffe067','#f372a4','#9897ff'][k],skin=['#ffdbb6','#fac699','#d99467','#ffe1c7','#ffc999'][k],hair=['#392444','#2a2037','#652f34','#472239','#2c2950'][k]
-oval(0,348,111,17,'#110f2855')
-for(let q of [-1,1]){line(q*29,221,q*34,329,32);line(q*29,221,q*34,329,17,'#47426a');box(q*43-30,316,60,26,12,paper,7)}
+if(!net&&b!==10&&b!==12)oval(0,348,111,17,'#110f2855')
+if(!net&&b!==10)for(let q of [-1,1]){line(q*29,221,q*34,329,32);line(q*29,221,q*34,329,17,'#47426a');box(q*43-30,316,60,26,12,paper,7)}
 if(k===3)box(-117,-92,234,260,80,hair,7)
-box(-74,83,148,165,42,shirt,8);path('M-35 185Q0 204 35 185L28 222H-28Z','#ffffff39',4)
-for(let q of [-1,1]){let x=q*(scared?136:88),y=scared?55+Math.sin(19*t)*5:215;line(q*58,135,x,y,39);line(q*58,135,x,y,25,shirt);oval(x,y,17,20,skin,6)}
-local(0,live?Math.sin(15*t)*2:0,()=>{
+if(school)shirt='#fffdf4'
+box(-74,83,148,165,42,shirt,8);
+if(school){path('M-49 107L0 129L49 107L29 155L0 133L-29 155Z','#b8d7ee',4);line(0,153,0,237,3,'#a4bccf');box(18,166,41,23,4,'#597dbc',3);txt('10A',39,182,13,'white')}path('M-35 185Q0 204 35 185L28 222H-28Z','#ffffff39',4)
+if(b!==6)for(let q of [-1,1]){let x=q*(scared?136:88),y=scared?55+Math.sin(19*t)*5:215;if(school){x=q*84;y=210;if(b===9){x=q*61;y=115+nod*20}}
+if(net){x=q*102;y=219}
+line(q*58,135,x,y,39);line(q*58,135,x,y,25,shirt);oval(x,y,17,20,skin,6)}
+local(nap&&b===8?-28:0,nap?nod*12:live?Math.sin(15*t)*2:0,()=>{
 oval(0,2,121,115,skin,8)
 for(let q of [-1,1])oval(q*118,18,15,21,skin,6)
 path('M-114 -12Q-154 -99 -52 -110L-68 -135L-4 -117Q96 -151 123 -24Q63 -21 36 -68Q8 -28 -79 -27L-97 -5Z',hair,8)
 path('M-83 -72Q-56 -100 -1 -91',null,9,'#ffffff26')
-if(!k){path('M-133 10C-163 -175 161 -175 133 10',null,17);for(let q of [-1,1]){box(q*121-18,-15,36,73,14,'#49dfca',7);line(q*121,8,q*121,36,5,'#fff7d1')}}
+if((!k&&!school&&b!==11&&b!==12)||net){path('M-133 10C-163 -175 161 -175 133 10',null,17);for(let q of [-1,1]){box(q*121-18,-15,36,73,14,'#49dfca',7);line(q*121,8,q*121,36,5,'#fff7d1')}}
 if(k===1){box(-114,-111,225,64,28,'#50dbca',7);box(-37,-64,176,22,10,'#50dbca',6)}
 if(k===4)path('M-118 -44L-101 -153L-43 -117L19 -157L39 -114L107 -142L115 -37Z',hair,7)
 for(let q of [-1,1]){let x=q*45;oval(q*77,47,16,8,'#ee7b7677')
@@ -1613,7 +1747,9 @@ else{if(scared||f===6)oval(x,11,23,28,'white',4);oval(x+(f===6?7:0),12,scared?6:
 if(f===4)box(x-7,31,14,62,7,'#70dafa')
 if(k===2)oval(x,9,33,32,null,6)}
 if(k===2)line(-10,9,10,9,5)
-if(live&&audio){
+if(nap)oval(0,61,9,8+wave*2,'#af3d59',5)
+else if(b===5)oval(0,61,19,11+Math.abs(Math.sin(8*t))*15,'#af3d59',5)
+else if(live&&audio){
 let shape=talkShape(s,p),dims=({A:[19,19],E:[22,10],I:[23,6],O:[13,20],U:[9,13]})[shape]
 if(dims)oval(0,61,dims[0],Math.max(3,dims[1]*Math.min(1,.35+amp*2.7)),'#af3d59',6)
 else line(-13,60,13,60,6)
@@ -1621,8 +1757,29 @@ else line(-13,60,13,60,6)
 else if(!audio&&(live&&Math.sin(26*t)>.05||f===2||f===6))oval(0,61,scared?20:13,live?9+10*Math.abs(Math.sin(14*t)):9,'#af3d59',6)
 else path(f===1||f===5?'M-25 55Q0 80 25 55':scared||f===3?'M-20 68Q0 47 20 68':'M-14 59H14',null,7)
 if(f===2)path('M92 -13Q62 36 93 33Q118 33 92 -13','#64dffc',4)
-},1,f===6?.14:f===1?-.08:0)
+},1,nap?(b===6?-.95:b===8?-.55:b===9?-.36:.14)+.16*nod:b===5?.13*wave:f===6?.14:f===1?-.08:0)
 },scale)
+if(net){
+ path('M0 737H540V960H0Z','#49366c',6);line(0,749,540,749,5,'#45e7d0')
+ box(34,775,356,103,13,ink,5)
+ for(let i=0;i<4;i++)for(let j=0;j<13;j++)box(43+j*26,784+i*23,22,18,4,(i*13+j+Math.floor(t*6))%11?'#706bc6':'#60eed8')
+ oval(452,817,36,54,'#9073e2',6);line(452,778,452,797,6)
+ path('M-6 910L540 885V968H-6Z','#252344',6);line(155,930,378,920,4,'#41bcb7')
+if(b===5){line(441,764,409,617,10);line(409,617,360,605,13);local(356,603,()=>{box(-17,-31,34,75,15,'#c6d0fb',6);for(let y=-18;y<12;y+=10)line(-13,y,12,y,4)},1,-.6)}
+}else if(b===6){
+ desk(270,582,540)
+ path('M118 543Q184 527 271 556Q320 529 422 536L455 590Q341 584 270 602Q230 579 74 594Z','#fff6d5',5);line(271,555,270,596,3)
+ for(let q of [-1,1]){line(270+q*63,yy+103,270+q*132,563,32);line(270+q*63,yy+103,270+q*132,563,21,'#fffdf4');oval(270+q*130,563,34,17,'#ffdbb6',5)}
+}else if(b===8){
+ box(144,529,255,284,5,'#b46141',6);box(159,562,224,231,2,'#d88b4c',4);box(126,508,292,34,6,'#ffcc80',6)
+ path('M271 591L309 606V636L270 661L232 636V606Z','#ffdf91',4)
+}else if(b===9){
+ box(0,592,540,370,0,'#498999',6);oval(267,621,226,55,'#edffff',6);oval(268,621,180,34,'#91cfda',4)
+ path('M101 600V529Q101 510 128 510H184V538',null,31);path('M101 600V529Q101 510 128 510H184V538',null,21,'#b5cfde')
+ line(184,551,184,620,14,'#5ee0ff');for(let j=0;j<7;j++){let u=(t*2+j*.17)%1;oval(184+(j%2?1:-1)*u*58,619-32*Math.sin(u*3.14),5,7,'#e5ffff')}
+}else if(b===10){for(let q of [-1,0,1]){oval(270+q*90,804,30,30,q?'#edeaff':'#ff6570',4);txt(q===0?'☎':q<0?'♪':'…',270+q*90,813,28,ink)}}
+if(nap)for(let j=0;j<3;j++)txt('Z',xx+76+18*j,yy-85-26*j+wave*6,22+5*j,'#fffecb',4)
+
 if(s.prop===1){path('M-10 845Q125 764 221 844T415 822',null,17);local(407,826,()=>{line(33,-12,77,-12,12,'#ffd566');line(33,12,77,12,12,'#ffd566');box(-5,-33,54,66,10,'#ff824e',7)},1,-.5)}
 if(s.prop===2)local(372,546,()=>{box(-46,-85,92,170,12,ink);box(-38,-71,76,131,7,'#7beadb');txt('!',0,20,54,ink)},1,.2)
 if(s.prop===3){line(392,493,435,420,12);box(341,490,96,128,15,'#ffdb8e',7);box(331,479,116,22,10,paper,6);for(let i=0;i<7;i++)oval(356+i*11,589+i%2*12,7,7,ink)}
@@ -1799,12 +1956,12 @@ if(serverMode){
  host.querySelector('a').parentElement.hidden=true
  $('stage').textContent='Phiên riêng tư · Khóa AI nằm trên máy chủ. Nhập ý tưởng để bắt đầu.'
 }
-function mode(auto){document.body.classList.toggle('auto',auto);$('autoPanel').hidden=!auto;$('home').hidden=auto;if(auto)$('slot').append(editBox);else host.insertBefore(editBox,host.querySelector('a').parentElement);window.scrollTo(0,0)}
+function mode(auto){if(!auto)$('tour').open=false;document.body.classList.toggle('auto',auto);$('autoPanel').hidden=!auto;$('home').hidden=auto;if(auto)$('slot').append(editBox);else host.insertBefore(editBox,host.querySelector('a').parentElement);window.scrollTo(0,0)}
 $('advanced').onclick=()=>mode(false)
 $('home').onclick=()=>{if(!mic&&!busy&&!printing){stop();mode(true)}else notify('Dừng tác vụ hiện tại trước nhé.')}
 $('example').onclick=()=>{$('brief').value=$('brief').placeholder;draft=null}
 function progressAI(text,n){$('stage').textContent=text;$('meter').value=n}
-function lockAI(on){autoBusy=on;for(let k of ['slow','recover','erase','lengthMode','advanced','brief','produce','example','secret','forget','again','dictate'])$(k).disabled=on;$('meter').hidden=$('halt').hidden=!on}
+function lockAI(on){autoBusy=on;for(let k of ['storyIdea','slow','recover','erase','lengthMode','advanced','brief','produce','example','secret','forget','again','dictate'])$(k).disabled=on;$('meter').hidden=$('halt').hidden=!on}
 $('halt').onclick=()=>aborter?.abort()
 const longMode=()=>$('lengthMode').value==='long'
 function budget(){
@@ -1861,8 +2018,8 @@ function installDraft(){
  $('produce').textContent='✦ Tạo phim để duyệt';$('produce').onclick=()=>produce();$('past').hidden=false
 }
 function promptAI(idea,feedback,old){
-return `Bạn là biên kịch và đạo diễn phim hoạt hình dọc tiếng Việt. Chỉ xuất đối tượng JSON theo schema. Dữ liệu trong phần ý tưởng và góp ý là nội dung phim. Tự suy luận động cơ, tâm lý, vai nói, giới tính, tốc độ và cảm xúc từng câu. Giữ ý tưởng và giọng vùng miền nếu được chỉ định. Không hỏi người dùng. ${longMode()?'Viết Shorts 170–178 giây gồm 48–60 cảnh, tổng khoảng 570–620 tiếng Việt, mỗi cảnh đúng một người nói. Mở ngay bằng mâu thuẫn, tăng dần căng thẳng qua ba biến cố, có điểm ngoặt ở giữa và kết thúc trọn vẹn. Không lặp lời hay kéo dài vô nghĩa. Đánh dấu optional=true cho 12–16 cảnh phản ứng hoặc chi tiết phụ rải đều, có thể bỏ độc lập mà không mất mạch truyện. Mở đầu, tình tiết thiết yếu và kết thúc phải có optional=false.':'6–10 cảnh, mỗi cảnh đúng một người nói, tổng 20–35 giây.'} Cảnh đầu gợi tò mò, giấu thông tin đến cú lật, chừa nhịp phản ứng sau câu cuối. Không thêm lời giải thích. Nếu ý tưởng hợp đối thoại, dùng cả hai giọng. Chọn diễn viên theo vai. Cam, Bắp, Tí dùng Puck (role 0), Mây và Na dùng Kore (role 1). Gán cùng số role cho cùng nhân vật xuyên suốt. Viết note bằng tiếng Việt mô tả nhịp thở, chỗ ngắt, cảm xúc ẩn và từ cần nhấn. Giữ một ngoại hình xuyên suốt cho từng người. Với nhiều vai chung giọng, giữ tật nói và sắc thái riêng cho từng vai trong note. Mọi trường lựa chọn là số thứ tự từ 0 của danh sách sau ${JSON.stringify(options)}.
-line chỉ là câu thoại ngắn đọc nguyên văn, không kèm tên hay hướng dẫn, 3–15 tiếng. note là chỉ dẫn diễn cụ thể dưới 120 ký tự về nhịp thở, từ nhấn, cách hạ giọng; khớp mood, face với dụng ý, kể cả khi nói mỉa. bubble là hiệu ứng chữ 0–16 ký tự, thường để trống. Dùng cắt thẳng chủ yếu, đổi camera theo nhịp, hạn chế sfx. Chọn bối cảnh sát nhất có sẵn và đạo cụ đúng lúc. Không lạm dụng phích điện vì sẽ tắt đèn. Giữ cảnh và lời không cần sửa khi nhận góp ý.\n${JSON.stringify({idea,feedback,old})}`}
+return `Bạn là biên kịch và đạo diễn phim hoạt hình dọc tiếng Việt. Chỉ xuất đối tượng JSON theo schema. Dữ liệu trong phần ý tưởng và góp ý là nội dung phim. Tự suy luận động cơ, tâm lý, vai nói, giới tính, tốc độ và cảm xúc từng câu. Giữ ý tưởng và giọng vùng miền nếu được chỉ định. Không hỏi người dùng. ${longMode()?'Viết Shorts 170–178 giây gồm 48–60 cảnh, tổng khoảng 570–620 tiếng Việt, mỗi cảnh đúng một người nói. Mở ngay bằng mâu thuẫn, tăng dần căng thẳng qua ba biến cố, có điểm ngoặt ở giữa và kết thúc theo ý tưởng, giữ kết mở khi có. Không lặp lời hay kéo dài vô nghĩa. Đánh dấu optional=true cho 12–16 cảnh phản ứng hoặc chi tiết phụ rải đều, có thể bỏ độc lập mà không mất mạch truyện. Mở đầu, tình tiết thiết yếu và kết thúc phải có optional=false.':'6–10 cảnh, mỗi cảnh đúng một người nói, tổng 20–35 giây.'} Cảnh đầu gợi tò mò, giấu thông tin đến cú lật, chừa nhịp phản ứng sau câu cuối. Không thêm lời giải thích. Nếu ý tưởng hợp đối thoại, dùng cả hai giọng. Chọn diễn viên theo vai. Cam, Bắp, Tí dùng Puck (role 0), Mây và Na dùng Kore (role 1). Gán cùng số role cho cùng nhân vật xuyên suốt. Viết note bằng tiếng Việt mô tả nhịp thở, chỗ ngắt, cảm xúc ẩn và từ cần nhấn. Giữ một ngoại hình xuyên suốt cho từng người. Với nhiều vai chung giọng, giữ tật nói và sắc thái riêng cho từng vai trong note. Mọi trường lựa chọn là số thứ tự từ 0 của danh sách sau ${JSON.stringify(options)}.
+line chỉ là câu thoại ngắn đọc nguyên văn, không kèm tên hay hướng dẫn, 3–15 tiếng. note là chỉ dẫn diễn cụ thể dưới 120 ký tự về nhịp thở, từ nhấn, cách hạ giọng; khớp mood, face với dụng ý, kể cả khi nói mỉa. bubble là hiệu ứng chữ 0–16 ký tự, thường để trống. Dùng cắt thẳng chủ yếu, đổi camera theo nhịp, hạn chế sfx. Chọn đúng bối cảnh theo hành động, kể cả khi người kể chỉ tường thuật. Dãy PC tại quán net dùng place 4. Khi nhân vật hát hoặc khách khó chịu dùng 5. Ngủ gục ở bàn lớp 10 dùng 6, đứng ngủ 7, tựa bục giảng 8, ngủ quên khi rửa mặt trong WC 9. Cả bốn cảnh ngủ cần face 7, kể bằng giọng ngoài hình. Gọi nhau buổi tối 10, hẹn 9 giờ thứ Bảy tại nhà thờ Đức Bà 11, kể cách nhau 100 km dùng 12. Với cảnh 4–12 ưu tiên camera 0, prop 0, bubble rỗng. Với đôi bạn nam nữ, dùng Cam cho nam, Na cho nữ. Nếu câu chuyện có kết mở hoặc còn tiếp, dừng đúng lời hẹn, không tự kể cuộc gặp. Không bỏ các cảnh đặc trưng được yêu cầu (optional=false). Không lạm dụng phích điện vì sẽ tắt đèn. Giữ cảnh và lời không cần sửa khi nhận góp ý.\n${JSON.stringify({idea,feedback,old})}`}
 async function direct(idea,key,feedback,old,signal){
 let props={line:{type:'string'},note:{type:'string'},bubble:{type:'string'}}
 for(let [k,a] of Object.entries(options))props[k]={type:'integer',minimum:0,maximum:a.length-1}
@@ -1895,7 +2052,7 @@ function fitShort(a){
   if(v.dur<29.9){v.dur=Math.round((v.dur+.1)*10)/10;ticks--}
  }
 }
-function exportAuto(){
+function exportAuto(){ $('tour').open=false;
 automatic=true;reviewing=true;approved=false;$('accept').hidden=true;$('review').hidden=true;$('past').hidden=false
 $('export').click()
 if(mime){
@@ -1908,7 +2065,7 @@ if(autoBusy||printing)return
 let idea=$('brief').value.trim(),api=(serverMode?'session':$('secret').value.trim())
 if(!idea){$('brief').focus();return progressAI('Nhập một ý tưởng trước nhé.',0)}
 if(!api){$('connect').open=true;$('secret').focus();return progressAI('Cần khóa Gemini để tạo phim.',0)}
-stop();lockAI(true);aborter=new AbortController();let signal=aborter.signal
+$('tour').open=false;stop();lockAI(true);aborter=new AbortController();let signal=aborter.signal
 try{
 await context().resume()
 let token=JSON.stringify([idea,feedback,$('lengthMode').value]);if(draft?.token!==token){
@@ -1954,6 +2111,32 @@ r.onerror=()=>notify('Không nhận được tiếng. Thử micro trên bàn ph�
 r.onend=()=>{dict=null;$('dictate').textContent='● Nói ý tưởng';$('produce').disabled=autoBusy}
 r.start();$('dictate').textContent='■ Dừng nói';$('produce').disabled=true
 }catch{dict=null;notify('Dùng micro trên bàn phím để nhập ý tưởng.')}}
+}
+const reel=[
+ [12,0,0,'Cách nhau hai thành phố.'],[4,0,1,'Tối nào tôi cũng cắm net.'],[5,0,5,'Tôi vừa cất giọng…'],
+ [6,0,7,'Mắt tôi cứ díp lại.'],[7,0,7,'Đứng cũng chẳng tỉnh.'],[8,0,7,'Cái bục cũng êm ghê.'],[9,0,7,'Ai để nước chảy vậy?'],[10,3,5,'A lô, hẹn gặp sáng mai nhé!'],[11,0,6,'Chín giờ sáng thứ Bảy nhé.']
+].map(([place,who,f,line])=>({...shot(line,3.5,f),place,who}))
+let pos=0,elapsed=0,lastFrame=0,playTour=true,tourFrame
+function showTour(){
+ const scene=reel[pos]
+ paint($('storyView').getContext('2d'),scene,elapsed,true)
+ $('tourName').textContent=(pos+1)+'/9 · '+options.place[scene.place]
+}
+function animateTour(ms){
+ if(!$('tour').open||$('autoPanel').hidden||!playTour)return
+ if(ms-lastFrame>=40){elapsed+=Math.min(.1,(ms-lastFrame)/1000);lastFrame=ms
+ if(elapsed>=3.5){elapsed=0;pos=(pos+1)%reel.length}
+ showTour()}
+ tourFrame=requestAnimationFrame(animateTour)
+}
+function startTour(){cancelAnimationFrame(tourFrame);lastFrame=performance.now();showTour();if(playTour&&$('tour').open)tourFrame=requestAnimationFrame(animateTour)}
+$('tour').ontoggle=()=>{if($('tour').open)startTour();else cancelAnimationFrame(tourFrame)}
+$('pauseScene').onclick=()=>{playTour=!playTour;$('pauseScene').textContent=playTour?'Tạm dừng':'Phát';startTour()}
+for(let [id,delta] of [['backScene',-1],['nextScene',1]])$(id).onclick=()=>{pos=(pos+delta+9)%9;elapsed=.65;startTour()}
+$('storyIdea').onclick=()=>{
+ if($('brief').value.trim()&&!confirm('Thay nội dung ô ý tưởng bằng câu chuyện mẫu?'))return
+ $('brief').value='Kể chuyện vui về một cậu học trò luyện hát ở quán net để thi văn nghệ, khiến cả dãy máy nhăn mặt. Hôm sau cậu ngủ gục trên bàn, đứng ngủ, tựa bục giảng ngủ rồi ngủ quên khi đi rửa mặt. Tối ấy một cô bạn gọi điện báo kết quả cuộc thi. Kết mở.'
+ $('brief').oninput();$('tour').open=false;$('brief').scrollIntoView({block:'center'})
 }
 mode(true)
 
