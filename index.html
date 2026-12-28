@@ -4,7 +4,7 @@
 .auto .tools,.auto .grid,.auto #export{display:none}#autoPanel{max-width:600px;margin:2vh auto;padding:clamp(16px,4vw,32px)}#autoPanel h1{font-size:clamp(23px,5vw,31px)}#brief{font-size:17px;background:#faf9ff;line-height:1.6}#home{margin-left:auto}#autoPanel summary{margin-bottom:8px}#autoPanel .row{gap:6px}#autoPanel .muted{font-size:13px}#stage{font-weight:600}#out{max-height:92svh;overflow:auto}#slot{margin-bottom:8px}#review textarea{margin:8px 0}#autoPanel #secret{width:100%}.auto .footer{text-align:center}</style></head><body>
 <header><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="23" cy="27" r="17" fill="#ff8738"/><path fill="#43bc87" d="M24 11Q22 0 38 3Q35 13 24 11"/><path d="M9 26C-13 40 21 47 43 22" stroke="#7650e8" stroke-width="3" fill="none"/><path fill="white" d="M18 18L32 26L18 34Z"/><path d="M33 20a4 4 0 0 1 2-8 5 5 0 0 1 10 1 4 4 0 0 1-1 7Z" fill="#f4f0ff" stroke="#7353dd" stroke-width="1.5"/></svg><strong>GRTC Cartoon Studio</strong><small>v0.16.0</small><button class="primary" id="export"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13V2M5 7L10 2L15 7M3 12V17H17V12"/></svg>Xuất video</button><button id="home">✦ Đạo diễn AI</button></header>
 <main><section id="autoPanel" class="panel stack">
-<div class="row between"><span class="tag">GRTC 0.16.0 · ĐẠO DIỄN AI</span><small>9:16 · Full HD</small></div>
+<div class="row between"><span class="tag">GRTC 0.17.0 · ĐẠO DIỄN AI</span><small>9:16 · Full HD</small></div>
 <h1>Hôm nay kể chuyện gì?</h1>
 <details id="pasteBox" style="border:1px solid #d8ccff;background:#f3efff;border-radius:16px;padding:15px">
 <summary style="font-size:18px;color:#5735c3;font-weight:750">Dán dự án từ chat</summary>
@@ -28,6 +28,13 @@
 <label class="row" style="font-size:16px;font-weight:750"><input id="serial" type="checkbox" style="width:20px;height:20px;accent-color:#6342de"> Chế độ Series</label>
 <div id="serialPanel" class="stack" hidden>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:8px"><label>Tên series<input id="showName" maxlength="55" placeholder="Chuyện của tôi"></label><label>Tập<input id="episode" type="number" min="1" max="99999" step="1" value="1"></label></div>
+<button class="soft" id="continue17" hidden></button>
+<small id="actors17" style="overflow-wrap:anywhere"></small>
+<label>Trang phục tập này · tùy chọn<input maxlength="350" id="dressNote" placeholder="Để trống để tự chọn theo cảnh"></label>
+<small>Áo thun, đồng phục, sơ mi trắng, váy hoa, hoodie xanh hoặc áo sọc. Ví dụ “Lúc hẹn, bạn nam mặc sơ mi trắng, bạn nữ mặc váy hoa”.</small>
+<details open><summary>Kho tập trên máy</summary><div id="episodes17" class="row wrap" style="margin:10px 0"></div>
+<button id="load17">Nhập bản sao series</button><input id="file17" type="file" accept=".json" hidden>
+<small style="display:block;margin-top:8px" id="status17">Tải JSON từng tập để giữ cảnh và các câu đã thu khi đổi máy. Không kèm khóa API. Máy công cộng có thể xóa dữ liệu khi khởi động lại.</small></details>
 <small id="seriesInfo" style="overflow-wrap:anywhere"></small>
 <small>Kết mở và 3 giây chữ cuối không lời. Khi duyệt, máy nhớ nhân vật và tóm tắt tập mới nhất cho từng tên series. Bấm tạo tập kế sẽ gửi phần ghi nhớ này cho Gemini.</small>
 <div class="row wrap"><button id="seriesDemo" type="button">Xem thử kết tập</button><button id="seriesForget" hidden>Xóa ghi nhớ</button></div>
@@ -309,6 +316,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <section class="panel"><nav><button data-tab="edit">Dựng cảnh</button><button data-tab="voice">Lồng tiếng</button><button data-tab="story">Kịch bản</button></nav>
 <div id="edit"><div class="row between"><h2 id="scene"></h2><div class="row"><button id="prev" aria-label="Đưa cảnh sang trái">←</button><button id="next" aria-label="Đưa cảnh sang phải">→</button><button id="copy">Nhân đôi</button><button class="danger" id="del">Xóa</button></div></div>
 <label for="line">Lời kể và phụ đề</label><textarea id="line" rows="2" maxlength="280"></textarea>
+<label id="person17" for="wear17">Trang phục</label><div class="row wrap"><select style="flex:1;min-width:130px" id="wear17"></select><button id="wearAll">Áp dụng cho vai này cả tập</button></div>
 <button class="soft" id="quick" style="margin-top:10px">Lồng tiếng</button><div class="pair"><div><label for="who">Nhân vật</label><select id="who"></select></div><div><label for="face">Biểu cảm</label><select id="face"></select></div><div><label for="place">Bối cảnh</label><select id="place"></select></div><div><label for="camera">Góc máy</label><select id="camera"></select></div><div><label for="fx">Hiệu ứng vào cảnh</label><select id="fx"></select></div><div><label for="dur">Thời lượng (giây)</label><input id="dur" type="number" min=".6" max="30" step=".1"></div><div><label for="prop">Đạo cụ</label><select id="prop"></select></div><div><label for="sfx">Tiếng động</label><select id="sfx"></select></div></div>
 <label for="bubble">Chữ truyện tranh</label><input id="bubble" maxlength="24" placeholder="Ví dụ  •  CẠCH!"><div class="row wrap" style="margin-top:12px"><button class="soft grow" id="one">▶︎ Xem cảnh này</button><button id="subs">Phụ đề • Bật</button></div><div id="density" class="hint"></div></div>
 <div id="voice" hidden class="stack"><div class="row between"><h2 id="vscene">Thoại từng cảnh</h2><span class="tag" id="ready"></span></div>
@@ -1782,6 +1790,7 @@ THE SOFTWARE.
 </script><script>
 'use strict'
 const $=id=>document.getElementById(id),film=$('film'),ctx=film.getContext('2d'),tau=2*Math.PI,ink='#221731',cream='#ffdeb0',paper='#fff6e3'
+const clothes=['Tự động','Áo thun','Đồng phục','Sơ mi trắng','Váy hoa','Hoodie xanh','Áo sọc']
 const options={role:['Nam · Puck','Nữ · Kore'],mood:['Tự nhiên','Cà khịa','Vui vẻ','Hoảng hốt','Cáu gắt','Nghẹn ngào','Thì thầm','Ngạc nhiên','Tỉnh bơ'],who:['Cam','Mây','Bắp','Na','Tí'],face:['Bình thản','Tự tin','Hoảng hốt','Bực mình','Khóc','Cười','Ngơ ngác','Buồn ngủ'],place:['Quán net','Phòng ngủ','Vỉa hè','Tia truyện tranh','Net · Dãy máy','Net · Hát, cả quán nhăn mặt','Lớp · Ngồi tại bàn','Lớp · Đứng học','Lớp · Tựa bục giảng','WC trường · Rửa mặt','Gọi nhau đêm khuya','Nhà thờ Đức Bà · 9 giờ','Hai thành phố · 100 km'],camera:['Trung cảnh','Cận mặt','Toàn cảnh','Tiến gần'],fx:['Cắt thẳng','Rung','Chớp sáng','Bật nảy','Trượt vào'],prop:['Không','Phích điện','Điện thoại','Ly trà sữa','Bàn phím','Chậu cây'],sfx:['Không','Cạch','Bụp','Ting','Rẹt']}
 const sets=[["Cổng trường", "street", "school", "deciduous-tree", "bicycle"], ["Trạm xe buýt", "street", "bus-stop", "office-building", "bus"], ["Bến xe", "street", "station", "bus", "minibus"], ["Ga tàu", "street", "station", "deciduous-tree", "train"], ["Sân bay", "street", "airplane-departure", "airplane", "luggage"], ["Phố giờ tan tầm", "street", "office-building", "department-store", "taxi"], ["Công trường", "street", "building-construction", "construction", "delivery-truck"], ["Nhà máy", "street", "factory", "factory", "delivery-truck"], ["Bệnh viện", "street", "hospital", "deciduous-tree", "ambulance"], ["Cửa hàng tiện lợi", "street", "convenience-store", "houses", "motor-scooter"], ["Trung tâm mua sắm", "street", "department-store", "office-building", "automobile"], ["Khách sạn", "street", "hotel", "palm-tree", "taxi"], ["Ngân hàng", "street", "bank", "office-building", "automobile"], ["Bưu điện", "street", "post-office", "deciduous-tree", "delivery-truck"], ["Công ty", "street", "office-building", "office-building", "taxi"], ["Sân vận động", "street", "stadium", "deciduous-tree", "bicycle"], ["Nhà thờ", "street", "church", "evergreen-tree", "bicycle"], ["Bảo tàng", "street", "classical-building", "deciduous-tree", "bus"], ["Khu chung cư", "street", "office-building", "houses", "motor-scooter"], ["Đường về nhà", "street", "house-with-garden", "houses", "motor-scooter"], ["Phố khuya", "night", "convenience-store", "office-building", "taxi"], ["Đêm mưa", "night", "houses", "closed-umbrella", "automobile"], ["Trực cấp cứu đêm", "night", "hospital", "hospital", "ambulance"], ["Tăng ca", "night", "factory", "office-building", "delivery-truck"], ["Chuyến xe cuối", "night", "bus-stop", "houses", "bus"], ["Ga đêm", "night", "station", "office-building", "bullet-train"], ["Khu trọ đêm", "night", "houses", "houses", "motor-scooter"], ["Nhà hoang", "night", "derelict-house", "leafless-tree", "bat"], ["Cắm trại đêm", "night", "tent", "evergreen-tree", "fire"], ["Đêm Giáng sinh", "night", "church", "christmas-tree", "snowman"], ["Công viên", "park", "fountain", "deciduous-tree", "dog"], ["Công viên giải trí", "park", "ferris-wheel", "carousel-horse", "balloon"], ["Rạp xiếc", "park", "circus-tent", "ferris-wheel", "balloon"], ["Dã ngoại", "park", "deciduous-tree", "evergreen-tree", "basket"], ["Sân bóng", "park", "stadium", "deciduous-tree", "soccer-ball"], ["Vườn hoa", "park", "tulip", "sunflower", "butterfly"], ["Vườn nhà", "park", "house-with-garden", "deciduous-tree", "cat"], ["Làng quê", "park", "houses", "sheaf-of-rice", "rooster"], ["Nông trại", "park", "house", "sheaf-of-rice", "cow"], ["Rừng thông", "park", "evergreen-tree", "evergreen-tree", "deer"], ["Ven núi", "park", "mountain", "evergreen-tree", "tent"], ["Đỉnh tuyết", "park", "snow-capped-mountain", "evergreen-tree", "snowman"], ["Lâu đài", "park", "castle", "evergreen-tree", "horse"], ["Sa mạc", "park", "cactus", "cactus", "camel"], ["Sở thú", "park", "giraffe", "elephant", "parrot"], ["Bờ biển", "sea", "palm-tree", "sailboat", "crab"], ["Bến tàu", "sea", "lighthouse", "ship", "anchor"], ["Đảo xa", "sea", "palm-tree", "desert-island", "spiral-shell"], ["Bờ sông", "sea", "deciduous-tree", "motor-boat", "duck"], ["Hoàng hôn biển", "sea", "palm-tree", "sailboat", "beach-with-umbrella"], ["Cảng hàng hóa", "sea", "building-construction", "ship", "anchor"], ["Hồ câu cá", "sea", "evergreen-tree", "canoe", "fishing-pole"], ["Phòng khách", "room", "couch-and-lamp", "television", "potted-plant"], ["Phòng trọ", "room", "bed", "electric-plug", "backpack"], ["Góc học bài", "room", "books", "light-bulb", "open-book"], ["Thư viện", "room", "books", "books", "open-book"], ["Văn phòng", "room", "desktop-computer", "printer", "file-folder"], ["Phòng họp", "room", "bar-chart", "briefcase", "laptop"], ["Quầy lễ tân", "room", "bellhop-bell", "telephone", "notebook"], ["Phòng khám", "room", "stethoscope", "pill", "syringe"], ["Phòng bệnh", "room", "bed", "stethoscope", "thermometer"], ["Phòng em bé", "room", "teddy-bear", "baby-bottle", "kite"], ["Phòng tập gym", "room", "flexed-biceps", "running-shoe", "trophy"], ["Tiệm cắt tóc", "room", "barber-pole", "scissors", "mirror"], ["Tiệm hoa", "room", "bouquet", "tulip", "rose"], ["Shop quần áo", "room", "dress", "t-shirt", "jeans"], ["Cửa hàng điện thoại", "room", "mobile-phone", "headphone", "laptop"], ["Cửa hàng game", "room", "video-game", "joystick", "desktop-computer"], ["Phòng thu", "room", "studio-microphone", "headphone", "control-knobs"], ["Phòng karaoke", "room", "microphone", "musical-notes", "speaker-high-volume"], ["Rạp phim", "room", "film-projector", "clapper-board", "popcorn"], ["Tiệc sinh nhật", "room", "balloon", "wrapped-gift", "birthday-cake"], ["Tiệc cưới", "room", "bouquet", "wedding", "ring"], ["Quà Giáng sinh", "room", "christmas-tree", "wrapped-gift", "teddy-bear"], ["Ngày Tết", "room", "red-envelope", "tangerine", "blossom"], ["Nhà bếp", "room", "cooking", "pot-of-food", "kitchen-knife"], ["Bàn cơm gia đình", "room", "cooked-rice", "shallow-pan-of-food", "bowl-with-spoon"], ["Quán cà phê", "room", "hot-beverage", "croissant", "shortcake"], ["Quán trà sữa", "room", "bubble-tea", "cup-with-straw", "cookie"], ["Quán phở", "room", "steaming-bowl", "chopsticks", "leafy-green"], ["Quán pizza", "room", "pizza", "tomato", "cheese-wedge"], ["Tiệm bánh", "room", "bread", "baguette-bread", "croissant"], ["Quán ăn nhanh", "room", "hamburger", "french-fries", "cup-with-straw"], ["Siêu thị", "room", "shopping-cart", "shopping-bags", "canned-food"], ["Chợ trái cây", "room", "watermelon", "banana", "grapes"], ["Chợ cá", "room", "fish", "shrimp", "crab"], ["Gian hàng đồ chơi", "room", "teddy-bear", "kite", "yo-yo"], ["Hiệu sách", "room", "books", "notebook", "pencil"]],items=[["backpack", "Cặp sách"], ["open-book", "Sách mở"], ["books", "Chồng sách"], ["pencil", "Bút chì"], ["notebook", "Vở"], ["memo", "Bài kiểm tra"], ["graduation-cap", "Mũ tốt nghiệp"], ["trophy", "Cúp"], ["soccer-ball", "Bóng đá"], ["badminton", "Cầu lông"], ["basketball", "Bóng rổ"], ["tennis", "Vợt tennis"], ["guitar", "Đàn guitar"], ["microphone", "Mic hát"], ["headphone", "Tai nghe"], ["video-game", "Tay cầm game"], ["joystick", "Cần chơi game"], ["laptop", "Laptop"], ["camera", "Máy ảnh"], ["television", "Tivi"], ["alarm-clock", "Đồng hồ báo thức"], ["hourglass-not-done", "Đồng hồ cát"], ["telephone", "Điện thoại bàn"], ["envelope", "Thư"], ["love-letter", "Thư tình"], ["bouquet", "Bó hoa"], ["rose", "Hoa hồng"], ["ring", "Nhẫn"], ["wrapped-gift", "Hộp quà"], ["teddy-bear", "Gấu bông"], ["balloon", "Bong bóng"], ["birthday-cake", "Bánh sinh nhật"], ["red-envelope", "Lì xì"], ["money-bag", "Túi tiền"], ["credit-card", "Thẻ ngân hàng"], ["receipt", "Hóa đơn"], ["key", "Chìa khóa"], ["shopping-bags", "Túi mua hàng"], ["luggage", "Vali"], ["ticket", "Vé"], ["umbrella", "Ô"], ["light-bulb", "Bóng đèn"], ["flashlight", "Đèn pin"], ["magnifying-glass-tilted-left", "Kính lúp"], ["sunglasses", "Kính râm"], ["glasses", "Kính cận"], ["billed-cap", "Mũ lưỡi trai"], ["running-shoe", "Giày thể thao"], ["dress", "Váy"], ["t-shirt", "Áo thun"], ["lipstick", "Son"], ["handbag", "Túi xách"], ["scissors", "Kéo"], ["hammer", "Búa"], ["wrench", "Cờ lê"], ["broom", "Chổi"], ["bucket", "Xô"], ["soap", "Xà phòng"], ["toothbrush", "Bàn chải"], ["pill", "Thuốc"], ["thermometer", "Nhiệt kế"], ["adhesive-bandage", "Băng cá nhân"], ["stethoscope", "Ống nghe"], ["baby-bottle", "Bình sữa"], ["dog", "Chó"], ["cat", "Mèo"], ["rabbit", "Thỏ"], ["hamster", "Chuột hamster"], ["turtle", "Rùa"], ["frog", "Ếch"], ["parrot", "Vẹt"], ["butterfly", "Bướm"], ["honeybee", "Ong"], ["cockroach", "Gián"], ["mosquito", "Muỗi"], ["fish", "Cá"], ["shrimp", "Tôm"], ["crab", "Cua"], ["hot-beverage", "Cà phê"], ["cup-with-straw", "Nước ngọt"], ["glass-of-milk", "Sữa"], ["teapot", "Ấm trà"], ["cooked-rice", "Cơm"], ["steaming-bowl", "Tô mì"], ["chopsticks", "Đũa"], ["fried-shrimp", "Tôm chiên"], ["cooking", "Trứng chiên"], ["poultry-leg", "Đùi gà"], ["hamburger", "Burger"], ["pizza", "Pizza"], ["french-fries", "Khoai chiên"], ["popcorn", "Bắp rang"], ["baguette-bread", "Bánh mì"], ["sandwich", "Sandwich"], ["doughnut", "Bánh vòng"], ["cookie", "Bánh quy"], ["chocolate-bar", "Sô cô la"], ["shortcake", "Bánh kem"], ["ice-cream", "Kem"], ["lollipop", "Kẹo mút"], ["red-apple", "Táo"], ["banana", "Chuối"], ["watermelon", "Dưa hấu"], ["grapes", "Nho"], ["mango", "Xoài"], ["pineapple", "Dứa"], ["coconut", "Dừa"], ["strawberry", "Dâu"], ["tangerine", "Quýt"], ["avocado", "Bơ"], ["hot-pepper", "Ớt"], ["carrot", "Cà rốt"], ["potato", "Khoai tây"], ["egg", "Trứng"]]
 options.place.push(...sets.map(x=>x[0]))
@@ -2167,9 +2176,26 @@ let shirt=['#ff893f','#55dfc8','#ffe067','#f372a4','#9897ff'][k],skin=['#ffdbb6'
 if(!net&&b!==10&&b!==12)oval(0,348,111,17,'#110f2855')
 if(!net&&b!==10)for(let q of [-1,1]){line(q*29,221,q*34,329,32);line(q*29,221,q*34,329,17,'#47426a');box(q*43-30,316,60,26,12,paper,7)}
 if(k===3)box(-117,-92,234,260,80,hair,7)
-if(school)shirt='#fffdf4'
+const suit=dress17(s,b)
+if(suit===4)shirt='#ed7194'
+if(suit===5)shirt='#5687cd'
+if(suit===6)shirt='#fff1d5'
+if(suit===2||suit===3)shirt='#fffdf4'
 box(-74,83,148,165,42,shirt,8);
-if(school){path('M-49 107L0 129L49 107L29 155L0 133L-29 155Z','#b8d7ee',4);line(0,153,0,237,3,'#a4bccf');box(18,166,41,23,4,'#597dbc',3);txt('10A',39,182,13,'white')}path('M-35 185Q0 204 35 185L28 222H-28Z','#ffffff39',4)
+if(suit===4){
+ path('M-62 180 Q-79 222 -101 265 Q0 301 101 265 Q79 220 62 180Z',shirt,7)
+ line(-62,180,62,180,10,'#fff0bb')
+ for(let [x,y] of [[-36,150],[28,157],[0,212],[-55,235],[49,243]])icon('blossom',x,y,34)
+}else if(suit===5){
+ path('M-62 113Q0 177 62 113L42 99H-42Z','#335896',5)
+ for(let x of [-13,13])line(x,141,x,175,5,paper)
+ path('M-31 194H31L46 224H-46Z','#3f659c',4)
+}else if(suit===6){
+ for(let y of [146,181,216])line(-62,y,62,y,15,'#36558b')
+}else if(suit===3){
+ path('M-49 105L0 123L49 105L30 154L0 125L-30 154Z','#dbebff',4)
+ for(let y of [162,190,218])oval(0,y,4,4,ink)
+}else if(suit===2){path('M-49 107L0 129L49 107L29 155L0 133L-29 155Z','#b8d7ee',4);line(0,153,0,237,3,'#a4bccf');box(18,166,41,23,4,'#597dbc',3);txt('10A',39,182,13,'white')}if(suit===1||suit===2)path('M-35 185Q0 204 35 185L28 222H-28Z','#ffffff39',4)
 if(b!==6)for(let q of [-1,1]){let x=q*(scared?136:88),y=scared?55+Math.sin(19*t)*5:215;if(school){x=q*84;y=210;if(b===9){x=q*61;y=115+nod*20}}
 if(net){x=q*102;y=219}
 line(q*58,135,x,y,39);line(q*58,135,x,y,25,shirt);oval(x,y,17,20,skin,6)}
@@ -2237,7 +2263,7 @@ if(sub&&s.line&&p<1){let a=groups(s.line),n=(audio&&$('cue').checked?speechClock
 c.restore()}
 const key='grtc.cartoon.03',clone=o=>JSON.parse(JSON.stringify(o)),sum=a=>a.reduce((n,s)=>n+s.dur,0)
 function normalize(x){let a=Array.isArray(x)?x:x.scenes;if(!Array.isArray(a)||!a.length||a.length>80)throw Error('Cần 1–80 cảnh.')
-return {...(x.natural===true?{natural:true}:{}),...(x.series&&typeof x.series.name==='string'&&Number.isInteger(x.series.num)&&x.series.num>0?{series:{name:x.series.name.slice(0,55),id:showId(x.series.name),num:x.series.num,cast:String(x.series.cast||'').slice(0,750),recap:String(x.series.recap||'').slice(0,500)}}:{}),title:String(x.title||'Chuyện mới').slice(0,70),sample:x.sample===true,subs:x.subs!==false,vol:Math.max(0,Math.min(1.5,+x.vol||0))|| (x.vol===0?0:1),noise:Number.isFinite(x.noise)?Math.max(0,Math.min(.6,x.noise)):.24,scenes:a.map(o=>{if(typeof o?.line!=='string'||o.line.length>280)throw Error('Mỗi cảnh cần trường line, tối đa 280 ký tự.');let s=shot(o.line,Math.min(30,Math.max(.6,+o.dur||words(o.line).length/4+.4)));if(typeof o.startCue==='string'&&o.startCue.trim())s.startCue=o.startCue.trim().slice(0,90);s.note=String(o.note||'').slice(0,140);s.bubble=String(o.bubble||'').slice(0,24);for(let k in options){let i=typeof o[k]==='number'?o[k]:options[k].indexOf(o[k]);s[k]=Number.isInteger(i)&&options[k][i]?i:0}return s})}}
+return {...(x.natural===true?{natural:true}:{}),...(x.series&&typeof x.series.name==='string'&&Number.isInteger(x.series.num)&&x.series.num>0?{series:{name:x.series.name.slice(0,55),id:showId(x.series.name),num:x.series.num,actors:cleanActors(x.series.actors),wardrobe:String(x.series.wardrobe||'').slice(0,350),cast:String(x.series.cast||'').slice(0,750),recap:String(x.series.recap||'').slice(0,500)}}:{}),title:String(x.title||'Chuyện mới').slice(0,70),sample:x.sample===true,subs:x.subs!==false,vol:Math.max(0,Math.min(1.5,+x.vol||0))|| (x.vol===0?0:1),noise:Number.isFinite(x.noise)?Math.max(0,Math.min(.6,x.noise)):.24,scenes:a.map(o=>{if(typeof o?.line!=='string'||o.line.length>280)throw Error('Mỗi cảnh cần trường line, tối đa 280 ký tự.');let s=shot(o.line,Math.min(30,Math.max(.6,+o.dur||words(o.line).length/4+.4)));if(typeof o.startCue==='string'&&o.startCue.trim())s.startCue=o.startCue.trim().slice(0,90);if(o.actor)s.actor=String(o.actor).slice(0,45);if(o.wear)s.wear=outfit(o.wear);if(o.southern===true)s.southern=true;s.note=String(o.note||'').slice(0,140);s.bubble=String(o.bubble||'').slice(0,24);for(let k in options){let i=typeof o[k]==='number'?o[k]:options[k].indexOf(o[k]);s[k]=Number.isInteger(i)&&options[k][i]?i:0}return s})}}
 let P=demo(),index=0,time=0,historyQ=[],running=false,raf,ac,track=null,blobURL='',mic=null,printing=false,recorder,outputURL='',task=0,sources=[],toastTimer,stamp='',voiceName='',cancelled=false
 try{let stored=localStorage.getItem(key)||localStorage.getItem('grtc.cartoon.01');if(stored)P=normalize(JSON.parse(stored))}catch{}
 let takes=new Map(),busy=false,aborter
@@ -2360,7 +2386,7 @@ else paint(ctx,cur(),time-startOf(index),P.subs);$('clock').textContent=format(t
 function highlight(){Array.from($('belt').children).forEach((e,i)=>e.classList.toggle('active',i===index));let e=$('belt').children[index];if(e)$('belt').scrollLeft=e.offsetLeft-$('belt').firstChild.offsetLeft-75}
 function thumb(i){let el=$('belt').children[i];paint(el.firstChild.getContext('2d'),P.scenes[i],.52,false);el.lastChild.textContent=(i+1)+' · '+P.scenes[i].dur.toFixed(1)+'s'}
 function meta(){voiceUI();$('count').textContent=P.scenes.length+' cảnh'+(P.series?' · Kết 3s':'');$('seek').max=total();$('density').textContent=words(cur().line).length/cur().dur>5?'Lời hơi dày. Thử tăng thời lượng cảnh.':'Kéo thanh bên dưới khung hình để kiểm tra thời điểm đổi chữ.';$('script').textContent=P.scenes.map((s,i)=>(i+1)+'. '+s.line).join('\n');audioInfo()}
-function fields(){$('note').value=cur().note;for(let k of [...Object.keys(options),'line','dur','bubble'])$(k).value=cur()[k];$('scene').textContent='Cảnh '+(index+1);$('prev').disabled=!index;$('next').disabled=index===P.scenes.length-1;$('del').disabled=P.scenes.length===1;meta()}
+function fields(){$('wear17').value=outfit(cur().wear);$('person17').textContent='Trang phục · '+(cur().actor||options.who[cur().who]);$('note').value=cur().note;for(let k of [...Object.keys(options),'line','dur','bubble'])$(k).value=cur()[k];$('scene').textContent='Cảnh '+(index+1);$('prev').disabled=!index;$('next').disabled=index===P.scenes.length-1;$('del').disabled=P.scenes.length===1;meta()}
 function refresh(i=index){index=Math.min(i,P.scenes.length-1);$('title').value=P.title;$('vol').value=P.vol;$('noise').value=P.noise;$('subs').textContent='Phụ đề • '+(P.subs?'Bật':'Tắt');$('belt').replaceChildren();P.scenes.forEach((s,i)=>{let b=document.createElement('button'),a=document.createElement('canvas');a.width=144;a.height=256;b.append(a,document.createElement('span'));b.onclick=()=>{stop();index=i;fields();highlight();draw(startOf(i))};$('belt').append(b);thumb(i)});fields();highlight();draw(startOf(index));save()}
 for(let k in options){options[k].forEach((v,i)=>$(k).add(new Option(v,i)));$(k).onchange=()=>{stop();mark();cur()[k]=+$(k).value;refresh()}}
 for(let k of ['line','bubble','title','note']){$(k).onfocus=()=>{stop();mark()};$(k).oninput=()=>{if(k==='title')P.title=$(k).value;else{cur()[k]=$(k).value;thumb(index);meta();draw(startOf(index)+.05)}save()}}
@@ -2467,7 +2493,7 @@ $('advanced').onclick=()=>mode(false)
 $('home').onclick=()=>{if(!mic&&!busy&&!printing){stop();mode(true)}else notify('Dừng tác vụ hiện tại trước nhé.')}
 $('example').onclick=()=>{$('brief').value=$('brief').placeholder;draft=null}
 function progressAI(text,n){$('stage').textContent=text;$('meter').value=n}
-function lockAI(on){autoBusy=on;for(let k of ['voiceVersion','original15','south','cue','delayScene','trySouth','allSouth','openSouth','testLine','literal','pasteText','pasteLoad','pickFilm','filmInput','filmStart','quitFilm','serial','showName','episode','seriesDemo','seriesForget','storyIdea','slow','recover','erase','lengthMode','advanced','brief','produce','example','secret','forget','again','dictate'])$(k).disabled=on;$('meter').hidden=$('halt').hidden=!on}
+function lockAI(on){autoBusy=on;for(let k of ['dressNote','load17','continue17','wear17','wearAll','voiceVersion','original15','south','cue','delayScene','trySouth','allSouth','openSouth','testLine','literal','pasteText','pasteLoad','pickFilm','filmInput','filmStart','quitFilm','serial','showName','episode','seriesDemo','seriesForget','storyIdea','slow','recover','erase','lengthMode','advanced','brief','produce','example','secret','forget','again','dictate'])$(k).disabled=on;$('meter').hidden=$('halt').hidden=!on}
 $('halt').onclick=()=>aborter?.abort()
 const naturalMode=()=>$('lengthMode').value==='auto'
 const longMode=()=>$('lengthMode').value==='long'
@@ -2724,7 +2750,7 @@ $('filmStart').onclick=async()=>{
  const signal=aborter.signal
  try{
   await context().resume()
-  d.started=true
+  await protect17();d.started=true
   await checkpoint(d)
   for(let [i,s] of x.scenes.entries()){
    signal.throwIfAborted()
@@ -2750,6 +2776,154 @@ $('filmStart').onclick=async()=>{
 }
 
 const seriesKey='grtc.series.07'
+function outfit(n){return Number.isInteger(n)&&clothes[n]?n:0}
+function namesKey(n){return String(n||'').normalize('NFC').trim().replace(/^(chị|anh|em|bạn|cô|chú|tôi là)\s+/iu,'').toLowerCase()}
+function cleanActors(a){
+ const out=[]
+ for(const z of Array.isArray(a)?a:[]){
+  if(!z||typeof z.name!=='string'||!z.name.trim()||!Number.isInteger(z.who)||!options.who[z.who]||![0,1].includes(z.role))continue
+  if(!out.some(q=>namesKey(q.name)===namesKey(z.name)))out.push({name:z.name.trim().slice(0,45),who:z.who,role:z.role})
+  if(out.length===20)break
+ }
+ return out
+}
+function actors17(rec,x){
+ let a=cleanActors(rec?.actors||x?.series?.actors)
+ if(a.length)return a
+ const cast=String(rec?.cast||x?.series?.cast||'')
+ for(const row of cast.split(/[;\n]|,(?=\s*[A-ZĐÀ-Ỵ][a-zà-ỹ]+\s*[:(])/u)){
+  let m=row.trim().match(/^[-*\s]*([\p{L} ]{1,35})\s*[:(\-]/u)
+  if(!m)continue
+  let who=Number(row.match(/who\D{0,6}([0-4])/i)?.[1]??options.who.findIndex(w=>row.includes(w)))
+  let role=Number(row.match(/role\D{0,6}([01])/i)?.[1]??x?.scenes.find(s=>s.who===who)?.role??([1,3].includes(who)?1:0))
+  a.push({name:m[1],who,role})
+ }
+ return cleanActors(a)
+}
+function dress17(s,b){
+ if(s.wear)return s.wear
+ if(b>=6&&b<=9||/Cổng trường|Lớp học/.test(options.place[b]))return 2
+ if(s.actor&&b===11)return s.role?4:3
+ return 1
+}
+function assign17(x,raw,ep){
+ let prev=previous(ep),a=cleanActors(ep.actors);if(!a.length&&prev)a=actors17(prev,null)
+ const instructions=$('dressNote').value.trim()
+ for(let [i,s] of x.scenes.entries()){
+  const item=raw[i],name=String(item.actor||'').trim().slice(0,45)
+  if(!name)throw Error('Thiếu tên vai. Đã dừng trước khi lồng tiếng.')
+  let q=a.find(v=>namesKey(v.name)===namesKey(name))
+  if(!q){
+   q={name,who:s.who,role:s.role}
+   if(a.some(v=>v.who===q.who)){
+    const free=(q.role?[3,1]:[0,2,4]).find(k=>!a.some(v=>v.who===k))
+    if(free!=null)q.who=free
+   }
+   a.push(q)
+  }
+  s.actor=q.name;s.who=q.who;s.role=q.role;s.wear=outfit(item.wear)
+ }
+ x.series.actors=cleanActors(a)
+ x.series.wardrobe=instructions
+}
+function slot17(ep){return 'episode17:'+JSON.stringify([showId(ep.name),ep.num])}
+async function store17(x,voices,replace=false){
+ const ep=x?.series
+ if(!ep)return
+ const k=slot17(ep),old=await dbOp('get',null,k)
+ if(old&&!replace)return
+ const v={x,voices}
+ if(old&&old.voices?.length&&!voices.length)throw Error('Đã giữ bản có giọng.')
+ if(old&&replace&&(old.x.title!==x.title||old.voices.some((z,i)=>z.data!==voices[i]?.data)||JSON.stringify(old.x)!==JSON.stringify(x)))await dbOp('put',old,k+':previous')
+ await dbOp('put',v,k)
+}
+async function protect17(){
+ const d=await dbOp('get')
+ if(d?.x?.series&&d.finished){
+  await store17(d.x,d.voices)
+  for(let id of ['south14','south16']){
+   let alt=await dbOp('get',null,id)
+   if(alt?.id===southId(d)&&alt.voices.length){
+    const k=slot17(d.x.series)+':'+id
+    if(!await dbOp('get',null,k))await dbOp('put',{x:alt.x,voices:alt.voices},k)
+   }
+  }
+ }
+}
+const ready17=protect17().then(()=>true,()=>false)
+let view17=0
+async function shelf17(){
+ let seq=++view17,ep=seriesChoice(),list=$('episodes17')
+ list.replaceChildren()
+ if(!ep)return
+ let rec=readShows().get(ep.id)
+ $('continue17').hidden=!rec
+ $('continue17').textContent='Viết tập '+((rec?.num||0)+1)+' · '+ep.name
+ $('actors17').textContent=''
+ if(!await ready17)$('status17').textContent='Chưa sao lưu được. Hãy tải JSON trong bàn dựng.'
+ const db=await dbReady
+ if(!db||seq!==view17)return
+ let req=db.transaction('film').objectStore('film').getAllKeys()
+ req.onsuccess=async()=>{
+  if(seq!==view17)return
+  let keys=req.result.filter(k=>typeof k==='string'&&k.startsWith('episode17:['+JSON.stringify(ep.id)+',')).reverse()
+  for(const k of keys){
+   let n=JSON.parse(k.slice(10,k.lastIndexOf(']')+1))[1]
+   const btn=document.createElement('button')
+   btn.textContent='Tải tập '+n+(k.endsWith('previous')?' · bản trước':k.endsWith('south14')?' · Nam cũ':k.endsWith('south16')?' · Nam trẻ':'')+' ↓'
+   btn.onclick=async()=>{
+    let d=await dbOp('get',null,k)
+    if(!d)return notify('Chưa tìm thấy tập.')
+    download17({...d.x,voices:d.voices},ep.name+'-'+n)
+   }
+   list.append(btn)
+  }
+  let d=rec?await dbOp('get',null,slot17(rec)):null
+  if(seq!==view17)return
+  let actors=actors17(rec,d?.x)
+  $('actors17').textContent=actors.length?actors.map(q=>q.name+' · '+options.who[q.who]+' / '+(q.role?'Kore':'Puck')).join('  •  '):rec?.cast||''
+  if(rec&&!d){
+   let btn=document.createElement('button');btn.textContent='Tải ghi nhớ · không có giọng'
+   btn.onclick=()=>download17({memory17:rec},rec.name+'-ghi-nho');list.append(btn)
+  }
+ }
+}
+function download17(data,name){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+$('load17').onclick=()=>$('file17').click()
+$('file17').onchange=async e=>{
+ const f=e.target.files[0];e.target.value=''
+ if(!f||autoBusy||printing)return
+ try{
+  if(f.size>48000000)throw Error()
+  const data=JSON.parse(await f.text()),x=data.memory17?null:normalize(data),ep=x?.series||data.memory17
+  if(!ep?.name?.trim()||!Number.isInteger(ep.num)||ep.num<1||ep.num>99999)throw Error()
+  const id=showId(ep.name),shows=readShows(),last=shows.get(id)
+  if(x){
+   const clips=await unpack(x,data.voices||[])
+   if(!clips.size)throw Error('Cần dự án có giọng hoặc tệp ghi nhớ.')
+   if(await dbOp('get',null,slot17(ep)))throw Error('Tập đã có trong kho. Đã giữ nguyên bản cũ.')
+   await store17(x,data.voices)
+  }
+  if(!last||last.num<ep.num){
+   shows.set(id,{name:ep.name,num:ep.num,title:String(x?.title||ep.title||'').slice(0,100),cast:String(ep.cast||'').slice(0,750),actors:actors17(ep,x),recap:String(ep.recap||'').slice(0,500),ending:x?x.scenes.slice(-3).map(s=>s.line):Array.isArray(ep.ending)?ep.ending.slice(-3).map(l=>String(l).slice(0,280)):[]})
+   localStorage.setItem(seriesKey,JSON.stringify([...shows]))
+  }
+  setPanel({name:ep.name,num:Math.max(last?.num||0,ep.num)+1});$('brief').oninput()
+  $('status17').textContent=x?'Đã nhập tập và giọng.':'Đã nhập ghi nhớ. Tệp không chứa giọng.'
+ }catch(err){$('status17').textContent=err.message?.startsWith('Tập đã')?err.message:'Không nhập được. Chọn JSON series có giọng hoặc tệp ghi nhớ.'}
+}
+$('continue17').onclick=()=>{showPanel(true);$('brief').oninput();$('brief').focus()}
+$('dressNote').oninput=()=>$('brief').oninput()
+clothes.forEach((v,i)=>$('wear17').add(new Option(v,i)))
+$('wear17').onchange=()=>{stop();mark();cur().wear=+$('wear17').value;refresh()}
+$('wearAll').onclick=()=>{
+ stop();mark();const a=cur()
+ for(let s of P.scenes)if(a.actor?s.actor===a.actor:s.who===a.who)s.wear=outfit(a.wear)
+ refresh();notify('Đã đổi đồ trong tập này. Giữ nguyên giọng.')
+}
+
 function readShows(){
  try{return new Map(JSON.parse(localStorage.getItem(seriesKey)||'[]'))}catch{return new Map()}
 }
@@ -2765,7 +2939,7 @@ function previous(ep){
 }
 function showPanel(auto=false){
  let ep=seriesChoice()
- $('serialPanel').hidden=!ep
+ $('serialPanel').hidden=!ep;shelf17()
  if(!ep)return
  let last=readShows().get(ep.id)
  if(auto)$('episode').value=(last?.num||0)+1
@@ -2777,19 +2951,20 @@ function showPanel(auto=false){
 }
 function setPanel(ep){
  $('serial').checked=!!ep
- if(ep){$('showName').value=ep.name;$('episode').value=ep.num}
+ $('dressNote').value=ep?.wardrobe||'';if(ep){$('showName').value=ep.name;$('episode').value=ep.num}
  showPanel()
 }
-function rememberShow(){
+async function rememberShow(){
  let ep=P.series
  if(!ep)return
  let shows=readShows(),last=shows.get(ep.id)
  if(last&&last.num>ep.num)return
- let rec={name:ep.name,num:ep.num,title:P.title,recap:ep.recap,cast:ep.cast,ending:P.scenes.slice(-3).map(s=>s.line)}
+ let rec={name:ep.name,num:ep.num,actors:actors17(ep,P),title:P.title,recap:ep.recap,cast:ep.cast,ending:P.scenes.slice(-3).map(s=>s.line)}
  shows.set(ep.id,rec)
  try{
   localStorage.setItem(seriesKey,JSON.stringify([...shows]))
-  setPanel({...ep,num:ep.num+1})
+  try{await store17(clone(P),pack(),true)}catch{$('info').textContent+=' Chưa lưu được giọng vào kho. Hãy tải JSON trong bàn dựng.'}
+  setPanel({...ep,wardrobe:'',num:ep.num+1})
   $('nextEpisode').hidden=false
   $('nextEpisode').textContent='Viết tập '+(ep.num+1)+' · '+ep.name
   $('info').textContent+=' Đã nhớ tập '+ep.num+' trên máy.'
@@ -2835,10 +3010,10 @@ $('seriesForget').onclick=()=>{
  try{let shows=readShows();shows.delete(ep.id);localStorage.setItem(seriesKey,JSON.stringify([...shows]));showPanel(true);$('brief').oninput()}catch{notify('Chưa xóa được bộ nhớ.')}
 }
 $('nextEpisode').onclick=()=>{
- $('close').click();mode(true);setPanel({...P.series,num:P.series.num+1});$('brief').value='';$('brief').oninput();$('brief').focus()
+ $('close').click();mode(true);setPanel({...P.series,wardrobe:'',num:P.series.num+1});$('brief').value='';$('brief').oninput();$('brief').focus()
 }
 let recent=[...readShows().values()].at(-1)
-if(recent){$('showName').value=recent.name;$('episode').value=recent.num+1}
+if(recent){$('serial').checked=true;$('showName').value=recent.name;$('episode').value=recent.num+1}
 showPanel()
 
 function promptAI(idea,feedback,old,ep){
@@ -2864,6 +3039,7 @@ const lines=$('literal').checked&&naturalMode()?exactLines(idea):null
 let props={startCue:{type:'string'},line:{type:'string'},note:{type:'string'},bubble:{type:'string'}}
 for(let [k,a] of Object.entries(options))props[k]={type:'integer',minimum:0,maximum:a.length-1}
 if(longMode()||naturalMode())props.optional={type:'boolean'}
+if(ep){props.actor={type:'string'};props.wear={type:'integer',minimum:0,maximum:6}}
 let schema={type:'object',properties:{title:{type:'string'},scenes:{type:'array',minItems:naturalMode()?1:longMode()?48:3,maxItems:naturalMode()||longMode()?60:12,items:{type:'object',properties:props,required:Object.keys(props)}}},required:['title','scenes']}
 if(ep){schema.properties.cast={type:'string'};schema.properties.recap={type:'string'};schema.required.push('cast','recap')}
 if(lines){
@@ -2877,6 +3053,12 @@ if(ep)body.input=body.input.replace('Viết Shorts 170–178 giây','Viết Shor
 if(lines)body.input=guide(ep)+'Bạn là đạo diễn hoạt hình Việt Nam. Chỉ trả JSON theo schema. Đặt title ngắn. Với đúng '+lines.length+' đoạn đã đánh số, trả đúng một cảnh cho từng đoạn theo thứ tự. Không xuất lại lời, không gộp hoặc bỏ đoạn. Chọn vai nói theo ngữ cảnh xuyên suốt. Nam dùng Cam, Bắp hoặc Tí và role 0. Nữ dùng Na hoặc Mây và role 1. Giữ who nhất quán. Ghi note tiếng Việt dưới 120 ký tự mô tả nhịp ngắt, cảm xúc, từ nhấn. bubble thường rỗng. Chọn bối cảnh theo hành động ở đầu đoạn, tuyệt đối không cho thấy trước hành động ở cuối câu. Chọn cảnh, nét mặt, đạo cụ, chuyển cảnh và góc máy theo hành động. Mọi lựa chọn là chỉ số nguyên từ 0 trong '+JSON.stringify(options)+'. Dữ liệu phim: '+JSON.stringify({lines:lines.map((line,i)=>[i+1,line]),feedback,old})
 body.input+='\nMỗi cảnh có startCue là cụm 2–5 từ chép chính xác từ lời cảnh này, bắt đầu ngay khi hành động hoặc địa điểm mới được nhắc tới. Nếu phải giữ hình cảnh trước khi đọc phần đầu câu, dùng cụm từ ở giữa câu. Để rỗng khi đổi cảnh ngay đầu, cùng bối cảnh hoặc không rõ. Không chọn hành động của câu sau.'
 if($('south').checked)body.input+='\nKể tự nhiên như trò chuyện ở miền Nam. Tránh dấu ba chấm, tránh cường điệu, không cố tạo cao trào. Không thay lời gốc nếu đã chia đoạn.'
+if(ep){
+ const prev=previous(ep),saved=prev?await dbOp('get',null,slot17(prev)).catch(()=>null):null
+ const actors=actors17(prev||ep,saved?.x)
+ ep={...ep,actors}
+ body.input+='\nMỗi cảnh actor là tên riêng duy nhất của người nói, kể cả khi tự xưng tôi, không dùng đại từ hay tên avatar. Giữ đúng tên và mã who, role của từng người trong hồ sơ '+JSON.stringify(actors)+' và cast cũ, ưu tiên hơn quy tắc mặc định. Vai mới dùng ngoại hình chưa dùng. wear là số thứ tự từ 0 trong '+JSON.stringify(clothes)+'. Chọn đồ theo địa điểm, giữ nguyên trong cùng buổi, đồng phục ở trường, đi hẹn ưu tiên sơ mi trắng hoặc váy hoa. Chỉ dẫn riêng về đồ, không được đưa vào thoại hoặc phụ đề: '+JSON.stringify($('dressNote').value)
+}
 let data=await geminiCall(body,key,signal),raw=data.output_text||data.steps?.filter(x=>x.type==='model_output').flatMap(x=>x.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('')
 if(!raw)throw Error('Chưa nhận được kịch bản từ Gemini.')
 let plan;try{plan=JSON.parse(JSONRepair.jsonrepair(raw.trim().replace(/^```(?:json)?/i,"").replace(/```$/,"")))}catch{throw Error('Kịch bản trả về không đọc được. Thử tạo lại.')}
@@ -2895,9 +3077,11 @@ let x=normalize({natural:naturalMode(),title:plan.title,scenes:plan.scenes})
 if(ep)x.series={...ep,cast:String(plan.cast||'').slice(0,750),recap:String(plan.recap||plan.title||'').slice(0,500)}
 const cast=new Map();for(let [i,s] of x.scenes.entries()){
 if((longMode()||x.natural)&&i>0&&i<x.scenes.length-3&&plan.scenes[i].optional===true)s.optional=true
+if(ep)continue
 if(!cast.has(s.who))cast.set(s.who,s.role)
 s.role=cast.get(s.who)
-}return x
+}if(ep)assign17(x,plan.scenes,ep)
+return x
 }
 function fitShort(a,tail=0,natural=false){
  // Only drop complete optional beats. Never cut speech or change playback speed.
@@ -2935,9 +3119,9 @@ try{
 await context().resume()
 let ep=feedback?(draft?.x.series||P.series||null):seriesChoice()
 let token=JSON.stringify([idea,feedback,$('lengthMode').value,...(ep?[ep.id,ep.num]:[]),...($('literal').checked?['verbatim']:[])]);if(draft?.token!==token){
-if(!$('resumeBox').hidden&&!feedback&&!confirm('Kịch bản mới sẽ thay bản sao AI trên máy khi bắt đầu lồng tiếng. Tiếp tục?'))return
+if(!$('resumeBox').hidden&&!feedback&&!confirm('Kịch bản mới sẽ thay bản nháp gần nhất. Kho tập đã duyệt được giữ riêng. Tiếp tục?'))return
 progressAI('Đang viết thoại, phân vai và chọn cách diễn…',.06)
-let old=feedback?P.scenes:null,x=await direct(idea,api,feedback,old,signal,ep)
+await protect17();let old=feedback?P.scenes:null,x=await direct(idea,api,feedback,old,signal,ep)
 draft={token,x,clips:new Map(feedback?takes:[])}
 await checkpoint(draft)
 }
