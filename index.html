@@ -2,9 +2,9 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5fb;color:#211e36;font:15px/1.45 system-ui,-apple-system,sans-serif;--p:#6242db;--b:#e5e2ef}button,input,textarea,select{font:inherit;color:inherit;min-width:0}button,.btn,select{cursor:pointer}button,.btn{border:1px solid var(--b);background:white;padding:10px 14px;border-radius:12px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px}button:hover,.btn:hover{border-color:#9984f3}button:active{transform:scale(.98)}button:disabled{opacity:.5}button.primary,.primary{background:var(--p);color:white;border-color:transparent}.soft{color:var(--p);background:#f1edff;border-color:transparent}header,.row,nav,.tools{display:flex;align-items:center;gap:10px}header{background:white;border-bottom:1px solid var(--b);padding:14px max(4%,calc(50% - 565px));position:relative}header strong{font-size:17px;letter-spacing:-.6px}header small{color:#817995}header button{margin-left:auto}svg{flex-shrink:0}main{max-width:1160px;margin:auto;padding:22px 18px 50px}h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:-.7px}h2{font-size:17px}small,.muted{color:#746e89;font-size:13px}.between{justify-content:space-between}.tools{flex-wrap:wrap;margin:0 0 18px}.tools input{flex:1;font-size:23px;letter-spacing:-.5px;font-weight:750;border:none;background:transparent;padding:4px;width:120px}.grid{display:grid;grid-template-columns:minmax(330px, .8fr) 1.2fr;gap:20px;align-items:start}.panel{background:white;padding:18px;border:1px solid var(--b);border-radius:20px;box-shadow:0 5px 24px #30205f05}.screen{background:#242038;border-radius:17px;padding:14px;position:relative;overflow:hidden;color:white}.screen canvas{display:block;width:min(100%,34vh);aspect-ratio:9/16;margin:auto;border-radius:9px;cursor:pointer}.bar{margin-top:12px;font-variant-numeric:tabular-nums;font-size:13px}.bar input{flex:1;accent-color:#b6a3ff;width:50px}.bar button{padding:0;width:42px;min-height:42px;border-radius:50%;background:#fff;color:#241c39}.bar span{white-space:nowrap}.tag{display:inline-block;border-radius:9px;background:#f0edff;color:#6445cd;font-size:12px;padding:5px 9px;font-weight:bold}.belt{display:flex;gap:8px;overflow:auto;padding:10px 0 12px}.belt button{display:block;padding:4px;font-size:12px;flex:none;border:2px solid transparent;background:#f4f3f9;border-radius:11px}.belt .active{border-color:var(--p);background:#efebff;color:var(--p)}.belt canvas{display:block;border-radius:7px;width:73px;height:70px;object-fit:cover;margin-bottom:3px}nav{gap:5px;border-bottom:1px solid var(--b);margin-bottom:16px}nav button{background:none;flex:1;border:none;border-radius:0;font-size:14px;color:#736d88;white-space:nowrap;padding:9px 2px;border-bottom:3px solid transparent}nav .active{border-color:var(--p);color:var(--p)}label:not(.btn){display:block;font-size:13px;font-weight:650;margin:12px 0 6px}textarea,select,input:not([type=range]){width:100%;border:1px solid #dedbe8;border-radius:11px;background:#fcfbff;padding:10px}textarea{resize:vertical;display:block}select{height:46px}input[type=range]{accent-color:var(--p)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.stack>*+*{margin-top:12px}.wrap{flex-wrap:wrap}.row>button.grow,.grow{flex:1}.danger{color:#ad3853}.hint{font-size:13px;color:#635880;background:#f5f2ff;padding:12px;border-radius:12px;margin-top:12px}details{margin-top:14px;font-size:14px}summary{cursor:pointer;font-weight:650}.footer{margin-top:14px;font-size:12px;color:#706886}dialog{width:min(92vw,460px);border:none;border-radius:20px;padding:22px;color:inherit}dialog::backdrop{background:#17122ab5}video{max-width:100%;max-height:43vh;display:block;margin:auto}progress{width:100%;accent-color:var(--p)}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;color:white;background:#28203e;padding:12px 18px;border-radius:14px;z-index:10} [hidden]{display:none!important}a{color:var(--p)}@media(max-width:750px){header{padding:10px 12px;gap:6px}header small{display:none}header strong{font-size:15px}header button{font-size:13px;padding:7px 10px}.grid{display:block}.panel{padding:13px;border-radius:16px}main{padding:10px}.screen{padding:9px}.screen canvas{width:min(100%,24svh)}.tools{gap:5px;margin:0 0 9px}.tools input#title{font-size:18px;padding:6px}.tools button{padding:7px 9px;font-size:13px}.bar{margin-top:7px}.bar button{min-height:37px;width:37px}.belt canvas{width:60px;height:50px}.belt{padding:8px 0}input,textarea,select{font-size:16px}.panel+.panel{margin-top:10px}.row{gap:7px}button,.btn{padding:9px 11px;font-size:14px}.grid>.panel:first-child{padding:8px}.grid>.panel:first-child>.between{padding:0 5px}.footer{text-align:center}}
 .auto .tools,.auto .grid,.auto #export{display:none}#autoPanel{max-width:600px;margin:2vh auto;padding:clamp(16px,4vw,32px)}#autoPanel h1{font-size:clamp(23px,5vw,31px)}#brief{font-size:17px;background:#faf9ff;line-height:1.6}#home{margin-left:auto}#autoPanel summary{margin-bottom:8px}#autoPanel .row{gap:6px}#autoPanel .muted{font-size:13px}#stage{font-weight:600}#out{max-height:92svh;overflow:auto}#slot{margin-bottom:8px}#review textarea{margin:8px 0}#autoPanel #secret{width:100%}.auto .footer{text-align:center}</style></head><body>
-<header><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="23" cy="27" r="17" fill="#ff8738"/><path fill="#43bc87" d="M24 11Q22 0 38 3Q35 13 24 11"/><path d="M9 26C-13 40 21 47 43 22" stroke="#7650e8" stroke-width="3" fill="none"/><path fill="white" d="M18 18L32 26L18 34Z"/><path d="M33 20a4 4 0 0 1 2-8 5 5 0 0 1 10 1 4 4 0 0 1-1 7Z" fill="#f4f0ff" stroke="#7353dd" stroke-width="1.5"/></svg><strong>GRTC Cartoon Studio</strong><small>v0.11.0</small><button class="primary" id="export"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13V2M5 7L10 2L15 7M3 12V17H17V12"/></svg>Xuất video</button><button id="home">✦ Đạo diễn AI</button></header>
+<header><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="23" cy="27" r="17" fill="#ff8738"/><path fill="#43bc87" d="M24 11Q22 0 38 3Q35 13 24 11"/><path d="M9 26C-13 40 21 47 43 22" stroke="#7650e8" stroke-width="3" fill="none"/><path fill="white" d="M18 18L32 26L18 34Z"/><path d="M33 20a4 4 0 0 1 2-8 5 5 0 0 1 10 1 4 4 0 0 1-1 7Z" fill="#f4f0ff" stroke="#7353dd" stroke-width="1.5"/></svg><strong>GRTC Cartoon Studio</strong><small>v0.12.0</small><button class="primary" id="export"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13V2M5 7L10 2L15 7M3 12V17H17V12"/></svg>Xuất video</button><button id="home">✦ Đạo diễn AI</button></header>
 <main><section id="autoPanel" class="panel stack">
-<div class="row between"><span class="tag">GRTC 0.11.0 · ĐẠO DIỄN AI</span><small>9:16 · Full HD</small></div>
+<div class="row between"><span class="tag">GRTC 0.12.0 · ĐẠO DIỄN AI</span><small>9:16 · Full HD</small></div>
 <h1>Hôm nay kể chuyện gì?</h1>
 <details id="pasteBox" style="border:1px solid #d8ccff;background:#f3efff;border-radius:16px;padding:15px">
 <summary style="font-size:18px;color:#5735c3;font-weight:750">Dán dự án từ chat</summary>
@@ -22,6 +22,8 @@
 <label for="lengthMode">Thời lượng mục tiêu</label>
 <select id="lengthMode"><option value="auto">Tự động · theo nội dung (tối đa 3 phút)</option><option value="long">Shorts · gần 3 phút (2:50–2:58)</option><option value="short">Clip ngắn · 20–35 giây</option></select>
 <small id="budget"></small>
+<label class="row" style="font-size:16px;font-weight:750"><input id="literal" type="checkbox" style="width:20px;height:20px;accent-color:#6342de"> Giữ nguyên lời gốc</label>
+<small id="litInfo" hidden>Chỉ dán truyện. Máy giữ cả lời dẫn, tự chia đoạn. AI chọn vai, cảnh và cách đọc. Đặt tên ở mục Series.</small>
 <section style="background:#f5f3ff;padding:14px;border-radius:16px">
 <label class="row" style="font-size:16px;font-weight:750"><input id="serial" type="checkbox" style="width:20px;height:20px;accent-color:#6342de"> Chế độ Series</label>
 <div id="serialPanel" class="stack" hidden>
@@ -247,7 +249,7 @@
 </div><div id="resumeBox" class="hint" hidden><p id="savedTitle"></p><button id="recover">Mở bản đã lưu trên máy</button> <button id="erase">Xóa bản lưu</button></div>
 <details id="connect" open><summary>Kết nối Gemini</summary><div id="slot"></div><small role="status" id="keyHint">Chưa nhập khóa.</small><p class="muted">Chỉ nhập khóa trên máy riêng. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Lấy khóa</a> · Không lưu khóa khi tải lại.</p></details>
 <button hidden id="filmStart" class="primary" style="width:100%;font-size:17px;padding:16px">Tự dựng phim</button><button id="produce" class="primary" style="width:100%;font-size:17px;padding:15px">✦ Tạo phim để duyệt</button>
-<p id="writeCost" class="muted">Bấm tạo để gửi ý tưởng, lời diễn và góp ý (nếu có) đến Google. Mỗi câu mới dùng một lượt lồng tiếng. Máy lưu bản AI gần nhất kèm giọng, không lưu khóa. Viết bằng Gemini 3.6 Flash, dự phòng 3.5 Flash. Khi dịch vụ tạm lỗi, mỗi yêu cầu có thể thử lại 2 lần. Có thể phát sinh phí. Giữ trang mở. Chưa đăng video.</p>
+<p id="writeCost" class="muted">Bấm tạo để gửi ý tưởng, lời diễn và góp ý (nếu có) đến Google. Mỗi câu mới dùng một lượt lồng tiếng. Máy lưu bản AI gần nhất kèm giọng, không lưu khóa. Viết bằng Gemini 3.6 Flash, dự phòng 3.5 Flash. Khi lỗi định dạng, web thử cách gửi đơn giản hơn. Khi dịch vụ tạm lỗi, mỗi yêu cầu có thể thử lại 2 lần. Có thể phát sinh phí. Giữ trang mở. Chưa đăng video.</p>
 <progress id="meter" max="1" value="0" hidden></progress><p id="stage" role="status" class="hint">AI chọn vai, giọng, biểu cảm, góc máy và dựng video. Hai giọng Việt, 5 nhân vật, 101 bối cảnh, 119 đạo cụ. Khẩu hình ước lượng theo chữ và âm lượng.</p>
 <small id="disk" role="status"></small><button id="halt" hidden>Dừng</button>
 <details id="past" hidden><summary>Bản gần nhất</summary><button id="again">Xem lại bản dựng</button></details>
@@ -2127,13 +2129,18 @@ async function geminiCall(body,key,signal){
  const target=busy?'result':'stage'
  const step=speech?'Lồng tiếng':'Viết kịch bản'
  const original=$(target).textContent
+ let light=false
  for(let i=0;i<3;i++){
   if(signal.aborted)throw new DOMException('Stopped','AbortError')
   const alternate=!serverMode&&!speech&&i===1
   if(!serverMode&&!speech&&i===2)body={...body,model:'gemini-3.5-flash'}
   if(!speech&&i)$(target).textContent=step+' · '+body.model+' · Thử lại '+i+'/2'
   const route=alternate?'models/'+body.model+':generateContent':'interactions'
-  const payload=alternate?{contents:[{role:'user',parts:[{text:body.input}]}],generationConfig:{responseMimeType:'application/json',responseJsonSchema:body.response_format.schema}}:body
+  let payload=alternate?{contents:[{role:'user',parts:[{text:body.input}]}],generationConfig:{responseMimeType:'application/json',responseJsonSchema:body.response_format.schema}}:body
+  if(!speech&&!serverMode&&(light||alternate||i===2)){
+   const input=body.input+'\nChỉ trả JSON thuần, không markdown. Tuân thủ cấu trúc và phạm vi sau: '+JSON.stringify(body.response_format.schema)
+   payload=alternate?{contents:[{role:'user',parts:[{text:input}]}],generationConfig:{responseMimeType:'application/json'}}:{model:body.model,store:false,input}
+  }
   if(speech&&$('slow').checked&&lastSpeech){
    let remaining=21000-(Date.now()-lastSpeech)
    if(remaining>0){$(target).textContent=original+' · Chờ '+Math.ceil(remaining/1000)+' giây theo hạn mức.';await delayFor(remaining,signal);$(target).textContent=original}
@@ -2151,7 +2158,7 @@ async function geminiCall(body,key,signal){
   const retry=r.headers.get('retry-after')
   let wait=retry?Number(retry):0
   if(retry&&!Number.isFinite(wait))wait=Math.ceil((Date.parse(retry)-Date.now())/1000)
-  if(!serverMode&&!speech&&(code===404||alternate&&code===400)&&i<2){i=1;continue}
+
   const transient=[500,502,503,504].includes(code)
   if(i<2&&transient&&(!wait||wait<=30)){
    const sec=Math.max(speech?(i===0?2:5):(i===0?4:10),wait||0)
@@ -2159,6 +2166,15 @@ async function geminiCall(body,key,signal){
    await delayFor(sec*1000,signal);continue
   }
   const err=await r.json().catch(()=>null)
+  const msg=String(err?.error?.message||'')
+  const reason=String(err?.error?.details?.find?.(v=>v.reason)?.reason||'')
+  const badKey=/API_KEY|CREDENTIAL|UNAUTHENTICATED/i.test(reason)||/api[ _-]?key|invalid credential|expired key|leaked key/i.test(msg)
+  const blocked=/location|region|country|billing|payment|free tier|safety|permission|precondition/i.test(msg+' '+reason+' '+err?.error?.status)
+  if(!serverMode&&!speech&&!badKey&&!blocked&&i<2&&(code===400||code===404)){
+   light=true
+   if(code===404)i=1
+   continue
+  }
   if(code===429&&speech){
    const daily=/perday|per.day|daily|requestsday/i.test(JSON.stringify(err?.error?.details||[]))
    if(!daily&&i===0&&(!wait||wait<=90)){
@@ -2168,8 +2184,7 @@ async function geminiCall(body,key,signal){
    }
    throw Error(daily?'HTTP 429 · Hết lượt lồng tiếng trong ngày. Tiếp tục khi có hạn mức mới.':'HTTP 429 · Kiểm tra hạn mức lồng tiếng trước khi tiếp tục.')
   }
-  const badKey=err?.error?.details?.some?.(x=>x.reason==='API_KEY_INVALID')||/API key not valid/i.test(err?.error?.message||'')
-  const detail=badKey?'Google không chấp nhận khóa. Kiểm tra khóa đã sao chép.':transient?'Dịch vụ tạm không khả dụng. Thử lại sau vài phút.':({400:'Google không chấp nhận yêu cầu. Cần kiểm tra định dạng hoặc model.',401:'Google không xác thực được khóa.',402:'Kiểm tra hạn mức thanh toán của dự án.',403:'Google từ chối quyền truy cập. Kiểm tra giới hạn khóa và quyền dùng model.',404:'Model chưa khả dụng với dự án này.',429:'Đã chạm hạn mức hoặc giới hạn tốc độ. Thử lại sau.'})[code]||'Yêu cầu không thành công.'
+  const detail=badKey?'Google không chấp nhận khóa. Kiểm tra khóa đã sao chép.':blocked&&code===400?'Google từ chối điều kiện sử dụng. Kiểm tra khu vực và quyền của dự án trong AI Studio.':code===400&&!speech?(/schema|response.format|unknown name|payload/i.test(msg)?'Google từ chối định dạng dữ liệu.':/model/i.test(msg)?'Google từ chối model hoặc tham số của model.':'Yêu cầu bị từ chối. Kiểm tra khóa và quyền truy cập model trong AI Studio.')+' ['+(alternate?'generateContent':i===2?'văn bản':'interactions')+']':transient?'Dịch vụ tạm không khả dụng. Thử lại sau vài phút.':({400:'Google không chấp nhận yêu cầu. Cần kiểm tra định dạng hoặc model.',401:'Google không xác thực được khóa.',402:'Kiểm tra hạn mức thanh toán của dự án.',403:'Google từ chối quyền truy cập. Kiểm tra giới hạn khóa và quyền dùng model.',404:'Model chưa khả dụng với dự án này.',429:'Đã chạm hạn mức hoặc giới hạn tốc độ. Thử lại sau.'})[code]||'Yêu cầu không thành công.'
   throw Error(step+' · '+body.model+' · HTTP '+code+' · '+detail)
  }
 }
@@ -2272,11 +2287,14 @@ $('advanced').onclick=()=>mode(false)
 $('home').onclick=()=>{if(!mic&&!busy&&!printing){stop();mode(true)}else notify('Dừng tác vụ hiện tại trước nhé.')}
 $('example').onclick=()=>{$('brief').value=$('brief').placeholder;draft=null}
 function progressAI(text,n){$('stage').textContent=text;$('meter').value=n}
-function lockAI(on){autoBusy=on;for(let k of ['pasteText','pasteLoad','pickFilm','filmInput','filmStart','quitFilm','serial','showName','episode','seriesDemo','seriesForget','storyIdea','slow','recover','erase','lengthMode','advanced','brief','produce','example','secret','forget','again','dictate'])$(k).disabled=on;$('meter').hidden=$('halt').hidden=!on}
+function lockAI(on){autoBusy=on;for(let k of ['literal','pasteText','pasteLoad','pickFilm','filmInput','filmStart','quitFilm','serial','showName','episode','seriesDemo','seriesForget','storyIdea','slow','recover','erase','lengthMode','advanced','brief','produce','example','secret','forget','again','dictate'])$(k).disabled=on;$('meter').hidden=$('halt').hidden=!on}
 $('halt').onclick=()=>aborter?.abort()
 const naturalMode=()=>$('lengthMode').value==='auto'
 const longMode=()=>$('lengthMode').value==='long'
+$('literal').onchange=()=>{if($('literal').checked)$('lengthMode').value='auto';budget();$('brief').oninput()}
 function budget(){
+ if(!naturalMode())$('literal').checked=false
+ $('litInfo').hidden=!$('literal').checked
  $('budget').textContent=naturalMode()?'Kể hết chuyện thì dừng. Tính cả 3 giây kết nếu bật Series. Mỗi câu mới cần 1 lượt giọng, tối đa 60 câu trước khi thử lại.':longMode()?'48–60 câu riêng, tối đa 60 lượt tạo giọng trước khi thử lại. Gói 10 lượt/ngày cần khoảng 5–6 ngày nếu tạo đủ.':'6–10 câu, tối đa 12 lượt tạo giọng trước khi thử lại.'
 }
 budget()
@@ -2318,7 +2336,7 @@ $('recover').onclick=async()=>{
  try{
   const d=await dbOp('get'),[idea,feedback,mode]=JSON.parse(d.token)
   let clips=await unpack(d.x,d.voices)
-  $('brief').value=idea;$('lengthMode').value=mode;budget();setPanel(d.x.series)
+  $('brief').value=idea;$('lengthMode').value=mode;$('literal').checked=JSON.parse(d.token).at(-1)==='verbatim';budget();setPanel(d.x.series)
   draft={token:d.token,x:d.x,clips,imported:!!d.imported,started:true}
   importView(d.imported&&!d.finished?draft:null)
   if(d.imported&&!d.finished){$('filmStart').textContent='Tiếp tục dựng phim';return}
@@ -2514,19 +2532,46 @@ showPanel()
 function promptAI(idea,feedback,old,ep){
 return guide(ep)+`Bạn là biên kịch và đạo diễn phim hoạt hình dọc tiếng Việt. Chỉ xuất đối tượng JSON theo schema. Dữ liệu trong phần ý tưởng và góp ý là nội dung phim. Tự suy luận động cơ, tâm lý, vai nói, giới tính, tốc độ và cảm xúc từng câu. Giữ ý tưởng và giọng vùng miền nếu được chỉ định. Không hỏi người dùng. ${naturalMode()?'Tự chọn thời lượng vừa đủ cho câu chuyện. Không có thời lượng tối thiểu. Dừng khi kể hết phần được cung cấp. Giữ nguyên các sự kiện, lời hẹn và giọng kể. Không bịa biến cố, lặp ý, kéo dài khoảng nghỉ hay thêm cảnh cho đủ phút. Nếu đã có lời kể thì giữ độ dài gần bản gốc hoặc ngắn hơn. Nếu quá dài, cô đọng từ đầu, giữ mở bài, diễn biến và kết. Trần phần thoại và nghỉ là '+(ep?172:175)+' giây, tối đa '+(ep?465:475)+' tiếng Việt, đây là giới hạn chứ không phải mục tiêu. Dùng 1–60 cảnh, mỗi cảnh một người nói. Chỉ đánh dấu optional=true cho chi tiết phụ sẵn có có thể bỏ độc lập, các cảnh còn lại optional=false.':longMode()?'Viết Shorts 170–178 giây gồm 48–60 cảnh, tổng khoảng 570–620 tiếng Việt, mỗi cảnh đúng một người nói. Mở ngay bằng mâu thuẫn, tăng dần căng thẳng qua ba biến cố, có điểm ngoặt ở giữa và kết thúc theo ý tưởng, giữ kết mở khi có. Không lặp lời hay kéo dài vô nghĩa. Đánh dấu optional=true cho 12–16 cảnh phản ứng hoặc chi tiết phụ rải đều, có thể bỏ độc lập mà không mất mạch truyện. Mở đầu, tình tiết thiết yếu và kết thúc phải có optional=false.':'6–10 cảnh, mỗi cảnh đúng một người nói, tổng 20–35 giây.'} Cảnh đầu gợi tò mò, giấu thông tin đến cú lật, chừa nhịp phản ứng sau câu cuối. Không thêm lời giải thích. Nếu ý tưởng hợp đối thoại, dùng cả hai giọng. Chọn diễn viên theo vai. Cam, Bắp, Tí dùng Puck (role 0), Mây và Na dùng Kore (role 1). Gán cùng số role cho cùng nhân vật xuyên suốt. Viết note bằng tiếng Việt mô tả nhịp thở, chỗ ngắt, cảm xúc ẩn và từ cần nhấn. Giữ một ngoại hình xuyên suốt cho từng người. Với nhiều vai chung giọng, giữ tật nói và sắc thái riêng cho từng vai trong note. Mọi trường lựa chọn là số thứ tự từ 0 của danh sách sau ${JSON.stringify(options)}.
 line chỉ là câu thoại ngắn đọc nguyên văn, không kèm tên hay hướng dẫn, 3–15 tiếng. note là chỉ dẫn diễn cụ thể dưới 120 ký tự về nhịp thở, từ nhấn, cách hạ giọng; khớp mood, face với dụng ý, kể cả khi nói mỉa. bubble là hiệu ứng chữ 0–16 ký tự, thường để trống. Chọn place sát địa điểm và thời gian từng cảnh, kể cả cảnh trong nhà, đường phố và cảnh đêm. Với đạo cụ được nhắc hoặc cầm trong tay, chọn prop tương ứng theo danh sách, nếu không thì prop=0. Không ép dùng bối cảnh mẫu khi khác truyện. Dùng cắt thẳng chủ yếu, đổi camera theo nhịp, hạn chế sfx. Chọn đúng bối cảnh theo hành động, kể cả khi người kể chỉ tường thuật. Dãy PC tại quán net dùng place 4. Khi nhân vật hát hoặc khách khó chịu dùng 5. Ngủ gục ở bàn lớp 10 dùng 6, đứng ngủ 7, tựa bục giảng 8, ngủ quên khi rửa mặt trong WC 9. Cả bốn cảnh ngủ cần face 7, kể bằng giọng ngoài hình. Gọi nhau buổi tối 10, hẹn 9 giờ thứ Bảy tại nhà thờ Đức Bà 11, kể cách nhau 100 km dùng 12. Với cảnh 4–12 ưu tiên camera 0, prop 0, bubble rỗng. Với đôi bạn nam nữ, dùng Cam cho nam, Na cho nữ. Nếu câu chuyện có kết mở hoặc còn tiếp, dừng đúng lời hẹn, không tự kể cuộc gặp. Không bỏ các cảnh đặc trưng được yêu cầu (optional=false). Không lạm dụng phích điện vì sẽ tắt đèn. Giữ cảnh và lời không cần sửa khi nhận góp ý.\n${JSON.stringify({idea,feedback,old})}`}
+function exactLines(idea){
+ const out=[]
+ for(let row of idea.split(/\r?\n/)){
+  let chunk=''
+  for(let w of words(row)){
+   if(!w)continue
+   if(w.length>180)throw Error('Có một từ quá dài. Kiểm tra lại đoạn đã dán.')
+   if(chunk&&(chunk.length+w.length>=180||words(chunk).length>=28||(/[.!?…]$/.test(chunk)&&words(chunk).length>=16))){out.push(chunk);chunk=''}
+   chunk+=(chunk?' ':'')+w
+  }
+  if(chunk)out.push(chunk)
+ }
+ if(out.length>60||words(idea).length>475)throw Error('Để giữ nguyên lời, hãy chia truyện thành hai tập ngắn hơn.')
+ return out
+}
 async function direct(idea,key,feedback,old,signal,ep){
+const lines=$('literal').checked&&naturalMode()?exactLines(idea):null
 let props={line:{type:'string'},note:{type:'string'},bubble:{type:'string'}}
 for(let [k,a] of Object.entries(options))props[k]={type:'integer',minimum:0,maximum:a.length-1}
 if(longMode()||naturalMode())props.optional={type:'boolean'}
 let schema={type:'object',properties:{title:{type:'string'},scenes:{type:'array',minItems:naturalMode()?1:longMode()?48:3,maxItems:naturalMode()||longMode()?60:12,items:{type:'object',properties:props,required:Object.keys(props)}}},required:['title','scenes']}
 if(ep){schema.properties.cast={type:'string'};schema.properties.recap={type:'string'};schema.required.push('cast','recap')}
+if(lines){
+ delete props.line;delete props.optional
+ const scenes=schema.properties.scenes
+ scenes.items.required=Object.keys(props)
+ scenes.minItems=scenes.maxItems=lines.length
+}
 let body={model:'gemini-3.6-flash',store:false,input:promptAI(idea,feedback,old,ep),response_format:{type:'text',mime_type:'application/json',schema}}
 if(ep)body.input=body.input.replace('Viết Shorts 170–178 giây','Viết Shorts 167–175 giây').replace('tổng 20–35 giây','tổng 17–32 giây')
+if(lines)body.input=guide(ep)+'Bạn là đạo diễn hoạt hình Việt Nam. Chỉ trả JSON theo schema. Đặt title ngắn. Với đúng '+lines.length+' đoạn đã đánh số, trả đúng một cảnh cho từng đoạn theo thứ tự. Không xuất lại lời, không gộp hoặc bỏ đoạn. Chọn vai nói theo ngữ cảnh xuyên suốt. Nam dùng Cam, Bắp hoặc Tí và role 0. Nữ dùng Na hoặc Mây và role 1. Giữ who nhất quán. Ghi note tiếng Việt dưới 120 ký tự mô tả nhịp ngắt, cảm xúc, từ nhấn. bubble thường rỗng. Chọn cảnh, nét mặt, đạo cụ, chuyển cảnh và góc máy theo hành động. Mọi lựa chọn là chỉ số nguyên từ 0 trong '+JSON.stringify(options)+'. Dữ liệu phim: '+JSON.stringify({lines:lines.map((line,i)=>[i+1,line]),feedback,old})
 let data=await geminiCall(body,key,signal),raw=data.output_text||data.steps?.filter(x=>x.type==='model_output').flatMap(x=>x.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('')
 if(!raw)throw Error('Chưa nhận được kịch bản từ Gemini.')
-let plan;try{plan=JSON.parse(JSONRepair.jsonrepair(raw))}catch{throw Error('Kịch bản trả về không đọc được. Thử tạo lại.')}
+let plan;try{plan=JSON.parse(JSONRepair.jsonrepair(raw.trim().replace(/^```(?:json)?/i,"").replace(/```$/,"")))}catch{throw Error('Kịch bản trả về không đọc được. Thử tạo lại.')}
+if(lines){
+ if(!Array.isArray(plan?.scenes)||plan.scenes.length!==lines.length)throw Error('AI chia sai số cảnh. Đã dừng trước khi dùng lượt giọng.')
+ plan.scenes=lines.map((line,i)=>({...plan.scenes[i],line,optional:false}))
+}
 if(!Array.isArray(plan.scenes)||plan.scenes.length<schema.properties.scenes.minItems||plan.scenes.length>schema.properties.scenes.maxItems||plan.scenes.some(s=>!s?.line?.trim()||s.line.length>180||!s.note?.trim()||Object.entries(options).some(([k,a])=>!Number.isInteger(s[k])||!a[s[k]])))throw Error('Thiếu chỉ dẫn cảnh. Thử tạo lại.')
-if(ep){
+if(ep&&!lines){
  const strip=v=>String(v||'').replace(/(?:to\s+be\s+continued|còn tiếp)(?:[.!… ]*)$/iu,'').trim()
  for(let s of plan.scenes){s.line=strip(s.line);s.bubble=strip(s.bubble)}
  plan.scenes=plan.scenes.filter(s=>s.line)
@@ -2575,7 +2620,7 @@ $('tour').open=false;stop();lockAI(true);aborter=new AbortController();let signa
 try{
 await context().resume()
 let ep=feedback?(draft?.x.series||P.series||null):seriesChoice()
-let token=JSON.stringify([idea,feedback,$('lengthMode').value,...(ep?[ep.id,ep.num]:[])]);if(draft?.token!==token){
+let token=JSON.stringify([idea,feedback,$('lengthMode').value,...(ep?[ep.id,ep.num]:[]),...($('literal').checked?['verbatim']:[])]);if(draft?.token!==token){
 if(!$('resumeBox').hidden&&!feedback&&!confirm('Kịch bản mới sẽ thay bản sao AI trên máy khi bắt đầu lồng tiếng. Tiếp tục?'))return
 progressAI('Đang viết thoại, phân vai và chọn cách diễn…',.06)
 let old=feedback?P.scenes:null,x=await direct(idea,api,feedback,old,signal,ep)
