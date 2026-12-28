@@ -2,9 +2,9 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5fb;color:#211e36;font:15px/1.45 system-ui,-apple-system,sans-serif;--p:#6242db;--b:#e5e2ef}button,input,textarea,select{font:inherit;color:inherit;min-width:0}button,.btn,select{cursor:pointer}button,.btn{border:1px solid var(--b);background:white;padding:10px 14px;border-radius:12px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px}button:hover,.btn:hover{border-color:#9984f3}button:active{transform:scale(.98)}button:disabled{opacity:.5}button.primary,.primary{background:var(--p);color:white;border-color:transparent}.soft{color:var(--p);background:#f1edff;border-color:transparent}header,.row,nav,.tools{display:flex;align-items:center;gap:10px}header{background:white;border-bottom:1px solid var(--b);padding:14px max(4%,calc(50% - 565px));position:relative}header strong{font-size:17px;letter-spacing:-.6px}header small{color:#817995}header button{margin-left:auto}svg{flex-shrink:0}main{max-width:1160px;margin:auto;padding:22px 18px 50px}h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:-.7px}h2{font-size:17px}small,.muted{color:#746e89;font-size:13px}.between{justify-content:space-between}.tools{flex-wrap:wrap;margin:0 0 18px}.tools input{flex:1;font-size:23px;letter-spacing:-.5px;font-weight:750;border:none;background:transparent;padding:4px;width:120px}.grid{display:grid;grid-template-columns:minmax(330px, .8fr) 1.2fr;gap:20px;align-items:start}.panel{background:white;padding:18px;border:1px solid var(--b);border-radius:20px;box-shadow:0 5px 24px #30205f05}.screen{background:#242038;border-radius:17px;padding:14px;position:relative;overflow:hidden;color:white}.screen canvas{display:block;width:min(100%,34vh);aspect-ratio:9/16;margin:auto;border-radius:9px;cursor:pointer}.bar{margin-top:12px;font-variant-numeric:tabular-nums;font-size:13px}.bar input{flex:1;accent-color:#b6a3ff;width:50px}.bar button{padding:0;width:42px;min-height:42px;border-radius:50%;background:#fff;color:#241c39}.bar span{white-space:nowrap}.tag{display:inline-block;border-radius:9px;background:#f0edff;color:#6445cd;font-size:12px;padding:5px 9px;font-weight:bold}.belt{display:flex;gap:8px;overflow:auto;padding:10px 0 12px}.belt button{display:block;padding:4px;font-size:12px;flex:none;border:2px solid transparent;background:#f4f3f9;border-radius:11px}.belt .active{border-color:var(--p);background:#efebff;color:var(--p)}.belt canvas{display:block;border-radius:7px;width:73px;height:70px;object-fit:cover;margin-bottom:3px}nav{gap:5px;border-bottom:1px solid var(--b);margin-bottom:16px}nav button{background:none;flex:1;border:none;border-radius:0;font-size:14px;color:#736d88;white-space:nowrap;padding:9px 2px;border-bottom:3px solid transparent}nav .active{border-color:var(--p);color:var(--p)}label:not(.btn){display:block;font-size:13px;font-weight:650;margin:12px 0 6px}textarea,select,input:not([type=range]){width:100%;border:1px solid #dedbe8;border-radius:11px;background:#fcfbff;padding:10px}textarea{resize:vertical;display:block}select{height:46px}input[type=range]{accent-color:var(--p)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.stack>*+*{margin-top:12px}.wrap{flex-wrap:wrap}.row>button.grow,.grow{flex:1}.danger{color:#ad3853}.hint{font-size:13px;color:#635880;background:#f5f2ff;padding:12px;border-radius:12px;margin-top:12px}details{margin-top:14px;font-size:14px}summary{cursor:pointer;font-weight:650}.footer{margin-top:14px;font-size:12px;color:#706886}dialog{width:min(92vw,460px);border:none;border-radius:20px;padding:22px;color:inherit}dialog::backdrop{background:#17122ab5}video{max-width:100%;max-height:43vh;display:block;margin:auto}progress{width:100%;accent-color:var(--p)}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;color:white;background:#28203e;padding:12px 18px;border-radius:14px;z-index:10} [hidden]{display:none!important}a{color:var(--p)}@media(max-width:750px){header{padding:10px 12px;gap:6px}header small{display:none}header strong{font-size:15px}header button{font-size:13px;padding:7px 10px}.grid{display:block}.panel{padding:13px;border-radius:16px}main{padding:10px}.screen{padding:9px}.screen canvas{width:min(100%,24svh)}.tools{gap:5px;margin:0 0 9px}.tools input#title{font-size:18px;padding:6px}.tools button{padding:7px 9px;font-size:13px}.bar{margin-top:7px}.bar button{min-height:37px;width:37px}.belt canvas{width:60px;height:50px}.belt{padding:8px 0}input,textarea,select{font-size:16px}.panel+.panel{margin-top:10px}.row{gap:7px}button,.btn{padding:9px 11px;font-size:14px}.grid>.panel:first-child{padding:8px}.grid>.panel:first-child>.between{padding:0 5px}.footer{text-align:center}}
 .auto .tools,.auto .grid,.auto #export{display:none}#autoPanel{max-width:600px;margin:2vh auto;padding:clamp(16px,4vw,32px)}#autoPanel h1{font-size:clamp(23px,5vw,31px)}#brief{font-size:17px;background:#faf9ff;line-height:1.6}#home{margin-left:auto}#autoPanel summary{margin-bottom:8px}#autoPanel .row{gap:6px}#autoPanel .muted{font-size:13px}#stage{font-weight:600}#out{max-height:92svh;overflow:auto}#slot{margin-bottom:8px}#review textarea{margin:8px 0}#autoPanel #secret{width:100%}.auto .footer{text-align:center}</style></head><body>
-<header><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="23" cy="27" r="17" fill="#ff8738"/><path fill="#43bc87" d="M24 11Q22 0 38 3Q35 13 24 11"/><path d="M9 26C-13 40 21 47 43 22" stroke="#7650e8" stroke-width="3" fill="none"/><path fill="white" d="M18 18L32 26L18 34Z"/><path d="M33 20a4 4 0 0 1 2-8 5 5 0 0 1 10 1 4 4 0 0 1-1 7Z" fill="#f4f0ff" stroke="#7353dd" stroke-width="1.5"/></svg><strong>GRTC Cartoon Studio</strong><small>v0.13.0</small><button class="primary" id="export"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13V2M5 7L10 2L15 7M3 12V17H17V12"/></svg>Xuất video</button><button id="home">✦ Đạo diễn AI</button></header>
+<header><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="23" cy="27" r="17" fill="#ff8738"/><path fill="#43bc87" d="M24 11Q22 0 38 3Q35 13 24 11"/><path d="M9 26C-13 40 21 47 43 22" stroke="#7650e8" stroke-width="3" fill="none"/><path fill="white" d="M18 18L32 26L18 34Z"/><path d="M33 20a4 4 0 0 1 2-8 5 5 0 0 1 10 1 4 4 0 0 1-1 7Z" fill="#f4f0ff" stroke="#7353dd" stroke-width="1.5"/></svg><strong>GRTC Cartoon Studio</strong><small>v0.14.0</small><button class="primary" id="export"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13V2M5 7L10 2L15 7M3 12V17H17V12"/></svg>Xuất video</button><button id="home">✦ Đạo diễn AI</button></header>
 <main><section id="autoPanel" class="panel stack">
-<div class="row between"><span class="tag">GRTC 0.13.0 · ĐẠO DIỄN AI</span><small>9:16 · Full HD</small></div>
+<div class="row between"><span class="tag">GRTC 0.14.0 · ĐẠO DIỄN AI</span><small>9:16 · Full HD</small></div>
 <h1>Hôm nay kể chuyện gì?</h1>
 <details id="pasteBox" style="border:1px solid #d8ccff;background:#f3efff;border-radius:16px;padding:15px">
 <summary style="font-size:18px;color:#5735c3;font-weight:750">Dán dự án từ chat</summary>
@@ -247,6 +247,20 @@
    limitations under the License.
 </pre></details>
 </div><div id="resumeBox" class="hint" hidden><p id="savedTitle"></p><button id="recover">Mở bản đã lưu trên máy</button> <button id="erase">Xóa bản lưu</button></div>
+<section class="stack" style="padding:14px;border-radius:16px;background:#f5f3ff">
+<strong>Giọng và chuyển cảnh</strong>
+<label class="row"><input type="checkbox" id="south" checked style="width:20px;height:20px"> Miền Nam · kể tự nhiên</label>
+<label class="row"><input type="checkbox" id="cue" checked style="width:20px;height:20px"> Đổi cảnh theo lời kể</label>
+<small>Ước lượng theo âm thanh và từ khóa. Chỉ đổi phông cảnh, giữ nguyên tiếng và phụ đề.</small>
+<label>Chỉnh thêm độ trễ của cảnh <output id="delayVal">0 giây</output><input id="delayScene" type="range" min="0" max="6" step=".25" value="0" style="width:100%"></label>
+<div class="stack" id="retake" hidden>
+<select id="testLine" aria-label="Chọn câu nghe thử" style="width:100%;min-width:0"></select>
+<button id="trySouth">Nghe thử miền Nam · 1 câu</button>
+<audio id="listenSouth" controls hidden style="width:100%"></audio>
+<button class="primary" id="allSouth">Tạo bản miền Nam</button>
+<small id="southStatus">Mở bản đã lưu để thử. Giọng mới dùng lượt Gemini, có thể phát sinh phí. Bản gốc được giữ riêng.</small>
+<button hidden id="openSouth">Mở bản miền Nam</button>
+</div></section>
 <details id="connect" open><summary>Kết nối Gemini</summary><div id="slot"></div><small role="status" id="keyHint">Chưa nhập khóa.</small><p class="muted">Chỉ nhập khóa trên máy riêng. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Lấy khóa</a> · Không lưu khóa khi tải lại.</p></details>
 <button hidden id="filmStart" class="primary" style="width:100%;font-size:17px;padding:16px">Tự dựng phim</button><button id="produce" class="primary" style="width:100%;font-size:17px;padding:15px">✦ Tạo phim để duyệt</button>
 <p id="writeCost" class="muted">Bấm tạo để gửi ý tưởng, lời diễn và góp ý (nếu có) đến Google. Mỗi câu mới dùng một lượt lồng tiếng. Máy lưu bản AI gần nhất kèm giọng, không lưu khóa. Viết bằng Gemini 3.6 Flash, dự phòng 3.5 Flash. Khi lỗi định dạng, web thử cách gửi đơn giản hơn. Khi dịch vụ tạm lỗi, mỗi yêu cầu có thể thử lại 2 lần. Có thể phát sinh phí. Giữ trang mở. Chưa đăng video.</p>
@@ -1800,10 +1814,64 @@ function talkShape(s,p){
  let v=wordToVisemes(a[Math.floor(q)]||'')
  return v[Math.floor((q%1)*v.length)]||'idle'
 }
+const speechMaps=new WeakMap()
+function speechClock(audio,t){
+ if(!audio)return 0
+ let map=speechMaps.get(audio)
+ if(!map){
+  const pcm=audio.getChannelData(0),step=Math.ceil(audio.sampleRate*.025)
+  map=[0]
+  for(let i=0;i<pcm.length;i+=step){
+   let peak=0
+   for(let j=i;j<Math.min(i+step,pcm.length);j+=5)peak=Math.max(peak,Math.abs(pcm[j]))
+   map.push(map.at(-1)+(peak>.012?1:.08))
+  }
+  speechMaps.set(audio,map)
+ }
+ return map[Math.max(0,Math.min(map.length-1,Math.floor(t/audio.duration*(map.length-1))))]/map.at(-1)
+}
+const cueRules=[
+ [/hai thành phố|100\s*km|trăm cây số/giu,12],
+ [/cắm net|ra net|quán net|tiệm net|ngồi net/giu,4],
+ [/hát|ngậm mồm/giu,5],
+ [/đến lớp|vô lớp|vào lớp|năm tiết|5 tiết/giu,6],
+ [/đứng dậy|đứng ngủ/giu,7],
+ [/bụ[c] giảng/giu,8],
+ [/rửa mặt|nhà vệ sinh/giu,9],
+ [/call với|gọi cho|gọi điện/giu,10],
+ [/nhà thờ Đức Bà/giu,11]]
+const cueCache=new WeakMap()
+function sceneCues(s){
+ let old=cueCache.get(s)
+ if(old?.line===s.line)return old.list
+ let list=[]
+ for(const [re,place] of cueRules)for(const m of s.line.matchAll(re)){
+  const at=words(s.line.slice(0,m.index)).filter(Boolean).length/words(s.line).length
+  list.push({place,at})
+ }
+ list.sort((a,b)=>a.at-b.at)
+ cueCache.set(s,{line:s.line,list});return list
+}
+function visualAt(now){
+ let shifted=Math.max(0,now-Number($('delayScene').value)),i=locate(shifted),s=P.scenes[i]
+ if(!$('cue').checked||track)return s.place
+ const audio=takes.get(sig(s))?.buffer,t=shifted-startOf(i)
+ let p=audio?speechClock(audio,t):t/s.dur
+ let list=sceneCues(s)
+ if(!list.length||!list.some(v=>v.place===s.place))return s.place
+ let matched=list.filter(v=>v.at<=p).at(-1)
+ if(matched)return matched.place
+ if(i&&list[0].at>.1&&list.some(v=>v.place===s.place)){
+  let prev=P.scenes[i-1];return sceneCues(prev).some(v=>v.place===prev.place)?sceneCues(prev).at(-1).place:prev.place
+ }
+ return s.place
+}
+$('delayScene').oninput=()=>{$('delayVal').value=$('delayScene').value+' giây';draw(time)}
+$('cue').onchange=()=>draw(time)
 function paint(c,s,t,sub=true){
 let audio=c.canvas===film&&!track?takes.get(sig(s))?.buffer:null
 let amp=0;if(audio&&t<audio.duration){let z=audio.getChannelData(0),pos=Math.floor(t*audio.sampleRate);for(let i=pos;i<Math.min(z.length,pos+800);i+=6)amp=Math.max(amp,Math.abs(z[i]))}
-const d=audio?.duration||s.dur,p=t/d,blink=t%2.1>1.97,f=s.face,b=s.place,k=s.who,scared=f===2||f===4,live=s.line.trim()&&(audio?amp>.014:p<.92)
+const d=audio?.duration||s.dur,p=t/d,blink=t%2.1>1.97,b=c.canvas===film?visualAt(time):s.place,f=b!==s.place&&b>=6&&b<=9?7:s.face,k=s.who,scared=f===2||f===4,live=s.line.trim()&&(audio?amp>.014:p<.92)
 function stroke(fill,w=0,edge=ink){if(fill){c.fillStyle=fill;c.fill()}if(w){c.strokeStyle=edge;c.lineWidth=w;c.stroke()}}
 function box(x,y,w,h,r,col,l=0){c.beginPath();c.roundRect(x,y,w,h,r);stroke(col,l)}
 function oval(x,y,w,h,col,l=0){c.beginPath();c.ellipse(x,y,w,h,0,0,tau);stroke(col,l)}
@@ -2190,7 +2258,7 @@ async function geminiCall(body,key,signal){
 }
 
 async function requestVoice(s,key,signal){
-let style='Đọc nguyên văn bằng tiếng Việt, chỉ nói phần thoại, không nhạc nền. '+styles[s.mood]+' '+s.note
+let style=($('south').checked||s.southern)?'Đọc đúng lời thoại bằng giọng người Sài Gòn, tiếng Việt miền Nam tự nhiên xuyên suốt. '+(s.role?'Nữ trẻ trò chuyện thân mật. ':'Nam trẻ kể lại chuyện của mình cho bạn thân. ')+'Sắc thái '+['bình thường','hơi trêu','vui nhẹ','thoáng lo','hơi khó chịu','trầm buồn','nói nhỏ','hơi bất ngờ','điềm nhiên'][s.mood]+', rất tiết chế. Giọng mộc, âm lượng đều, nói liền ý ở tốc độ trò chuyện bình thường. Ngắt nhẹ theo nghĩa câu. Cảm xúc vừa đủ, không diễn kịch, không kéo chữ, không nhấn từng từ, không lên xuống giọng kiểu quảng cáo. Chỉ nói lời thoại, không thêm từ hay âm thanh.':'Đọc nguyên văn bằng tiếng Việt, chỉ nói phần thoại, không nhạc nền. '+styles[s.mood]+' '+s.note
 let body={model:'gemini-3.8-flash-tts',store:false,input:[{type:'user_input',content:[{type:'text',text:s.line,annotations:[{type:'speech_metadata',style}]}]}],response_format:{type:'audio'},generation_config:{speech_config:[{voice:s.role?'Kore':'Puck'}]}}
 let j=await geminiCall(body,key,signal),data=j.output_audio?.data||j.steps?.filter(z=>z.type==='model_output').flatMap(z=>z.content||[]).filter(z=>z.type==='audio').at(-1)?.data
 if(!data)throw Error('Google chưa trả về âm thanh. Kiểm tra quyền sử dụng và lời thoại.')
@@ -2323,7 +2391,7 @@ $('advanced').onclick=()=>mode(false)
 $('home').onclick=()=>{if(!mic&&!busy&&!printing){stop();mode(true)}else notify('Dừng tác vụ hiện tại trước nhé.')}
 $('example').onclick=()=>{$('brief').value=$('brief').placeholder;draft=null}
 function progressAI(text,n){$('stage').textContent=text;$('meter').value=n}
-function lockAI(on){autoBusy=on;for(let k of ['literal','pasteText','pasteLoad','pickFilm','filmInput','filmStart','quitFilm','serial','showName','episode','seriesDemo','seriesForget','storyIdea','slow','recover','erase','lengthMode','advanced','brief','produce','example','secret','forget','again','dictate'])$(k).disabled=on;$('meter').hidden=$('halt').hidden=!on}
+function lockAI(on){autoBusy=on;for(let k of ['south','cue','delayScene','trySouth','allSouth','openSouth','testLine','literal','pasteText','pasteLoad','pickFilm','filmInput','filmStart','quitFilm','serial','showName','episode','seriesDemo','seriesForget','storyIdea','slow','recover','erase','lengthMode','advanced','brief','produce','example','secret','forget','again','dictate'])$(k).disabled=on;$('meter').hidden=$('halt').hidden=!on}
 $('halt').onclick=()=>aborter?.abort()
 const naturalMode=()=>$('lengthMode').value==='auto'
 const longMode=()=>$('lengthMode').value==='long'
@@ -2343,20 +2411,83 @@ const dbReady=new Promise(resolve=>{
   r.onblocked=r.onerror=()=>resolve(null)
  }catch{resolve(null)}
 })
-async function dbOp(op,value){
+async function dbOp(op,value,slot='last'){
  let db=await dbReady
  if(!db)throw Error('Không mở được bộ nhớ máy.')
  return new Promise((resolve,reject)=>{
   let tx=db.transaction('film',op==='get'?'readonly':'readwrite'),st=tx.objectStore('film')
-  let r=op==='put'?st.put(value,'last'):st[op]('last')
+  let r=op==='put'?st.put(value,slot):st[op](slot)
   tx.oncomplete=()=>resolve(r.result)
   tx.onabort=tx.onerror=()=>reject(Error('Lỗi lưu dự án'))
  })
 }
 function banner(d){
  $('resumeBox').hidden=!d
+ $('retake').hidden=!d?.finished
+ if(d?.finished){
+ $('listenSouth').pause();$('listenSouth').hidden=true;$('southStatus').textContent='Bản gốc được giữ riêng. Giọng mới dùng lượt Gemini, có thể phát sinh phí.'
+ $('testLine').replaceChildren()
+ d.x.scenes.forEach((s,i)=>{if(s.line.trim())$('testLine').add(new Option((i+1)+' · '+(s.role?'Nữ':'Nam')+' · '+s.line.slice(0,25),i))})
+ updateSouth(d)
+ }
  if(d)$('savedTitle').textContent=(d.x.series?d.x.series.name+' · Tập '+d.x.series.num+' · ':'')+d.x.title+' · '+(d.finished?'Đã dựng · '+format(Math.round(sum(d.x.scenes)+(d.x.series?3:0))):d.count+'/'+d.x.scenes.length+' cảnh có giọng')
 }
+let listenURL
+const southId=d=>JSON.stringify([d.token,d.x.title,d.x.scenes.map(sig)])
+async function updateSouth(d){
+ const a=await dbOp('get',null,'south14').catch(()=>null)
+ const match=a?.id===southId(d)
+ $('openSouth').hidden=!match||!a.finished
+ const n=d.x.scenes.filter(s=>s.line.trim()).length-(match?a.voices.length:0)
+ $('allSouth').hidden=!n
+ $('allSouth').textContent='Đọc lại miền Nam · '+n+' câu còn lại'
+ if(match)$('southStatus').textContent='Đã lưu riêng '+a.voices.length+' câu miền Nam. Bản gốc vẫn ở trên.'
+}
+async function southTake(mode){
+ if(autoBusy||busy||printing)return
+ stop();lockAI(true);aborter=new AbortController()
+ const signal=aborter.signal,info=$('southStatus')
+ try{
+  const d=await dbOp('get')
+  if(!d?.finished)throw Error('Cần bản dựng đã hoàn tất.')
+  $('listenSouth').pause()
+  let a=await dbOp('get',null,'south14'),id=southId(d)
+  if(a?.id!==id)a={id,x:clone(d.x),voices:[],finished:false}
+  const chosen=Number($('testLine').value)
+  let todo=a.x.scenes.map((s,i)=>i).filter(i=>a.x.scenes[i].line.trim()&&!a.voices.some(v=>v.i===i)&&(mode==='all'||mode==='one'&&i===chosen))
+  const api=serverMode?'session':$('secret').value.trim()
+  if(todo.length&&!api){$('connect').open=true;throw Error('Nhập khóa Gemini ở dưới để tạo giọng mới.')}
+  if(todo.length&&mode==='all'&&!confirm('Tạo '+todo.length+' câu bằng Gemini, có thể tính phí. Giữ lại bản gốc. Tiếp tục?'))return
+  for(let i of todo){
+   let s=a.x.scenes[i];s.southern=true
+   info.textContent='Đang đọc câu '+(i+1)+' · Giữ trang mở.'
+   const clip=await requestVoice(s,api,signal)
+   signal.throwIfAborted()
+   s.dur=Math.min(30,Math.max(.6,Math.ceil((clip.buffer.duration+(i===a.x.scenes.length-1?.65:.1))*10)/10))
+   a.voices.push({i,data:clip.data})
+   a.finished=a.x.scenes.every((z,j)=>!z.line.trim()||a.voices.some(v=>v.i===j))
+   await dbOp('put',a,'south14')
+   await updateSouth(d)
+  }
+  if(mode==='one'){
+   const v=a.voices.find(v=>v.i===chosen)
+   if(listenURL)URL.revokeObjectURL(listenURL)
+   const player=$('listenSouth')
+   player.src=listenURL=URL.createObjectURL(new Blob([Uint8Array.from(atob(v.data),c=>c.charCodeAt(0))],{type:'audio/wav'}))
+   player.hidden=false;player.play().catch(()=>{})
+   info.textContent='Câu '+(chosen+1)+' đã lưu. Nghe lại câu này không tốn lượt.'
+  }else if(a.finished){
+   $('listenSouth').pause()
+   draft={x:a.x,clips:await unpack(a.x,a.voices)}
+   installDraft();$('past').open=true;exportAuto()
+  }
+ }catch(e){info.textContent=signal.aborted?'Đã dừng.':e.message}
+ finally{lockAI(false)}
+}
+$('trySouth').onclick=()=>southTake('one')
+$('allSouth').onclick=()=>southTake('all')
+$('openSouth').onclick=()=>southTake('open')
+$('testLine').onchange=()=>{$('listenSouth').pause();$('listenSouth').hidden=true}
 async function checkpoint(d,finished=false){
  let voices=[],seen=new Set(),count=0
  d.x.scenes.forEach((s,i)=>{let id=sig(s),clip=d.clips.get(id);if(clip){count++;if(!seen.has(id)){voices.push({i,data:clip.data});seen.add(id)}}})
@@ -2365,12 +2496,12 @@ async function checkpoint(d,finished=false){
  catch{$('disk').textContent='Không lưu được trên máy. Giữ tab mở và tải JSON khi dựng xong.'}
 }
 dbOp('get').then(d=>{if(!autoBusy)banner(d)}).catch(()=>{$('disk').textContent='Không có bộ nhớ lưu tiến trình. Giữ tab mở.'})
-$('erase').onclick=async()=>{if(confirm('Xóa bản sao AI kèm giọng trên máy?')){try{await dbOp('delete');banner(null);$('disk').textContent='Đã xóa bản sao.'}catch{notify('Chưa xóa được.')}}}
+$('erase').onclick=async()=>{if(confirm('Xóa bản gốc và bản miền Nam trên máy?')){try{await dbOp('delete');await dbOp('delete',null,'south14');banner(null);$('disk').textContent='Đã xóa bản sao.'}catch{notify('Chưa xóa được.')}}}
 $('recover').onclick=async()=>{
  if(autoBusy||printing)return
  lockAI(true)
  try{
-  const d=await dbOp('get'),[idea,feedback,mode]=JSON.parse(d.token)
+  $('listenSouth').pause();const d=await dbOp('get'),[idea,feedback,mode]=JSON.parse(d.token)
   let clips=await unpack(d.x,d.voices)
   $('brief').value=idea;$('lengthMode').value=mode;$('literal').checked=JSON.parse(d.token).at(-1)==='verbatim';budget();setPanel(d.x.series)
   draft={token:d.token,x:d.x,clips,imported:!!d.imported,started:true}
@@ -2575,7 +2706,7 @@ function exactLines(idea){
   for(let w of words(row)){
    if(!w)continue
    if(w.length>180)throw Error('Có một từ quá dài. Kiểm tra lại đoạn đã dán.')
-   if(chunk&&(chunk.length+w.length>=180||words(chunk).length>=28||(/[.!?…]$/.test(chunk)&&words(chunk).length>=16))){out.push(chunk);chunk=''}
+   if(chunk&&(chunk.length+w.length>=180||words(chunk).length>=22||(/[.!?…]$/.test(chunk)&&words(chunk).length>=6)||(/[,;]$/.test(chunk)&&words(chunk).length>=12))){out.push(chunk);chunk=''}
    chunk+=(chunk?' ':'')+w
   }
   if(chunk)out.push(chunk)
@@ -2598,7 +2729,8 @@ if(lines){
 }
 let body={model:'gemini-3.6-flash',store:false,input:promptAI(idea,feedback,old,ep),response_format:{type:'text',mime_type:'application/json',schema}}
 if(ep)body.input=body.input.replace('Viết Shorts 170–178 giây','Viết Shorts 167–175 giây').replace('tổng 20–35 giây','tổng 17–32 giây')
-if(lines)body.input=guide(ep)+'Bạn là đạo diễn hoạt hình Việt Nam. Chỉ trả JSON theo schema. Đặt title ngắn. Với đúng '+lines.length+' đoạn đã đánh số, trả đúng một cảnh cho từng đoạn theo thứ tự. Không xuất lại lời, không gộp hoặc bỏ đoạn. Chọn vai nói theo ngữ cảnh xuyên suốt. Nam dùng Cam, Bắp hoặc Tí và role 0. Nữ dùng Na hoặc Mây và role 1. Giữ who nhất quán. Ghi note tiếng Việt dưới 120 ký tự mô tả nhịp ngắt, cảm xúc, từ nhấn. bubble thường rỗng. Chọn cảnh, nét mặt, đạo cụ, chuyển cảnh và góc máy theo hành động. Mọi lựa chọn là chỉ số nguyên từ 0 trong '+JSON.stringify(options)+'. Dữ liệu phim: '+JSON.stringify({lines:lines.map((line,i)=>[i+1,line]),feedback,old})
+if(lines)body.input=guide(ep)+'Bạn là đạo diễn hoạt hình Việt Nam. Chỉ trả JSON theo schema. Đặt title ngắn. Với đúng '+lines.length+' đoạn đã đánh số, trả đúng một cảnh cho từng đoạn theo thứ tự. Không xuất lại lời, không gộp hoặc bỏ đoạn. Chọn vai nói theo ngữ cảnh xuyên suốt. Nam dùng Cam, Bắp hoặc Tí và role 0. Nữ dùng Na hoặc Mây và role 1. Giữ who nhất quán. Ghi note tiếng Việt dưới 120 ký tự mô tả nhịp ngắt, cảm xúc, từ nhấn. bubble thường rỗng. Chọn bối cảnh theo hành động ở đầu đoạn, tuyệt đối không cho thấy trước hành động ở cuối câu. Chọn cảnh, nét mặt, đạo cụ, chuyển cảnh và góc máy theo hành động. Mọi lựa chọn là chỉ số nguyên từ 0 trong '+JSON.stringify(options)+'. Dữ liệu phim: '+JSON.stringify({lines:lines.map((line,i)=>[i+1,line]),feedback,old})
+if($('south').checked)body.input+='\nKể tự nhiên như trò chuyện ở miền Nam. Tránh dấu ba chấm, tránh cường điệu, không cố tạo cao trào. Không thay lời gốc nếu đã chia đoạn.'
 let data=await geminiCall(body,key,signal),raw=data.output_text||data.steps?.filter(x=>x.type==='model_output').flatMap(x=>x.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('')
 if(!raw)throw Error('Chưa nhận được kịch bản từ Gemini.')
 let plan;try{plan=JSON.parse(JSONRepair.jsonrepair(raw.trim().replace(/^```(?:json)?/i,"").replace(/```$/,"")))}catch{throw Error('Kịch bản trả về không đọc được. Thử tạo lại.')}
