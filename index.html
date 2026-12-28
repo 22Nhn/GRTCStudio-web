@@ -4,7 +4,7 @@
 .auto .tools,.auto .grid,.auto #export{display:none}#autoPanel{max-width:600px;margin:2vh auto;padding:clamp(16px,4vw,32px)}#autoPanel h1{font-size:clamp(23px,5vw,31px)}#brief{font-size:17px;background:#faf9ff;line-height:1.6}#home{margin-left:auto}#autoPanel summary{margin-bottom:8px}#autoPanel .row{gap:6px}#autoPanel .muted{font-size:13px}#stage{font-weight:600}#out{max-height:92svh;overflow:auto}#slot{margin-bottom:8px}#review textarea{margin:8px 0}#autoPanel #secret{width:100%}.auto .footer{text-align:center}</style></head><body>
 <header><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="23" cy="27" r="17" fill="#ff8738"/><path fill="#43bc87" d="M24 11Q22 0 38 3Q35 13 24 11"/><path d="M9 26C-13 40 21 47 43 22" stroke="#7650e8" stroke-width="3" fill="none"/><path fill="white" d="M18 18L32 26L18 34Z"/><path d="M33 20a4 4 0 0 1 2-8 5 5 0 0 1 10 1 4 4 0 0 1-1 7Z" fill="#f4f0ff" stroke="#7353dd" stroke-width="1.5"/></svg><strong>GRTC Cartoon Studio</strong><small>v0.16.0</small><button class="primary" id="export"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13V2M5 7L10 2L15 7M3 12V17H17V12"/></svg>Xuất video</button><button id="home">✦ Đạo diễn AI</button></header>
 <main><section id="autoPanel" class="panel stack">
-<div class="row between"><span class="tag">GRTC 0.20.1 · ĐẠO DIỄN AI</span><small>9:16 · Full HD</small></div>
+<div class="row between"><span class="tag">GRTC 0.20.2 · ĐẠO DIỄN AI</span><small>9:16 · Full HD</small></div>
 <h1 id="heading21">Lồng tiếng bản đã lưu</h1>
 <details id="pasteBox" style="border:1px solid #d8ccff;background:#f3efff;border-radius:16px;padding:15px">
 <summary style="font-size:18px;color:#5735c3;font-weight:750">Dán dự án từ chat</summary>
@@ -18,25 +18,13 @@
 <section id="importCard" hidden class="stack" style="background:#f2efff;border-radius:16px;padding:16px;overflow-wrap:anywhere">
 <strong id="filmName"></strong><span id="filmNote"></span><button id="quitFilm">Quay lại nhập ý tưởng</button></section>
 <style>
-body:not(.vox20) #vox19,body.vox20 #retake,body.vox20 #recover,body.vox20 #erase,body.vox20.ready20 #work20,body.vox20.ready20 #route20,body.vox20 #produce,body.vox20 #writeCost,body.vox20 #connect,body.vox20:not(.ready20) #filmStart,body.vox20 #geminiSlow,body.vox20 #newStory,body.vox20:not(.ready20) #stage,body.vox20:not(.ready20) #filmNote{display:none!important}
+body:not(.vox20) #local22,body:not(.vox20) #new22,body.vox20 #seriesForget,body:not(.vox20) #vox19,body.vox20 #retake,body.vox20 #recover,body.vox20 #erase,body.vox20.ready20 #work20,body.vox20.ready20 #route20,body.vox20 #produce,body.vox20 #writeCost,body.vox20 #connect,body.vox20:not(.ready20) #filmStart,body.vox20 #geminiSlow,body.vox20 #newStory,body.vox20:not(.ready20) #stage,body.vox20:not(.ready20) #filmNote{display:none!important}
 body:not(.vox20) #work20,body:not(.vox20) #route20,#vox19:not(.colab20) .colabOnly{display:none!important}
 #route20,#work20{overflow-wrap:anywhere}#work20 button{width:100%}
 </style>
 <label for="engine20">Chọn cách dựng</label>
 <select style="width:100%;min-width:0" id="engine20"><option value="pc">VoxCPM2 · bản lưu trên Windows</option><option value="colab">VoxCPM2 · bản lưu qua Colab</option><option value="gem">Gemini · viết và lồng tiếng bằng API</option></select>
-<div id="route20" class="hint"><strong id="which20"></strong>
-<div id="pc20"><p>Chỉ dùng trên máy Windows x64 được phép cài phần mềm. Lần đầu tải khoảng 3,7 GB từ GitHub và Hugging Face vào máy. Không cần quyền quản trị.</p>
-<button id="setup20">Tải bộ khởi động Windows (.ps1)</button>
-<small>Nhấp phải tệp → Run with PowerShell. Giữ cửa sổ mở. Nếu máy chặn, dùng Colab. Lời thoại chỉ gửi đến 127.0.0.1 trên máy này. Đóng cửa sổ để tắt.</small></div>
-<p>Không viết lại kịch bản, không gọi Gemini. Để chuyển sang tập khác, chọn Gemini hoặc nhập dự án có sẵn.</p></div>
-<label class="row" id="geminiSlow"><input id="slow" type="checkbox" checked style="width:auto"> Gói miễn phí · cách mỗi lượt giọng 21 giây</label>
-<div id="newStory" class="stack">
-<label for="lengthMode">Thời lượng mục tiêu</label>
-<select id="lengthMode"><option value="auto">Tự động · theo nội dung (tối đa 3 phút)</option><option value="long">Shorts · gần 3 phút (2:50–2:58)</option><option value="short">Clip ngắn · 20–35 giây</option></select>
-<small id="budget"></small>
-<label class="row" style="font-size:16px;font-weight:750"><input id="literal" type="checkbox" style="width:20px;height:20px;accent-color:#6342de"> Giữ nguyên lời gốc</label>
-<small id="litInfo" hidden>Chỉ dán truyện. Máy giữ cả lời dẫn, tự chia đoạn. AI chọn vai, cảnh và cách đọc. Đặt tên ở mục Series.</small>
-<section style="background:#f5f3ff;padding:14px;border-radius:16px">
+<section id="series22" class="stack" style="background:#f5f3ff;padding:14px;border-radius:16px">
 <label class="row" style="font-size:16px;font-weight:750"><input id="serial" type="checkbox" style="width:20px;height:20px;accent-color:#6342de"> Chế độ Series</label>
 <div id="serialPanel" class="stack" hidden>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:8px"><label>Tên series<input id="showName" maxlength="55" placeholder="Chuyện của tôi"></label><label>Tập<input id="episode" type="number" min="1" max="99999" step="1" value="1"></label></div>
@@ -50,10 +38,26 @@ body:not(.vox20) #work20,body:not(.vox20) #route20,#vox19:not(.colab20) .colabOn
 <button id="load17">Nhập bản sao series</button><input id="file17" type="file" accept=".json" hidden>
 <small style="display:block;margin-top:8px" id="status17">Tải JSON từng tập để giữ cảnh và các câu đã thu khi đổi máy. Không kèm khóa API. Máy công cộng có thể xóa dữ liệu khi khởi động lại.</small></details>
 <small id="seriesInfo" style="overflow-wrap:anywhere"></small>
-<small>Kết mở và 3 giây chữ cuối không lời. Khi duyệt, máy nhớ nhân vật và tóm tắt tập mới nhất cho từng tên series. Bấm tạo tập kế sẽ gửi phần ghi nhớ này cho Gemini.</small>
+<small>Kết mở và 3 giây chữ cuối không lời. Khi duyệt, máy nhớ nhân vật và tóm tắt tập mới nhất cho từng tên series. Chỉ gửi ghi nhớ cho Gemini khi chọn Gemini để viết kịch bản.</small>
 <div class="row wrap"><button id="seriesDemo" type="button">Xem thử kết tập</button><button id="seriesForget" hidden>Xóa ghi nhớ</button></div>
 <canvas id="endView" width="540" height="960" style="max-width:min(100%,29vh);margin:auto;border-radius:12px" hidden></canvas>
-</div></section>
+<button hidden id="local22" class="soft">Mở bản chia cảnh gần nhất</button><details id="new22"><summary>Viết tập mới với Vox · không gọi Gemini</summary>
+<small>Dán lời đã viết. Mỗi dòng có thể ghi tên vai, ví dụ “Rúc: Em tới chưa?”. Dòng không ghi tên dùng vai kể. Máy chia cảnh theo từ khóa, không tự viết thêm. Trang phục buổi hẹn dùng theo mẫu, các ghi chú tự do dành cho Gemini.</small>
+<textarea id="text22" rows="5" maxlength="10000" placeholder="Dán lời kể và thoại cho tập này"></textarea>
+<button id="make22" class="primary">Chia cảnh trên bản sao</button>
+<small id="alert22" role="status"></small></details></div></section>
+<div id="route20" class="hint"><strong id="which20"></strong>
+<button id="saved22" class="soft" hidden>Quay về tập đã lưu trên máy</button><div id="pc20"><p>Chỉ dùng trên máy Windows x64 được phép cài phần mềm. Lần đầu tải khoảng 3,7 GB từ GitHub và Hugging Face vào máy. Không cần quyền quản trị.</p>
+<button id="setup20">Tải bộ khởi động Windows (.ps1)</button>
+<small>Nhấp phải tệp → Run with PowerShell. Giữ cửa sổ mở. Nếu máy chặn, dùng Colab. Lời thoại chỉ gửi đến 127.0.0.1 trên máy này. Đóng cửa sổ để tắt.</small></div>
+<p>Không viết lại kịch bản, không gọi Gemini. Để chuyển sang tập khác, chọn Gemini hoặc nhập dự án có sẵn.</p></div>
+<label class="row" id="geminiSlow"><input id="slow" type="checkbox" checked style="width:auto"> Gói miễn phí · cách mỗi lượt giọng 21 giây</label>
+<div id="newStory" class="stack">
+<label for="lengthMode">Thời lượng mục tiêu</label>
+<select id="lengthMode"><option value="auto">Tự động · theo nội dung (tối đa 3 phút)</option><option value="long">Shorts · gần 3 phút (2:50–2:58)</option><option value="short">Clip ngắn · 20–35 giây</option></select>
+<small id="budget"></small>
+<label class="row" style="font-size:16px;font-weight:750"><input id="literal" type="checkbox" style="width:20px;height:20px;accent-color:#6342de"> Giữ nguyên lời gốc</label>
+<small id="litInfo" hidden>Chỉ dán truyện. Máy giữ cả lời dẫn, tự chia đoạn. AI chọn vai, cảnh và cách đọc. Đặt tên ở mục Series.</small>
 <textarea id="brief" maxlength="10000" rows="5" placeholder="Tao đi net cả đêm, sáng về rón rén mở cửa mới nhớ mình sống một mình."></textarea>
 <div class="row wrap"><button class="soft" id="dictate" hidden>● Nói ý tưởng</button><button id="example">Mẫu</button><button id="advanced">Mở bàn dựng</button></div>
 <details id="tour"><summary>Xem thử 109 cảnh miễn phí</summary>
@@ -2677,7 +2681,7 @@ $('advanced').onclick=()=>mode(false)
 $('home').onclick=()=>{if(!mic&&!busy&&!printing){stop();mode(true)}else notify('Dừng tác vụ hiện tại trước nhé.')}
 $('example').onclick=()=>{$('brief').value=$('brief').placeholder;draft=null}
 function progressAI(text,n){$('stage').textContent=text;$('meter').value=n}
-function lockAI(on){autoBusy=on;$('toVox21').disabled=on;for(const id of ['start20','engine20','all19','nb19','in19','setup20','use19'])$(id).disabled=on;for(let k of ['date18','dressNote','load17','continue17','wear17','wearAll','voiceVersion','original15','south','cue','delayScene','trySouth','allSouth','openSouth','testLine','literal','pasteText','pasteLoad','pickFilm','filmInput','filmStart','quitFilm','serial','showName','episode','seriesDemo','seriesForget','storyIdea','slow','recover','erase','lengthMode','advanced','brief','produce','example','secret','forget','again','dictate'])$(k).disabled=on;$('meter').hidden=$('halt').hidden=!on}
+function lockAI(on){autoBusy=on;$('toVox21').disabled=on;for(const id of ['local22','make22','text22','saved22','start20','engine20','all19','nb19','in19','setup20','use19'])$(id).disabled=on;for(let k of ['date18','dressNote','load17','continue17','wear17','wearAll','voiceVersion','original15','south','cue','delayScene','trySouth','allSouth','openSouth','testLine','literal','pasteText','pasteLoad','pickFilm','filmInput','filmStart','quitFilm','serial','showName','episode','seriesDemo','seriesForget','storyIdea','slow','recover','erase','lengthMode','advanced','brief','produce','example','secret','forget','again','dictate'])$(k).disabled=on;$('meter').hidden=$('halt').hidden=!on}
 $('halt').onclick=()=>aborter?.abort()
 const naturalMode=()=>$('lengthMode').value==='auto'
 const longMode=()=>$('lengthMode').value==='long'
@@ -2708,6 +2712,7 @@ async function dbOp(op,value,slot='last'){
  })
 }
 function banner(d){
+ if($('engine20').value!=='gem')$('engine20').onchange?.()
  $('resumeBox').hidden=!d
  $('retake').hidden=!d?.finished
  if(d?.finished){
@@ -2875,6 +2880,7 @@ function missingVoices(d){
  return new Set(d.x.scenes.filter(s=>s.line.trim()&&!d.clips.has(sig(s))).map(sig)).size
 }
 function importView(d){
+ if(d?.x&&$('engine20').value!=='gem'){serialTouched22=true;setPanel(d.x.series)}
  const active=!!d
  document.body.classList.toggle('ready20',!!d&&!missingVoices(d))
  for(const id of ['newStory','produce','writeCost'])$(id).hidden=active
@@ -2929,6 +2935,7 @@ async function openFilm(f,paste=false){
 }
 $('filmStart').onclick=async()=>{
  if(!draft?.imported||autoBusy||printing)return
+ if($('engine20').value!=='gem'&&!episodeMatch22(draft.x))return notify('Chọn đúng series và số tập trước khi xuất.')
  const d=draft,{x,clips}=d,api=serverMode?'session':$('secret').value.trim()
  if($('engine20').value!=='gem'&&missingVoices(d))return notify('Chưa đủ giọng Vox.')
  if(missingVoices(d)&&!api){$('connect').open=true;$('secret').focus();return progressAI('Dán khóa Gemini để tạo giọng.',0)}
@@ -3103,9 +3110,12 @@ async function shelf17(){
    list.append(btn)
   }
   let d=rec?await dbOp('get',null,slot17(rec)):null
+  const saved=await dbOp('get').catch(()=>null)
   if(seq!==view17)return
   let actors=actors17(rec,d?.x)
-  $('actors17').textContent=actors.length?actors.map(q=>q.name+' · '+options.who[q.who]+' / '+(q.role?'Kore':'Puck')).join('  •  '):rec?.cast||''
+  const active=[draft?.x,saved?.x].find(z=>z?.series&&showId(z.series.name)===ep.id&&z.series.num===ep.num)
+  if(active)actors=cleanActors([...actors17(active.series,active),...actors])
+  $('actors17').textContent=actors.length?actors.map(q=>q.name+' · '+options.who[q.who]+' / '+($('engine20').value==='gem'?(q.role?'Kore':'Puck'):(q.role?'Nữ':'Nam'))).join('  •  '):rec?.cast||''
   if(rec&&!d){
    let btn=document.createElement('button');btn.textContent='Tải ghi nhớ · không có giọng'
    btn.onclick=()=>download17({memory17:rec},rec.name+'-ghi-nho');list.append(btn)
@@ -3134,18 +3144,18 @@ $('file17').onchange=async e=>{
    shows.set(id,{name:ep.name,num:ep.num,title:String(x?.title||ep.title||'').slice(0,100),cast:String(ep.cast||'').slice(0,750),actors:actors17(ep,x),recap:String(ep.recap||'').slice(0,500),ending:x?x.scenes.slice(-3).map(s=>s.line):Array.isArray(ep.ending)?ep.ending.slice(-3).map(l=>String(l).slice(0,280)):[]})
    localStorage.setItem(seriesKey,JSON.stringify([...shows]))
   }
-  setPanel({name:ep.name,num:Math.max(last?.num||0,ep.num)+1});$('brief').oninput()
+  setPanel({name:ep.name,num:Math.max(last?.num||0,ep.num)+1});change22()
   $('status17').textContent=x?'Đã nhập tập và giọng.':'Đã nhập ghi nhớ. Tệp không chứa giọng.'
  }catch(err){$('status17').textContent=err.message?.startsWith('Tập đã')?err.message:'Không nhập được. Chọn JSON series có giọng hoặc tệp ghi nhớ.'}
 }
-$('continue17').onclick=()=>{showPanel(true);$('brief').oninput();$('brief').focus()}
-$('dressNote').oninput=()=>$('brief').oninput()
+$('continue17').onclick=()=>{showPanel(true);change22();next22()}
+$('dressNote').oninput=()=>change22()
 function default18(ep){
  if(!ep||![2,3].includes(ep.num))return false
  return /^1008\s*ngày$/iu.test(ep.name.normalize('NFC'))
 }
 function dateUI18(ep){$('date18').checked=ep?.date18??!!default18(ep);$('dateInfo').hidden=!$('date18').checked}
-$('date18').onchange=()=>{$('dateInfo').hidden=!$('date18').checked;$('brief').oninput()}
+$('date18').onchange=()=>{$('dateInfo').hidden=!$('date18').checked;change22()}
 clothes.forEach((v,i)=>$('wear17').add(new Option(v,i)))
 $('wear17').onchange=()=>{stop();mark();cur().wear=+$('wear17').value;refresh()}
 $('wearAll').onclick=()=>{
@@ -3158,6 +3168,88 @@ function readShows(){
  try{return new Map(JSON.parse(localStorage.getItem(seriesKey)||localStorage.getItem('grtc.history.018')||'[]'))}catch{try{return new Map(JSON.parse(localStorage.getItem('grtc.history.018')||'[]'))}catch{return new Map()}}
 }
 function showId(name){return name.trim().replace(/\s+/g,' ').toLowerCase()}
+let serialTouched22=false,sourceEpoch22=0
+function next22(){
+ if($('engine20').value==='gem'){$('brief').oninput();$('brief').focus();return}
+ $('new22').open=true;$('text22').focus()
+}
+function change22(){
+ serialTouched22=true
+ if(!draft?.imported)$('brief').oninput()
+ if($('engine20').value!=='gem')$("engine20").onchange?.()
+}
+function episodeMatch22(x){
+ const e=seriesChoice(),a=x.series
+ return !e&&!a||!!(e&&a&&showId(a.name)===e.id&&a.num===e.num)
+}
+async function restore22(){
+ try{
+ const d=await dbOp('get')
+ if(serialTouched22||draft?.imported||$('engine20').value==='gem')return
+ if(d?.x&&!d.finished)setPanel(d.x.series)
+ else if(d?.x?.series&&!recent)setPanel(d.x.series)
+ $("engine20").onchange?.()
+ }catch{}
+}
+$('saved22').onclick=async()=>{
+ if(autoBusy||printing)return
+ const d=await dbOp('get').catch(()=>null)
+ if(!d)return notify('Chưa có bản lưu trên máy này.')
+ serialTouched22=true;draft=null;setPanel(d.x.series);importView(null)
+ $('new22').open=false;$('which20').scrollIntoView({block:'center'})
+}
+dbOp('get',null,'local22').then(d=>{if(d?.x?.series){$('local22').hidden=false;$('local22').textContent='Mở bản chia cảnh gần nhất · '+d.x.series.name+' · Tập '+d.x.series.num}}).catch(()=>{})
+$('local22').onclick=async()=>{
+ if(autoBusy||printing)return
+ const d=await dbOp('get',null,'local22').catch(()=>null)
+ if(d?.x)await openFilm(new File([JSON.stringify(d.x)],'tap.json'))
+}
+$('make22').onclick=async()=>{
+ if(autoBusy||printing||$('engine20').value==='gem')return
+ const note=$('alert22')
+ try{
+ const ep=seriesChoice(),text=$('text22').value.trim()
+ if(!ep||!$('showName').value.trim())throw Error('Bật Series và nhập tên trước nhé.')
+ if(!text)throw Error('Dán lời kể hoặc thoại của tập mới.')
+ if(draft?.imported&&!confirm('Thay bản đang xem bằng lời mới? Bản lưu trên máy vẫn còn.'))return
+ const saved=await dbOp('get').catch(()=>null)
+ const same=z=>z?.series&&showId(z.series.name)===ep.id&&z.series.num<=ep.num
+ const prior=[draft?.x,saved?.x,P].filter(same).sort((a,b)=>b.series.num-a.series.num)[0]
+ const last=readShows().get(ep.id)
+ const cast=cleanActors([...(prior?actors17(prior.series,prior):[]),...actors17(last,null)])
+ const lead=cast.find(a=>a.role===0)?.name||(/^1008 ngày$/i.test(ep.name)?'Nân':'Người kể')
+ const rows=[]
+ let place=2
+ for(const row of text.split(/\r?\n/)){
+ const m=row.trim().match(/^[-–—]?\s*([\p{L} ]{1,25}):\s*(.+)$/u)
+ const name=m?m[1].trim():lead
+ const known=cast.find(a=>namesKey(a.name)===namesKey(name))
+ const role=known?.role??(+/^(chị|cô|mẹ|bà|rúc|nữ)/iu.test(name))
+ for(const line of exactLines(m?m[2]:row)){
+ const next=options.place.findIndex(x=>x.length>3&&line.toLowerCase().includes(x.toLowerCase()))
+ if(/nhà thờ đức bà/iu.test(line))place=11
+ else if(/bến thành/iu.test(line))place=base18+4
+ else if(/xe (buýt|bus)/iu.test(line))place=base18+3
+ else if(/quán net|tiệm net/iu.test(line))place=4
+ else if(/lớp học/iu.test(line))place=6
+ else if(next>=0)place=next
+ const face=/cười|vui|mừng/iu.test(line)?5:/\?$/.test(line)?6:0
+ rows.push({...shot(line,words(line).length/4+.4,face,rows.length%3),actor:name,role,who:known?.who??(role?1:0),place})
+ }
+ }
+ if(!rows.length||rows.length>60||words(text).length>475)throw Error('Mỗi tập cần 1–60 câu và tối đa 475 tiếng.')
+ ep.date18=$('date18').checked;ep.actors=cast
+ const x=normalize({natural:true,title:rows[0].line.slice(0,50),series:{...ep,recap:rows.slice(-2).map(s=>s.line).join(' ')},scenes:rows})
+ assign17(x,rows,ep)
+ serialTouched22=true
+ await openFilm(new File([JSON.stringify(x)],'tap.json'))
+ if(!draft?.imported)throw Error('Chưa mở được bản mới.')
+ try{await dbOp('put',{x:draft.x,voices:[]},'local22');$('local22').hidden=false;$('local22').textContent='Mở bản chia cảnh gần nhất · '+ep.name+' · Tập '+ep.num}catch{notify('Hãy tải bản nháp trước khi rời trang.')}
+ note.textContent='Đã chia '+rows.length+' cảnh. Tải bản nháp để giữ khi rời trang.'
+ $('new22').open=false;$('which20').scrollIntoView({block:'center'})
+ }catch(e){note.textContent=e.message}
+}
+
 function seriesChoice(){
  if(!$('serial').checked)return null
  let name=$('showName').value.trim().replace(/\s+/g,' ')||'Chuyện của tôi',id=showId(name)
@@ -3230,17 +3322,17 @@ $('seriesDemo').onclick=()=>{
  }
  endFrame=requestAnimationFrame(frame)
 }
-$('serial').onchange=()=>{showPanel(true);$('brief').oninput()}
-$('showName').oninput=()=>{showPanel(true);$('brief').oninput()}
-$('episode').oninput=()=>{showPanel();$('brief').oninput()}
+$('serial').onchange=()=>{showPanel(true);change22()}
+$('showName').oninput=()=>{showPanel(true);change22()}
+$('episode').oninput=()=>{showPanel();change22()}
 $('episode').onchange=()=>{$('episode').value=seriesChoice().num}
 $('seriesForget').onclick=()=>{
  let ep=seriesChoice()
  if(!confirm('Xóa phần ghi nhớ của “'+ep.name+'” trên máy? Bản dựng vẫn còn.'))return
- try{let backup=new Map(JSON.parse(localStorage.getItem('grtc.history.018')||'[]'));backup.delete(ep.id);localStorage.setItem('grtc.history.018',JSON.stringify([...backup]));let shows=readShows();shows.delete(ep.id);localStorage.setItem(seriesKey,JSON.stringify([...shows]));showPanel(true);$('brief').oninput()}catch{notify('Chưa xóa được bộ nhớ.')}
+ try{let backup=new Map(JSON.parse(localStorage.getItem('grtc.history.018')||'[]'));backup.delete(ep.id);localStorage.setItem('grtc.history.018',JSON.stringify([...backup]));let shows=readShows();shows.delete(ep.id);localStorage.setItem(seriesKey,JSON.stringify([...shows]));showPanel(true);change22()}catch{notify('Chưa xóa được bộ nhớ.')}
 }
 $('nextEpisode').onclick=()=>{
- $('close').click();mode(true);setPanel({name:P.series.name,num:P.series.num+1});$('brief').value='';$('brief').oninput();$('brief').focus()
+ $('close').click();mode(true);setPanel({name:P.series.name,num:P.series.num+1});$('brief').value='';$('text22').value='';change22();next22()
 }
 let recent=[...readShows().values()].at(-1)
 if(recent){$('serial').checked=true;$('showName').value=recent.name;$('episode').value=recent.num+1}
@@ -3443,6 +3535,7 @@ refresh();if(P.sample)sampleAudio()
 ;(()=>{
 const engine=$('engine20'),status=t=>$('status20').textContent=t
 function route(){
+ shelf17()
  const v=engine.value!=='gem',pc=engine.value==='pc'
  $('heading21').textContent=v?'Lồng tiếng bản đã lưu':'Hôm nay kể chuyện gì?'
  $('toVox21').hidden=v
@@ -3453,11 +3546,17 @@ function route(){
  if(v){$('vox19').open=true;status('');source20()}else $('vox19').open=false
 }
 function source20(){
- read().then(({d,lines})=>{
+ const n=++sourceEpoch22
+ read(undefined,true).then(({d,lines})=>{
+ if(n!==sourceEpoch22)return
+ const mismatch=!episodeMatch22(d.x)
+ $('saved22').hidden=!mismatch&&!draft?.imported
+ $('start20').hidden=mismatch
+ if(mismatch){$('which20').textContent='Bản nguồn là '+(d.x.series?d.x.series.name+' · Tập '+d.x.series.num:'phim lẻ')+'. Chọn đúng tập hoặc mở mục viết tập mới ở trên.';return}
  $('which20').textContent='VoxCPM2 · Gemini đã tắt • '+(d.x.series?d.x.series.name+' · Tập '+d.x.series.num+' · ':'')+d.x.title+' · '+d.x.scenes.length+' cảnh · '+lines.length+' câu cần tạo'
- }).catch(e=>$('which20').textContent=e.message)
+ }).catch(e=>{if(n===sourceEpoch22){$('which20').textContent=e.message;$('start20').hidden=true;$('saved22').hidden=true}})
 }
-$('heading21').after($('engine20').previousElementSibling,$('engine20'),$('route20'),$('vox19'),$('work20'))
+$('heading21').after($('engine20').previousElementSibling,$('engine20'),$('series22'),$('route20'),$('vox19'),$('work20'))
 const default21=/Windows/i.test(navigator.userAgent)?'pc':'colab'
 function preferred21(){
  try{const v=localStorage.getItem('grtc.vox21');if(['pc','colab'].includes(v))return v}catch{}
@@ -3465,7 +3564,7 @@ function preferred21(){
 }
 engine.value=preferred21()
 engine.onchange=route;route()
-window.addEventListener('pageshow',e=>{if(!autoBusy&&!printing&&!e.persisted){engine.value=preferred21();route()}})
+window.addEventListener('pageshow',e=>{if(!autoBusy&&!printing&&!e.persisted){engine.value=preferred21();route();restore22()}})
 $('toVox21').onclick=()=>{if(autoBusy||printing)return;engine.value=preferred21();route();$('route20').scrollIntoView({block:'start'})}
 
 $('vox19').querySelector('summary').addEventListener('click',e=>{
@@ -3520,9 +3619,10 @@ $('start20').onclick=async()=>{
 
 const msg=t=>{$('note19').textContent=t;if(engine.value==='colab')status(t)}
 const run=fn=>async()=>{if(autoBusy||printing)return msg('Chờ máy dựng xong nhé.');try{await fn()}catch(e){msg(e.message||'Không đọc được dữ liệu.')}} 
-async function read(all=$('all19').checked){
+async function read(all=$('all19').checked,inspect=false){
  const d=draft?.imported&&!draft.voxMerged?{x:draft.x,voices:draft.x.scenes.flatMap((s,i)=>draft.clips.has(sig(s))?[{i,data:draft.clips.get(sig(s)).data}]:[])}:await dbOp('get')
  if(!d?.x?.scenes?.length)throw Error('Gemini đã tắt. Chưa có bản lưu trên trình duyệt này. Nhập dự án JSON hoặc chọn Gemini để viết kịch bản mới.')
+ if(!inspect&&!episodeMatch22(d.x))throw Error('Tên series hoặc số tập khác bản nguồn. Chọn đúng tập trước khi ghép.')
  const have=new Set(all?[]:d.voices.map(v=>sig(d.x.scenes[v.i]))),lines=[]
  d.x.scenes.forEach((s,i)=>{
   if(!s.line.trim()||have.has(sig(s)))return
@@ -3533,7 +3633,7 @@ async function read(all=$('all19').checked){
  const id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data))).join('-')
  return {d,lines,id,all}
 }
-$('bak19').onclick=run(async()=>{const {d}=await read();download17({...d.x,voices:d.voices},'GRTC-ban-goc');msg('Giữ tệp JSON này để nhập lại nếu cần.')})
+$('bak19').onclick=run(async()=>{const {d}=await read(undefined,true);download17({...d.x,voices:d.voices},'GRTC-ban-goc');msg('Giữ tệp JSON này để nhập lại nếu cần.')})
 $('nb19').onclick=run(async()=>{
  if(engine.value==='gem'){engine.value='colab';route()}
  const {lines,id}=await read()
