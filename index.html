@@ -4,7 +4,7 @@
 .auto .tools,.auto .grid,.auto #export{display:none}#autoPanel{max-width:600px;margin:2vh auto;padding:clamp(16px,4vw,32px)}#autoPanel h1{font-size:clamp(23px,5vw,31px)}#brief{font-size:17px;background:#faf9ff;line-height:1.6}#home{margin-left:auto}#autoPanel summary{margin-bottom:8px}#autoPanel .row{gap:6px}#autoPanel .muted{font-size:13px}#stage{font-weight:600}#out{max-height:92svh;overflow:auto}#slot{margin-bottom:8px}#review textarea{margin:8px 0}#autoPanel #secret{width:100%}.auto .footer{text-align:center}</style></head><body>
 <header><svg width="42" height="42" viewBox="0 0 48 48"><circle cx="23" cy="27" r="17" fill="#ff8738"/><path fill="#43bc87" d="M24 11Q22 0 38 3Q35 13 24 11"/><path d="M9 26C-13 40 21 47 43 22" stroke="#7650e8" stroke-width="3" fill="none"/><path fill="white" d="M18 18L32 26L18 34Z"/><path d="M33 20a4 4 0 0 1 2-8 5 5 0 0 1 10 1 4 4 0 0 1-1 7Z" fill="#f4f0ff" stroke="#7353dd" stroke-width="1.5"/></svg><strong>GRTC Cartoon Studio</strong><small>v0.16.0</small><button class="primary" id="export"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13V2M5 7L10 2L15 7M3 12V17H17V12"/></svg>Xuất video</button><button id="home">✦ Đạo diễn AI</button></header>
 <main><section id="autoPanel" class="panel stack">
-<div class="row between"><span class="tag">GRTC 0.17.0 · ĐẠO DIỄN AI</span><small>9:16 · Full HD</small></div>
+<div class="row between"><span class="tag">GRTC 0.18.0 · ĐẠO DIỄN AI</span><small>9:16 · Full HD</small></div>
 <h1>Hôm nay kể chuyện gì?</h1>
 <details id="pasteBox" style="border:1px solid #d8ccff;background:#f3efff;border-radius:16px;padding:15px">
 <summary style="font-size:18px;color:#5735c3;font-weight:750">Dán dự án từ chat</summary>
@@ -31,7 +31,9 @@
 <button class="soft" id="continue17" hidden></button>
 <small id="actors17" style="overflow-wrap:anywhere"></small>
 <label>Trang phục tập này · tùy chọn<input maxlength="350" id="dressNote" placeholder="Để trống để tự chọn theo cảnh"></label>
-<small>Áo thun, đồng phục, sơ mi trắng, váy hoa, hoodie xanh hoặc áo sọc. Ví dụ “Lúc hẹn, bạn nam mặc sơ mi trắng, bạn nữ mặc váy hoa”.</small>
+<small>Có polo trắng sọc đen, bomber xanh rêu và đồ lao công. Tự nhận trang phục theo bối cảnh khi bật chế độ bên dưới.</small>
+<label class="row"><input type="checkbox" id="date18" style="width:20px;height:20px"> Trang phục buổi hẹn</label>
+<small id="dateInfo" hidden>Nam mặc polo sọc từ sáng, nữ mặc bomber rêu. Tập 2 chỉ nghe giọng người hẹn khi gọi. Tập 3 hiện cả trang phục. Có thể tắt để tự chọn.</small>
 <details open><summary>Kho tập trên máy</summary><div id="episodes17" class="row wrap" style="margin:10px 0"></div>
 <button id="load17">Nhập bản sao series</button><input id="file17" type="file" accept=".json" hidden>
 <small style="display:block;margin-top:8px" id="status17">Tải JSON từng tập để giữ cảnh và các câu đã thu khi đổi máy. Không kèm khóa API. Máy công cộng có thể xóa dữ liệu khi khởi động lại.</small></details>
@@ -42,7 +44,8 @@
 </div></section>
 <textarea id="brief" maxlength="10000" rows="5" placeholder="Tao đi net cả đêm, sáng về rón rén mở cửa mới nhớ mình sống một mình."></textarea>
 <div class="row wrap"><button class="soft" id="dictate" hidden>● Nói ý tưởng</button><button id="example">Mẫu</button><button id="advanced">Mở bàn dựng</button></div>
-<details id="tour"><summary>Xem thử 101 cảnh miễn phí</summary>
+<details id="tour"><summary>Xem thử 109 cảnh miễn phí</summary>
+<div class="row wrap"><button id="polo18">Polo sọc</button><button id="bomber18">Bomber rêu</button><button id="stop18">Bến Thành</button></div>
 <label for="gallery">Chọn bối cảnh</label><select id="gallery"></select>
 <label for="accessory">Thử đạo cụ</label><select id="accessory"></select>
 <p class="muted">Hoạt hình mẫu không tiếng · Không dùng API. Bản đang dựng vẫn được giữ nguyên.</p>
@@ -1790,10 +1793,14 @@ THE SOFTWARE.
 </script><script>
 'use strict'
 const $=id=>document.getElementById(id),film=$('film'),ctx=film.getContext('2d'),tau=2*Math.PI,ink='#221731',cream='#ffdeb0',paper='#fff6e3'
-const clothes=['Tự động','Áo thun','Đồng phục','Sơ mi trắng','Váy hoa','Hoodie xanh','Áo sọc']
+const clothes=['Tự động','Áo thun','Đồng phục','Sơ mi trắng','Váy hoa','Hoodie xanh','Áo sọc','Polo trắng sọc đen','Bomber xanh rêu','Đồ lao công']
 const options={role:['Nam · Puck','Nữ · Kore'],mood:['Tự nhiên','Cà khịa','Vui vẻ','Hoảng hốt','Cáu gắt','Nghẹn ngào','Thì thầm','Ngạc nhiên','Tỉnh bơ'],who:['Cam','Mây','Bắp','Na','Tí'],face:['Bình thản','Tự tin','Hoảng hốt','Bực mình','Khóc','Cười','Ngơ ngác','Buồn ngủ'],place:['Quán net','Phòng ngủ','Vỉa hè','Tia truyện tranh','Net · Dãy máy','Net · Hát, cả quán nhăn mặt','Lớp · Ngồi tại bàn','Lớp · Đứng học','Lớp · Tựa bục giảng','WC trường · Rửa mặt','Gọi nhau đêm khuya','Nhà thờ Đức Bà · 9 giờ','Hai thành phố · 100 km'],camera:['Trung cảnh','Cận mặt','Toàn cảnh','Tiến gần'],fx:['Cắt thẳng','Rung','Chớp sáng','Bật nảy','Trượt vào'],prop:['Không','Phích điện','Điện thoại','Ly trà sữa','Bàn phím','Chậu cây'],sfx:['Không','Cạch','Bụp','Ting','Rẹt']}
 const sets=[["Cổng trường", "street", "school", "deciduous-tree", "bicycle"], ["Trạm xe buýt", "street", "bus-stop", "office-building", "bus"], ["Bến xe", "street", "station", "bus", "minibus"], ["Ga tàu", "street", "station", "deciduous-tree", "train"], ["Sân bay", "street", "airplane-departure", "airplane", "luggage"], ["Phố giờ tan tầm", "street", "office-building", "department-store", "taxi"], ["Công trường", "street", "building-construction", "construction", "delivery-truck"], ["Nhà máy", "street", "factory", "factory", "delivery-truck"], ["Bệnh viện", "street", "hospital", "deciduous-tree", "ambulance"], ["Cửa hàng tiện lợi", "street", "convenience-store", "houses", "motor-scooter"], ["Trung tâm mua sắm", "street", "department-store", "office-building", "automobile"], ["Khách sạn", "street", "hotel", "palm-tree", "taxi"], ["Ngân hàng", "street", "bank", "office-building", "automobile"], ["Bưu điện", "street", "post-office", "deciduous-tree", "delivery-truck"], ["Công ty", "street", "office-building", "office-building", "taxi"], ["Sân vận động", "street", "stadium", "deciduous-tree", "bicycle"], ["Nhà thờ", "street", "church", "evergreen-tree", "bicycle"], ["Bảo tàng", "street", "classical-building", "deciduous-tree", "bus"], ["Khu chung cư", "street", "office-building", "houses", "motor-scooter"], ["Đường về nhà", "street", "house-with-garden", "houses", "motor-scooter"], ["Phố khuya", "night", "convenience-store", "office-building", "taxi"], ["Đêm mưa", "night", "houses", "closed-umbrella", "automobile"], ["Trực cấp cứu đêm", "night", "hospital", "hospital", "ambulance"], ["Tăng ca", "night", "factory", "office-building", "delivery-truck"], ["Chuyến xe cuối", "night", "bus-stop", "houses", "bus"], ["Ga đêm", "night", "station", "office-building", "bullet-train"], ["Khu trọ đêm", "night", "houses", "houses", "motor-scooter"], ["Nhà hoang", "night", "derelict-house", "leafless-tree", "bat"], ["Cắm trại đêm", "night", "tent", "evergreen-tree", "fire"], ["Đêm Giáng sinh", "night", "church", "christmas-tree", "snowman"], ["Công viên", "park", "fountain", "deciduous-tree", "dog"], ["Công viên giải trí", "park", "ferris-wheel", "carousel-horse", "balloon"], ["Rạp xiếc", "park", "circus-tent", "ferris-wheel", "balloon"], ["Dã ngoại", "park", "deciduous-tree", "evergreen-tree", "basket"], ["Sân bóng", "park", "stadium", "deciduous-tree", "soccer-ball"], ["Vườn hoa", "park", "tulip", "sunflower", "butterfly"], ["Vườn nhà", "park", "house-with-garden", "deciduous-tree", "cat"], ["Làng quê", "park", "houses", "sheaf-of-rice", "rooster"], ["Nông trại", "park", "house", "sheaf-of-rice", "cow"], ["Rừng thông", "park", "evergreen-tree", "evergreen-tree", "deer"], ["Ven núi", "park", "mountain", "evergreen-tree", "tent"], ["Đỉnh tuyết", "park", "snow-capped-mountain", "evergreen-tree", "snowman"], ["Lâu đài", "park", "castle", "evergreen-tree", "horse"], ["Sa mạc", "park", "cactus", "cactus", "camel"], ["Sở thú", "park", "giraffe", "elephant", "parrot"], ["Bờ biển", "sea", "palm-tree", "sailboat", "crab"], ["Bến tàu", "sea", "lighthouse", "ship", "anchor"], ["Đảo xa", "sea", "palm-tree", "desert-island", "spiral-shell"], ["Bờ sông", "sea", "deciduous-tree", "motor-boat", "duck"], ["Hoàng hôn biển", "sea", "palm-tree", "sailboat", "beach-with-umbrella"], ["Cảng hàng hóa", "sea", "building-construction", "ship", "anchor"], ["Hồ câu cá", "sea", "evergreen-tree", "canoe", "fishing-pole"], ["Phòng khách", "room", "couch-and-lamp", "television", "potted-plant"], ["Phòng trọ", "room", "bed", "electric-plug", "backpack"], ["Góc học bài", "room", "books", "light-bulb", "open-book"], ["Thư viện", "room", "books", "books", "open-book"], ["Văn phòng", "room", "desktop-computer", "printer", "file-folder"], ["Phòng họp", "room", "bar-chart", "briefcase", "laptop"], ["Quầy lễ tân", "room", "bellhop-bell", "telephone", "notebook"], ["Phòng khám", "room", "stethoscope", "pill", "syringe"], ["Phòng bệnh", "room", "bed", "stethoscope", "thermometer"], ["Phòng em bé", "room", "teddy-bear", "baby-bottle", "kite"], ["Phòng tập gym", "room", "flexed-biceps", "running-shoe", "trophy"], ["Tiệm cắt tóc", "room", "barber-pole", "scissors", "mirror"], ["Tiệm hoa", "room", "bouquet", "tulip", "rose"], ["Shop quần áo", "room", "dress", "t-shirt", "jeans"], ["Cửa hàng điện thoại", "room", "mobile-phone", "headphone", "laptop"], ["Cửa hàng game", "room", "video-game", "joystick", "desktop-computer"], ["Phòng thu", "room", "studio-microphone", "headphone", "control-knobs"], ["Phòng karaoke", "room", "microphone", "musical-notes", "speaker-high-volume"], ["Rạp phim", "room", "film-projector", "clapper-board", "popcorn"], ["Tiệc sinh nhật", "room", "balloon", "wrapped-gift", "birthday-cake"], ["Tiệc cưới", "room", "bouquet", "wedding", "ring"], ["Quà Giáng sinh", "room", "christmas-tree", "wrapped-gift", "teddy-bear"], ["Ngày Tết", "room", "red-envelope", "tangerine", "blossom"], ["Nhà bếp", "room", "cooking", "pot-of-food", "kitchen-knife"], ["Bàn cơm gia đình", "room", "cooked-rice", "shallow-pan-of-food", "bowl-with-spoon"], ["Quán cà phê", "room", "hot-beverage", "croissant", "shortcake"], ["Quán trà sữa", "room", "bubble-tea", "cup-with-straw", "cookie"], ["Quán phở", "room", "steaming-bowl", "chopsticks", "leafy-green"], ["Quán pizza", "room", "pizza", "tomato", "cheese-wedge"], ["Tiệm bánh", "room", "bread", "baguette-bread", "croissant"], ["Quán ăn nhanh", "room", "hamburger", "french-fries", "cup-with-straw"], ["Siêu thị", "room", "shopping-cart", "shopping-bags", "canned-food"], ["Chợ trái cây", "room", "watermelon", "banana", "grapes"], ["Chợ cá", "room", "fish", "shrimp", "crab"], ["Gian hàng đồ chơi", "room", "teddy-bear", "kite", "yo-yo"], ["Hiệu sách", "room", "books", "notebook", "pencil"]],items=[["backpack", "Cặp sách"], ["open-book", "Sách mở"], ["books", "Chồng sách"], ["pencil", "Bút chì"], ["notebook", "Vở"], ["memo", "Bài kiểm tra"], ["graduation-cap", "Mũ tốt nghiệp"], ["trophy", "Cúp"], ["soccer-ball", "Bóng đá"], ["badminton", "Cầu lông"], ["basketball", "Bóng rổ"], ["tennis", "Vợt tennis"], ["guitar", "Đàn guitar"], ["microphone", "Mic hát"], ["headphone", "Tai nghe"], ["video-game", "Tay cầm game"], ["joystick", "Cần chơi game"], ["laptop", "Laptop"], ["camera", "Máy ảnh"], ["television", "Tivi"], ["alarm-clock", "Đồng hồ báo thức"], ["hourglass-not-done", "Đồng hồ cát"], ["telephone", "Điện thoại bàn"], ["envelope", "Thư"], ["love-letter", "Thư tình"], ["bouquet", "Bó hoa"], ["rose", "Hoa hồng"], ["ring", "Nhẫn"], ["wrapped-gift", "Hộp quà"], ["teddy-bear", "Gấu bông"], ["balloon", "Bong bóng"], ["birthday-cake", "Bánh sinh nhật"], ["red-envelope", "Lì xì"], ["money-bag", "Túi tiền"], ["credit-card", "Thẻ ngân hàng"], ["receipt", "Hóa đơn"], ["key", "Chìa khóa"], ["shopping-bags", "Túi mua hàng"], ["luggage", "Vali"], ["ticket", "Vé"], ["umbrella", "Ô"], ["light-bulb", "Bóng đèn"], ["flashlight", "Đèn pin"], ["magnifying-glass-tilted-left", "Kính lúp"], ["sunglasses", "Kính râm"], ["glasses", "Kính cận"], ["billed-cap", "Mũ lưỡi trai"], ["running-shoe", "Giày thể thao"], ["dress", "Váy"], ["t-shirt", "Áo thun"], ["lipstick", "Son"], ["handbag", "Túi xách"], ["scissors", "Kéo"], ["hammer", "Búa"], ["wrench", "Cờ lê"], ["broom", "Chổi"], ["bucket", "Xô"], ["soap", "Xà phòng"], ["toothbrush", "Bàn chải"], ["pill", "Thuốc"], ["thermometer", "Nhiệt kế"], ["adhesive-bandage", "Băng cá nhân"], ["stethoscope", "Ống nghe"], ["baby-bottle", "Bình sữa"], ["dog", "Chó"], ["cat", "Mèo"], ["rabbit", "Thỏ"], ["hamster", "Chuột hamster"], ["turtle", "Rùa"], ["frog", "Ếch"], ["parrot", "Vẹt"], ["butterfly", "Bướm"], ["honeybee", "Ong"], ["cockroach", "Gián"], ["mosquito", "Muỗi"], ["fish", "Cá"], ["shrimp", "Tôm"], ["crab", "Cua"], ["hot-beverage", "Cà phê"], ["cup-with-straw", "Nước ngọt"], ["glass-of-milk", "Sữa"], ["teapot", "Ấm trà"], ["cooked-rice", "Cơm"], ["steaming-bowl", "Tô mì"], ["chopsticks", "Đũa"], ["fried-shrimp", "Tôm chiên"], ["cooking", "Trứng chiên"], ["poultry-leg", "Đùi gà"], ["hamburger", "Burger"], ["pizza", "Pizza"], ["french-fries", "Khoai chiên"], ["popcorn", "Bắp rang"], ["baguette-bread", "Bánh mì"], ["sandwich", "Sandwich"], ["doughnut", "Bánh vòng"], ["cookie", "Bánh quy"], ["chocolate-bar", "Sô cô la"], ["shortcake", "Bánh kem"], ["ice-cream", "Kem"], ["lollipop", "Kẹo mút"], ["red-apple", "Táo"], ["banana", "Chuối"], ["watermelon", "Dưa hấu"], ["grapes", "Nho"], ["mango", "Xoài"], ["pineapple", "Dứa"], ["coconut", "Dừa"], ["strawberry", "Dâu"], ["tangerine", "Quýt"], ["avocado", "Bơ"], ["hot-pepper", "Ớt"], ["carrot", "Cà rốt"], ["potato", "Khoai tây"], ["egg", "Trứng"]]
 options.place.push(...sets.map(x=>x[0]))
+const base18=options.place.length
+options.place.push('Nằm gác tay lên trán ban đêm','Vệ sinh buổi sáng · rửa mặt','Đi bộ ra trạm xe buýt','Ngồi trên xe buýt','Bến Thành · ngồi đợi xe','Bến Thành · cô lao công đưa điện thoại','Bến Thành · run tay bấm số','Bến Thành · nghe điện thoại')
+options.sfx.push('Hai hồi chuông')
+
 options.prop.push(...items.map(x=>x[1]))
 const artIndex=Object.fromEntries(["adhesive-bandage", "airplane-departure", "airplane", "alarm-clock", "ambulance", "anchor", "automobile", "avocado", "baby-bottle", "backpack", "badminton", "baguette-bread", "balloon", "banana", "bank", "bar-chart", "barber-pole", "basket", "basketball", "bat", "beach-with-umbrella", "bed", "bellhop-bell", "bicycle", "billed-cap", "birthday-cake", "blossom", "books", "bouquet", "bowl-with-spoon", "bread", "briefcase", "broom", "bubble-tea", "bucket", "building-construction", "bullet-train", "bus-stop", "bus", "butterfly", "cactus", "camel", "camera", "canned-food", "canoe", "carousel-horse", "carrot", "castle", "cat", "cheese-wedge", "chocolate-bar", "chopsticks", "christmas-tree", "church", "circus-tent", "clapper-board", "classical-building", "closed-umbrella", "cockroach", "coconut", "construction", "control-knobs", "convenience-store", "cooked-rice", "cookie", "cooking", "couch-and-lamp", "cow", "crab", "credit-card", "croissant", "cup-with-straw", "deciduous-tree", "deer", "delivery-truck", "department-store", "derelict-house", "desert-island", "desktop-computer", "dog", "doughnut", "dress", "duck", "egg", "electric-plug", "elephant", "envelope", "evergreen-tree", "factory", "ferris-wheel", "file-folder", "film-projector", "fire", "fish", "fishing-pole", "flashlight", "flexed-biceps", "fountain", "french-fries", "fried-shrimp", "frog", "giraffe", "glass-of-milk", "glasses", "graduation-cap", "grapes", "guitar", "hamburger", "hammer", "hamster", "handbag", "headphone", "honeybee", "horse", "hospital", "hot-beverage", "hot-pepper", "hotel", "hourglass-not-done", "house-with-garden", "house", "houses", "ice-cream", "jeans", "joystick", "key", "kitchen-knife", "kite", "laptop", "leafless-tree", "leafy-green", "light-bulb", "lighthouse", "lipstick", "lollipop", "love-letter", "luggage", "magnifying-glass-tilted-left", "mango", "memo", "microphone", "minibus", "mirror", "mobile-phone", "money-bag", "mosquito", "motor-boat", "motor-scooter", "mountain", "musical-notes", "notebook", "office-building", "open-book", "palm-tree", "parrot", "pencil", "pill", "pineapple", "pizza", "popcorn", "post-office", "pot-of-food", "potato", "potted-plant", "poultry-leg", "printer", "rabbit", "receipt", "red-apple", "red-envelope", "ring", "rooster", "rose", "running-shoe", "sailboat", "sandwich", "school", "scissors", "shallow-pan-of-food", "sheaf-of-rice", "ship", "shopping-bags", "shopping-cart", "shortcake", "shrimp", "snow-capped-mountain", "snowman", "soap", "soccer-ball", "speaker-high-volume", "spiral-shell", "stadium", "station", "steaming-bowl", "stethoscope", "strawberry", "studio-microphone", "sunflower", "sunglasses", "syringe", "t-shirt", "tangerine", "taxi", "teapot", "teddy-bear", "telephone", "television", "tennis", "tent", "thermometer", "ticket", "tomato", "toothbrush", "train", "trophy", "tulip", "turtle", "umbrella", "video-game", "watermelon", "wedding", "wrapped-gift", "wrench", "yo-yo"].map((n,i)=>[n,i])),artSheet=new Image()
 artSheet.onload=()=>{if(!printing&&!running)refresh(index);if($('tour').open)showTour()}
@@ -1956,7 +1963,7 @@ $('cue').onchange=()=>draw(time)
 function paint(c,s,t,sub=true){
 let audio=c.canvas===film&&!track?takes.get(sig(s))?.buffer:null
 let amp=0;if(audio&&t<audio.duration){let z=audio.getChannelData(0),pos=Math.floor(t*audio.sampleRate);for(let i=pos;i<Math.min(z.length,pos+800);i+=6)amp=Math.max(amp,Math.abs(z[i]))}
-const d=audio?.duration||s.dur,p=t/d,blink=t%2.1>1.97,b=c.canvas===film?visualAt(time):s.place,f=b!==s.place&&b>=6&&b<=9?7:s.face,k=s.who,scared=f===2||f===4,live=s.line.trim()&&(audio?amp>.014:p<.92)
+const d=audio?.duration||s.dur,p=t/d,blink=t%2.1>1.97,b=c.canvas===film?visualAt(time):s.place,f=b!==s.place&&b>=6&&b<=9?7:s.face,k=s.screen18?.who??s.who,scared=f===2||f===4,live=!s.screen18?.listen&&s.line.trim()&&(audio?amp>.014:p<.92)
 function stroke(fill,w=0,edge=ink){if(fill){c.fillStyle=fill;c.fill()}if(w){c.strokeStyle=edge;c.lineWidth=w;c.stroke()}}
 function box(x,y,w,h,r,col,l=0){c.beginPath();c.roundRect(x,y,w,h,r);stroke(col,l)}
 function oval(x,y,w,h,col,l=0){c.beginPath();c.ellipse(x,y,w,h,0,0,tau);stroke(col,l)}
@@ -2017,7 +2024,70 @@ function icon(name,x,y,size,rot=0){
  if(!artSheet.naturalWidth||n==null)return
  local(x,y,()=>c.drawImage(artSheet,n%14*160,Math.floor(n/14)*160,160,160,-size/2,-size/2,size,size),1,rot)
 }
-if(b>=13){
+const stage18=b-base18,walking=stage18===2,lying=stage18===0,ride=stage18===3,waiting=stage18===4,pair=stage18===5,dial=stage18===6,call=stage18===7
+const screen18=s.screen18
+function phone18(x,y,z,angle){
+ local(x,y,()=>{
+ box(-26,-48,52,96,9,'#2b2242',4);box(-20,-38,40,68,5,'#a4eeea')
+ for(let j=0;j<9;j++)oval(-11+j%3*11,-16+Math.floor(j/3)*13,3,3,ink)
+ oval(0,38,4,4,paper);line(-9,21,9,21,4,'#159883')
+ },z,angle)
+}
+function town18(){
+ wash('#83d9f2','#fff3bd')
+ oval(424,112,56,56,'#fff3ae')
+ for(let i=0;i<6;i++){let x=(i*177+13-t*9+900)%900-100,y=64+i%3*47;oval(x,y,46,11,'#ffffffa9');oval(x+12,y-10,23,15,'#ffffffa9')}
+ for(let i=0;i<12;i++){
+ let x=((i*66-(ride?t*151:walking?t*24:0))%792+792)%792-82,y=210+(i*87)%144
+ box(x,y,67,320,4,['#81abc8','#739fb8','#93bdcc'][i%3])
+ for(let j=0;j<5;j++)box(x+11,y+18+j*40,42,15,2,'#d1ece6')
+ }
+ box(0,436,540,240,0,'#665c77');box(0,630,540,340,0,'#f3ba86',6)
+ for(let i=0;i<6;i++)line(i*100,562,i*100+46,562,7,paper)
+ if(walking||ride){
+ for(let j=0;j<3;j++){let x=(((j*300-t*(ride?373:78))%900)+900)%900-126
+ line(x,349,x,600,20,'#68464c');oval(x,306,72,86,'#438e72',5);oval(x-12,269,63,59,'#8cca68',5)}
+ if(ride){
+ box(-8,-10,558,145,10,'#336074',6);box(-8,490,558,475,10,'#318587',6)
+ for(let x of [16,520])line(x,80,x,600,25,ink)
+ line(0,133,540,133,10,'#ffcd79')
+ for(let x of [89,263,437])local(x,135,()=>{line(0,0,0,50,9);path('M0 42L-19 80H19Z',null,9,'#ffb347')},1,.1*wave)
+ box(125,402,290,333,48,'#204665',7);box(146,416,248,300,35,'#477bb3',5)
+ box(110,710,320,65,22,'#285584',7)
+ }else{line(435,276,435,660,12);box(368,200,135,144,15,'#246394',6);icon('bus',436,254,85);txt('XE BUÝT',436,322,21,paper)}
+ return
+ }
+ box(-10,314,560,151,4,'#ffde94',5)
+ path('M-40 316L21 260H519L580 316Z','#d05c43',5)
+ for(let x of [25,106,434,515]){box(x-30,357,60,105,25,'#814550',5);line(x,383,x,460,4,'#ecab68')}
+ box(167,198,206,266,3,'#ffe4a3',6)
+ path('M142 201L205 158H335L398 201Z','#b54839',6)
+ box(233,113,74,44,4,'#f9e5ac',5);path('M213 112L270 76L327 112Z','#d95843',5)
+ clockAt(270,258,43,9,0);box(178,309,184,39,4,'#ffefbc',3);txt('CHỢ BẾN THÀNH',270,336,19,'#9a362e')
+ path('M207 463V418A63 63 0 0 1 333 418V463Z','#603d50',5)
+ if(waiting){
+ local(820-((t*295)%1280),440,()=>{
+ box(-219,-79,442,183,28,'#32a08a',6);box(-211,-64,425,80,14,ink)
+ for(let j=0;j<6;j++){box(-203+69*j,-56,60,62,6,'#95d7eb');oval(-172+j*69,-8,14,14,'#405875')}
+ line(-207,44,205,44,12,paper);for(let x of [-139,139]){oval(x,95,37,37,ink);oval(x,95,18,18,'#bebace')}
+ })
+ box(65,612,410,97,11,'#ad573b',6);box(51,705,438,30,8,'#ed9c53',5)
+ for(let x of [88,452])line(x,737,x,804,14)
+ }
+}
+if(stage18>=2)town18()
+else if(lying){
+ wash('#1e1c48','#555094');oval(437,102,45,45,'#ffedb4')
+ for(let i=0;i<28;i++)oval((i*113)%540,i*79%215,2,2,paper)
+ box(58,214,424,722,44,'#866099',7);box(77,230,386,676,38,'#c5ace8',6)
+ box(92,260,356,263,54,'#fff1df',6)
+}else if(stage18===1){
+ wash('#81d8d6','#f9e4ab')
+ for(let x=0;x<600;x+=68)line(x,0,x,960,3,'#fff8')
+ for(let y=0;y<990;y+=68)line(0,y,540,y,3,'#fff8')
+ box(88,96,364,533,95,'#cdf1ff',10);path('M120 293L288 125H363L120 368Z','#ffffff80')
+}else if(b>=13){
+
  const [label,kind,A,B,C]=sets[b-13],night=kind==='night',sea=kind==='sea',park=kind==='park',room=kind==='room',dusk=label.includes('Hoàng hôn')||label.includes('tan tầm'),wet=label==='Đêm mưa'
  const hue=[['#fff0cc','#f9a267','#ba6753'],['#c4ebe8','#69bbb8','#4e7d91'],['#f6dedc','#df8ca0','#9c5b7c'],['#e7dcfc','#9987d5','#61559c']][b%4]
  if(room){
@@ -2171,17 +2241,44 @@ if(b>=4){
 if(s.fx===1)xx+=Math.sin(68*t)*Math.max(0,1-t*3)*20
 if(s.fx===3)scale*=1+.24*Math.exp(-7*t)*Math.sin(18*t)
 if(s.fx===4)xx-=500*(1-TWEEN.Easing.Cubic.Out(Math.min(1,4*t)))
+if(stage18>=0){
+ scale=[.94,.95,.84,.88,.69,.72,1.02,.94][stage18];yy=[412,389,448,470,527,513,445,463][stage18]
+ if(waiting)yy+=16
+ if(walking)yy-=6*Math.abs(Math.sin(6*t))
+ if(ride)yy+=3*Math.sin(8*t)
+ if(pair)xx=138
+}
+function avatar18(xx,yy,k,suit,live,worker=false){
 local(xx,yy,()=>{
 let shirt=['#ff893f','#55dfc8','#ffe067','#f372a4','#9897ff'][k],skin=['#ffdbb6','#fac699','#d99467','#ffe1c7','#ffc999'][k],hair=['#392444','#2a2037','#652f34','#472239','#2c2950'][k]
-if(!net&&b!==10&&b!==12)oval(0,348,111,17,'#110f2855')
-if(!net&&b!==10)for(let q of [-1,1]){line(q*29,221,q*34,329,32);line(q*29,221,q*34,329,17,'#47426a');box(q*43-30,316,60,26,12,paper,7)}
+if(!net&&b!==10&&b!==12&&!waiting&&!ride)oval(0,348,111,17,'#110f2855')
+if(!net&&b!==10)for(let q of [-1,1]){
+ const step=walking?q*Math.sin(6*t):0,x=q*34+step*31,y=waiting||ride?314:329-25*Math.max(0,step),pants=suit===7?'#202029':suit===9?'#245565':'#47426a'
+ const knee=waiting||ride?49*q:q*29+step*21
+ for(const w of [32,18]){let col=w===32?ink:pants;line(q*29,221,knee,waiting||ride?250:276,w,col);line(knee,waiting||ride?250:276,x,y,w,col)}
+ box(x-29,y-12,60,26,12,paper,7)}
 if(k===3)box(-117,-92,234,260,80,hair,7)
-const suit=dress17(s,b)
+
 if(suit===4)shirt='#ed7194'
 if(suit===5)shirt='#5687cd'
 if(suit===6)shirt='#fff1d5'
 if(suit===2||suit===3)shirt='#fffdf4'
+if(suit===7)shirt='#fff'
+if(suit===8)shirt='#535d43'
+if(suit===9)shirt='#227779'
 box(-74,83,148,165,42,shirt,8);
+if(suit===7){
+ for(let y of [140,174,208])box(-70,y,140,16,1,'#181821')
+ path('M-62 106L-11 110L0 123L-31 142Z M62 106L11 110L0 123L31 142Z','#14141e',3)
+ box(-7,120,14,47,2,'#fcfaf8');for(let y of [134,151])oval(0,y,3,3,ink)
+}else if(suit===8){
+ path('M-52 102L0 158L52 102Z','#e97e3c',4)
+ path('M-58 104Q-32 135 0 151Q32 135 58 104',null,13,'#303b2b')
+ box(-62,226,124,21,8,'#313a2b',3);line(0,151,0,245,7,'#262d23');line(0,151,0,245,2,'#c1b88e')
+ for(let q of [-1,1]){line(q*49,189,q*28,214,9,'#2a3427');line(q*48,188,q*27,213,3,'#879074')}
+ box(17,156,35,10,3,'#79543a',2);box(-4,148,8,17,2,'#dccea0')
+}else if(suit===9){for(let y of [157,202])box(-69,y,138,15,2,'#ecff77');line(0,125,0,244,5)}
+
 if(suit===4){
  path('M-62 180 Q-79 222 -101 265 Q0 301 101 265 Q79 220 62 180Z',shirt,7)
  line(-62,180,62,180,10,'#fff0bb')
@@ -2198,14 +2295,23 @@ if(suit===4){
 }else if(suit===2){path('M-49 107L0 129L49 107L29 155L0 133L-29 155Z','#b8d7ee',4);line(0,153,0,237,3,'#a4bccf');box(18,166,41,23,4,'#597dbc',3);txt('10A',39,182,13,'white')}if(suit===1||suit===2)path('M-35 185Q0 204 35 185L28 222H-28Z','#ffffff39',4)
 if(b!==6)for(let q of [-1,1]){let x=q*(scared?136:88),y=scared?55+Math.sin(19*t)*5:215;if(school){x=q*84;y=210;if(b===9){x=q*61;y=115+nod*20}}
 if(net){x=q*102;y=219}
-line(q*58,135,x,y,39);line(q*58,135,x,y,25,shirt);oval(x,y,17,20,skin,6)}
+if((call&&q===1)||dial)continue
+if(walking)x+=Math.sin(6*t)*25
+if(stage18===1){x=q*57;y=77+13*wave}
+if(pair){x=q*84;y=205}
+line(q*58,135,x,y,39);line(q*58,135,x,y,25,shirt)
+const band=(a,z,col,w=25)=>line(q*58+(x-q*58)*a,135+(y-135)*a,q*58+(x-q*58)*z,135+(y-135)*z,w,col)
+if(suit===7){band(.58,1,skin);band(.08,.18,'#161620',16);band(.44,.54,'#161620',23)}
+if(suit===8){band(.81,.94,'#303927',28);if(q===1){band(.12,.49,'#35422e',23);band(.15,.43,'#bdad88',4)}}
+if(suit===9)band(.41,.51,'#efff82')
+oval(x,y,17,20,skin,6)}
 local(nap&&b===8?-28:0,nap?nod*12:live?Math.sin(15*t)*2:0,()=>{
 oval(0,2,121,115,skin,8)
 for(let q of [-1,1])oval(q*118,18,15,21,skin,6)
 path('M-114 -12Q-154 -99 -52 -110L-68 -135L-4 -117Q96 -151 123 -24Q63 -21 36 -68Q8 -28 -79 -27L-97 -5Z',hair,8)
 path('M-83 -72Q-56 -100 -1 -91',null,9,'#ffffff26')
-if((!k&&!school&&(b<11||b>=13&&/game|Phòng thu/.test(sets[b-13][0])))||net){path('M-133 10C-163 -175 161 -175 133 10',null,17);for(let q of [-1,1]){box(q*121-18,-15,36,73,14,'#49dfca',7);line(q*121,8,q*121,36,5,'#fff7d1')}}
-if(k===1){box(-114,-111,225,64,28,'#50dbca',7);box(-37,-64,176,22,10,'#50dbca',6)}
+if((!k&&!school&&(b<11||b>=13&&b<base18&&/game|Phòng thu/.test(sets[b-13][0])))||net){path('M-133 10C-163 -175 161 -175 133 10',null,17);for(let q of [-1,1]){box(q*121-18,-15,36,73,14,'#49dfca',7);line(q*121,8,q*121,36,5,'#fff7d1')}}
+if(suit===9){box(-116,-119,232,72,28,shirt,7);box(-118,-68,239,20,10,'#f0eb79',6)}else if(k===1){box(-114,-111,225,64,28,'#50dbca',7);box(-37,-64,176,22,10,'#50dbca',6)}
 if(k===4)path('M-118 -44L-101 -153L-43 -117L19 -157L39 -114L107 -142L115 -37Z',hair,7)
 for(let q of [-1,1]){let x=q*45;oval(q*77,47,16,8,'#ee7b7677')
 let a=[0,9,-12,14,-16,-6,q*10,1][f]
@@ -2226,7 +2332,38 @@ else if(!audio&&(live&&Math.sin(26*t)>.05||f===2||f===6))oval(0,61,scared?20:13,
 else path(f===1||f===5?'M-25 55Q0 80 25 55':scared||f===3?'M-20 68Q0 47 20 68':'M-14 59H14',null,7)
 if(f===2)path('M92 -13Q62 36 93 33Q118 33 92 -13','#64dffc',4)
 },1,nap?(b===6?-.95:b===8?-.55:b===9?-.36:.14)+.16*nod:b===5?.13*wave:f===6?.14:f===1?-.08:0)
+if(stage18===1)for(const q of [-1,1])oval(q*57,77+wave*13,20,23,skin,5)
+if(lying){
+ line(66,126,153,34,39);line(66,126,153,34,27,shirt)
+ line(151,34,12,-40,35);line(151,34,12,-40,24,skin);oval(11,-40,18,16,skin,5)
+}
+if(call||dial){
+ line(59,131,64,155,37);line(59,131,64,155,25,shirt);if(dial)line(-59,133,-67,178,33)
+ let dx=call?124:64+Math.sin(36*t)*3,dy=call?48:162+Math.cos(27*t)*3
+ line(60,152,dx,dy+22,35);line(60,152,dx,dy+22,24,skin)
+ phone18(dx,dy,call?.85:1.08,call?.15:-.08)
+ oval(dx+18,dy+22,14,19,skin,5)
+ if(dial){let ax=dx-12+8*Math.sin(7*t),ay=dy+7*Math.cos(8*t);line(-67,178,ax,ay,31);line(-67,178,ax,ay,22,skin);oval(ax,ay,13,14,skin,4)}
+}
 },scale)
+}
+avatar18(xx,yy,pair&&s.wear===9?(screen18?.who??0):k,screen18?.wear||(pair&&s.wear===9?7:dress17(s,b)),live&&!(pair&&s.wear===9))
+if(pair)avatar18(402,506,s.worker18??(s.wear===9?s.who:1),9,s.wear===9&&!!s.line&&(!audio||amp>.014),true)
+if(lying){box(69,555+2*wave,402,374,32,'#6f70c8',7);line(93,593,446,593,12,'#bfbaff')}
+if(stage18===1){
+ box(-5,602,550,365,0,'#3d7e8a',6);oval(260,618,226,56,'#fffef2',7);oval(260,622,176,33,'#8bd0df')
+ path('M418 600V515Q418 477 361 514V541',null,28);path('M418 600V515Q418 477 361 514V541',null,17,'#c3dae1')
+ line(361,547,361,618,12,'#44c2fd')
+ for(let i=0;i<12;i++){let u=(t*1.8+i*.23)%1;oval(270+(i%2?-1:1)*(29+u*70),454+u*138,5,8,'#67dffe',2)}
+ icon('soap',85,607,82)
+}
+if(pair){
+ const u=Math.max(0,Math.min(1,(p-.15)*1.6)),h=330-76*u
+ line(456,554,459+wave*23,784,10,'#694129');icon('broom',453+wave*23,740,157,.65)
+ line(399,625,h,632,26);line(399,625,h,632,16,'#438380')
+ line(152,621,205+u*41,633,25);line(152,621,205+u*41,633,16,'#ffd4ae')
+ phone18(h,615,.75,.12);oval(h+16,631,13,13,'#ffceb2',4);oval(205+u*41,632,12,12,'#ffd4ae',4)
+}
 if(net){
  path('M0 737H540V960H0Z','#49366c',6);line(0,749,540,749,5,'#45e7d0')
  box(34,775,356,103,13,ink,5)
@@ -2263,7 +2400,9 @@ if(sub&&s.line&&p<1){let a=groups(s.line),n=(audio&&$('cue').checked?speechClock
 c.restore()}
 const key='grtc.cartoon.03',clone=o=>JSON.parse(JSON.stringify(o)),sum=a=>a.reduce((n,s)=>n+s.dur,0)
 function normalize(x){let a=Array.isArray(x)?x:x.scenes;if(!Array.isArray(a)||!a.length||a.length>80)throw Error('Cần 1–80 cảnh.')
-return {...(x.natural===true?{natural:true}:{}),...(x.series&&typeof x.series.name==='string'&&Number.isInteger(x.series.num)&&x.series.num>0?{series:{name:x.series.name.slice(0,55),id:showId(x.series.name),num:x.series.num,actors:cleanActors(x.series.actors),wardrobe:String(x.series.wardrobe||'').slice(0,350),cast:String(x.series.cast||'').slice(0,750),recap:String(x.series.recap||'').slice(0,500)}}:{}),title:String(x.title||'Chuyện mới').slice(0,70),sample:x.sample===true,subs:x.subs!==false,vol:Math.max(0,Math.min(1.5,+x.vol||0))|| (x.vol===0?0:1),noise:Number.isFinite(x.noise)?Math.max(0,Math.min(.6,x.noise)):.24,scenes:a.map(o=>{if(typeof o?.line!=='string'||o.line.length>280)throw Error('Mỗi cảnh cần trường line, tối đa 280 ký tự.');let s=shot(o.line,Math.min(30,Math.max(.6,+o.dur||words(o.line).length/4+.4)));if(typeof o.startCue==='string'&&o.startCue.trim())s.startCue=o.startCue.trim().slice(0,90);if(o.actor)s.actor=String(o.actor).slice(0,45);if(o.wear)s.wear=outfit(o.wear);if(o.southern===true)s.southern=true;s.note=String(o.note||'').slice(0,140);s.bubble=String(o.bubble||'').slice(0,24);for(let k in options){let i=typeof o[k]==='number'?o[k]:options[k].indexOf(o[k]);s[k]=Number.isInteger(i)&&options[k][i]?i:0}return s})}}
+return {...(x.natural===true?{natural:true}:{}),...(x.series&&typeof x.series.name==='string'&&Number.isInteger(x.series.num)&&x.series.num>0?{series:{name:x.series.name.slice(0,55),id:showId(x.series.name),num:x.series.num,...(typeof x.series.date18==='boolean'?{date18:x.series.date18}:{}),actors:cleanActors(x.series.actors),wardrobe:String(x.series.wardrobe||'').slice(0,350),cast:String(x.series.cast||'').slice(0,750),recap:String(x.series.recap||'').slice(0,500)}}:{}),title:String(x.title||'Chuyện mới').slice(0,70),sample:x.sample===true,subs:x.subs!==false,vol:Math.max(0,Math.min(1.5,+x.vol||0))|| (x.vol===0?0:1),noise:Number.isFinite(x.noise)?Math.max(0,Math.min(.6,x.noise)):.24,scenes:a.map(o=>{if(typeof o?.line!=='string'||o.line.length>280)throw Error('Mỗi cảnh cần trường line, tối đa 280 ký tự.');let s=shot(o.line,Math.min(30,Math.max(.6,+o.dur||words(o.line).length/4+.4)));if(typeof o.startCue==='string'&&o.startCue.trim())s.startCue=o.startCue.trim().slice(0,90);if(o.screen18&&Number.isInteger(o.screen18.who)&&options.who[o.screen18.who])s.screen18={who:o.screen18.who,wear:outfit(o.screen18.wear),listen:!!o.screen18.listen}
+if(Number.isInteger(o.worker18)&&options.who[o.worker18])s.worker18=o.worker18
+if(o.actor)s.actor=String(o.actor).slice(0,45);if(o.wear)s.wear=outfit(o.wear);if(o.southern===true)s.southern=true;s.note=String(o.note||'').slice(0,140);s.bubble=String(o.bubble||'').slice(0,24);for(let k in options){let i=typeof o[k]==='number'?o[k]:options[k].indexOf(o[k]);s[k]=Number.isInteger(i)&&options[k][i]?i:0}return s})}}
 let P=demo(),index=0,time=0,historyQ=[],running=false,raf,ac,track=null,blobURL='',mic=null,printing=false,recorder,outputURL='',task=0,sources=[],toastTimer,stamp='',voiceName='',cancelled=false
 try{let stored=localStorage.getItem(key)||localStorage.getItem('grtc.cartoon.01');if(stored)P=normalize(JSON.parse(stored))}catch{}
 let takes=new Map(),busy=false,aborter
@@ -2403,7 +2542,15 @@ function schedule(from,end,target){end=Math.min(contentTime(),end);let base=ac.c
 function connect(n,v){let gain=ac.createGain();gain.gain.value=v;n.connect(gain);gain.connect(target);sources.push(n);return gain.gain}
 if(!track)P.scenes.forEach((s,i)=>{let a=takes.get(sig(s)),at=startOf(i);if(!a||at>=end||at+s.dur<=from)return;let off=Math.max(0,from-at),len=Math.min(s.dur,a.buffer.duration,end-at)-off;if(len<=0)return;let n=ac.createBufferSource();n.buffer=a.buffer;connect(n,P.vol);n.start(base+Math.max(0,at-from),off,len)})
 if(track&&from<track.duration&&from<end){let n=ac.createBufferSource();n.buffer=track;connect(n,P.vol);n.start(base,from,Math.min(end,track.duration)-from)}
-P.scenes.forEach((s,i)=>{let t=startOf(i),j=s.sfx;if(!j||t<from-.001||t>=end-.001)return;let at=base+t-from,n=ac.createOscillator(),d=[0,.06,.18,.35,.22][j];n.type=j===1?'square':j===4?'sawtooth':'sine';n.frequency.setValueAtTime([0,840,270,1260,330][j],at);n.frequency.exponentialRampToValueAtTime([0,180,55,1220,46][j],at+d);let g=connect(n,0);g.setValueAtTime(0,at);g.linearRampToValueAtTime(Math.max(.0001,P.noise*(j===1||j===4?.32:1)),at+.006);g.exponentialRampToValueAtTime(.0001,at+d);n.start(at);n.stop(at+d)})
+P.scenes.forEach((s,i)=>{let t=startOf(i),j=s.sfx;if(!j||t<from-.001||t>=end-.001)return;if(j===5){
+ for(let delay of [0,.46])for(let hz of [440,480]){
+ let at=base+t-from+delay,d=Math.min(.29,s.dur-delay,end-t-delay)
+ if(d<.04)continue
+ let n=ac.createOscillator(),g=connect(n,0);n.frequency.value=hz
+ g.setValueAtTime(0,at);g.linearRampToValueAtTime(P.noise*.22,at+.012);g.linearRampToValueAtTime(0,at+d);n.start(at);n.stop(at+d)
+ }return
+}
+let at=base+t-from,n=ac.createOscillator(),d=[0,.06,.18,.35,.22][j];n.type=j===1?'square':j===4?'sawtooth':'sine';n.frequency.setValueAtTime([0,840,270,1260,330][j],at);n.frequency.exponentialRampToValueAtTime([0,180,55,1220,46][j],at+d);let g=connect(n,0);g.setValueAtTime(0,at);g.linearRampToValueAtTime(Math.max(.0001,P.noise*(j===1||j===4?.32:1)),at+.006);g.exponentialRampToValueAtTime(.0001,at+d);n.start(at);n.stop(at+d)})
 return base}
 async function run(from,end,target,done){stop();let id=task;try{if(!printing)await context().resume();if(id!==task)return;running=true;$('play').textContent='Ⅱ';draw(from);let base=schedule(from,end,target||ac.destination);function tick(){if(id!==task)return;let t=from+Math.max(0,ac.currentTime-base);draw(Math.min(end-.0001,t));if(printing){pr.value=Math.min(1,t/end);if(t>latestTick){watch=Date.now();latestTick=t}
 $('info').textContent='Đang xuất · '+format(t)+' / '+format(Math.round(end))+' · '+Math.round(pr.value*100)+'% · Giữ màn hình sáng.'}if(t<end){
@@ -2493,7 +2640,7 @@ $('advanced').onclick=()=>mode(false)
 $('home').onclick=()=>{if(!mic&&!busy&&!printing){stop();mode(true)}else notify('Dừng tác vụ hiện tại trước nhé.')}
 $('example').onclick=()=>{$('brief').value=$('brief').placeholder;draft=null}
 function progressAI(text,n){$('stage').textContent=text;$('meter').value=n}
-function lockAI(on){autoBusy=on;for(let k of ['dressNote','load17','continue17','wear17','wearAll','voiceVersion','original15','south','cue','delayScene','trySouth','allSouth','openSouth','testLine','literal','pasteText','pasteLoad','pickFilm','filmInput','filmStart','quitFilm','serial','showName','episode','seriesDemo','seriesForget','storyIdea','slow','recover','erase','lengthMode','advanced','brief','produce','example','secret','forget','again','dictate'])$(k).disabled=on;$('meter').hidden=$('halt').hidden=!on}
+function lockAI(on){autoBusy=on;for(let k of ['date18','dressNote','load17','continue17','wear17','wearAll','voiceVersion','original15','south','cue','delayScene','trySouth','allSouth','openSouth','testLine','literal','pasteText','pasteLoad','pickFilm','filmInput','filmStart','quitFilm','serial','showName','episode','seriesDemo','seriesForget','storyIdea','slow','recover','erase','lengthMode','advanced','brief','produce','example','secret','forget','again','dictate'])$(k).disabled=on;$('meter').hidden=$('halt').hidden=!on}
 $('halt').onclick=()=>aborter?.abort()
 const naturalMode=()=>$('lengthMode').value==='auto'
 const longMode=()=>$('lengthMode').value==='long'
@@ -2813,6 +2960,8 @@ function assign17(x,raw,ep){
   const item=raw[i],name=String(item.actor||'').trim().slice(0,45)
   if(!name)throw Error('Thiếu tên vai. Đã dừng trước khi lồng tiếng.')
   let q=a.find(v=>namesKey(v.name)===namesKey(name))
+  if(ep.date18&&!q&&/^(tôi|người kể.*|nam chính|narrator)$/iu.test(name))q=a.find(v=>v.role===0)
+  if(ep.date18&&!q&&/lao công|quét|vệ sinh/i.test(name))s.role=1
   if(!q){
    q={name,who:s.who,role:s.role}
    if(a.some(v=>v.who===q.who)){
@@ -2825,7 +2974,40 @@ function assign17(x,raw,ep){
  }
  x.series.actors=cleanActors(a)
  x.series.wardrobe=instructions
+ style18(x,ep)
 }
+function style18(x,ep){
+ const a=x.series.actors,cleaner=n=>/lao công|quét|vệ sinh/i.test(n)
+ const lead=a.find(q=>q.role===0&&!cleaner(q.name)),worker=a.find(q=>cleaner(q.name))
+ let morning=ep.num!==2,ring=false,leave=false
+ for(let s of x.scenes){
+  const staff=cleaner(s.actor),girl=s.role===1&&!staff
+  if(staff)s.wear=9
+  if(ep.date18){
+   if(/sáng (hôm sau|tôi|thứ|mai tôi)|tắm rửa|thức dậy|dậy sớm|mặc .*áo mới|đi bộ|trạm xe|bến thành/i.test(s.line)||s.place>base18&&!/vắt tay|chìm vào giấc/i.test(s.line))morning=true
+   if(ep.num===2){
+    if(/trả (lại )?(cái )?(điện thoại|máy)|lên (chiếc )?xe .*tiếp theo|nhớ nhầm/i.test(s.line))leave=true
+    if(leave)s.place=base18+3
+    else if(staff)s.place=base18+5
+    else if(girl){s.place=base18+7;s.screen18={who:lead?.who??0,wear:7,listen:true}}
+    else if(/bấm (từng |số|máy)|hồi chuông|reng reng/i.test(s.line))s.place=base18+6
+    else if(/mượn điện thoại|lao công/.test(s.line.toLowerCase()))s.place=base18+5
+    else if(!morning&&/vắt tay|chìm vào giấc|nằm suy nghĩ/i.test(s.line))s.place=base18
+    else if(/chị .*phải không|nghe máy|bắt máy/i.test(s.line))s.place=base18+7
+    else if(/đi bộ/i.test(s.line))s.place=base18+2
+    else if(/tắm rửa|rửa mặt/i.test(s.line))s.place=base18+1
+    if(s.place===base18+6&&!ring){s.sfx=5;ring=true}
+   }
+   if(!x.series.wardrobe&&!staff)s.wear=girl?8:morning?7:1
+  }
+  if(s.place===base18+5){
+   s.worker18=worker?.who??1
+   if(staff)s.screen18={who:lead?.who??0,wear:ep.date18?7:1,listen:true}
+  }
+  if(s.place>=base18){s.prop=0;s.bubble=''}
+ }
+}
+
 function slot17(ep){return 'episode17:'+JSON.stringify([showId(ep.name),ep.num])}
 async function store17(x,voices,replace=false){
  const ep=x?.series
@@ -2850,6 +3032,8 @@ async function protect17(){
   }
  }
 }
+// Snapshot the legacy profile separately before the next approval.
+try{const before=localStorage.getItem(seriesKey);if(before&&!localStorage.getItem('grtc.history.018'))localStorage.setItem('grtc.history.018',before)}catch{}
 const ready17=protect17().then(()=>true,()=>false)
 let view17=0
 async function shelf17(){
@@ -2916,6 +3100,12 @@ $('file17').onchange=async e=>{
 }
 $('continue17').onclick=()=>{showPanel(true);$('brief').oninput();$('brief').focus()}
 $('dressNote').oninput=()=>$('brief').oninput()
+function default18(ep){
+ if(!ep||![2,3].includes(ep.num))return false
+ return /^1008\s*ngày$/iu.test(ep.name.normalize('NFC'))
+}
+function dateUI18(ep){$('date18').checked=ep?.date18??!!default18(ep);$('dateInfo').hidden=!$('date18').checked}
+$('date18').onchange=()=>{$('dateInfo').hidden=!$('date18').checked;$('brief').oninput()}
 clothes.forEach((v,i)=>$('wear17').add(new Option(v,i)))
 $('wear17').onchange=()=>{stop();mark();cur().wear=+$('wear17').value;refresh()}
 $('wearAll').onclick=()=>{
@@ -2925,7 +3115,7 @@ $('wearAll').onclick=()=>{
 }
 
 function readShows(){
- try{return new Map(JSON.parse(localStorage.getItem(seriesKey)||'[]'))}catch{return new Map()}
+ try{return new Map(JSON.parse(localStorage.getItem(seriesKey)||localStorage.getItem('grtc.history.018')||'[]'))}catch{try{return new Map(JSON.parse(localStorage.getItem('grtc.history.018')||'[]'))}catch{return new Map()}}
 }
 function showId(name){return name.trim().replace(/\s+/g,' ').toLowerCase()}
 function seriesChoice(){
@@ -2943,7 +3133,7 @@ function showPanel(auto=false){
  if(!ep)return
  let last=readShows().get(ep.id)
  if(auto)$('episode').value=(last?.num||0)+1
- ep=seriesChoice()
+ ep=seriesChoice();dateUI18(ep)
  $('seriesInfo').textContent=previous(ep)?'Tiếp nối tập '+last.num+' · '+last.recap:last?'Bản ghi gần nhất là tập '+last.num+'. Chỉ tập kế tiếp dùng lại mạch truyện.':'Chưa có tập đã duyệt trên máy này.'
  $('seriesForget').hidden=!last
  $('seriesDemo').textContent='Xem thử kết tập '+ep.num+' · 0đ'
@@ -2952,19 +3142,19 @@ function showPanel(auto=false){
 function setPanel(ep){
  $('serial').checked=!!ep
  $('dressNote').value=ep?.wardrobe||'';if(ep){$('showName').value=ep.name;$('episode').value=ep.num}
- showPanel()
+ showPanel();dateUI18(ep)
 }
 async function rememberShow(){
  let ep=P.series
  if(!ep)return
  let shows=readShows(),last=shows.get(ep.id)
  if(last&&last.num>ep.num)return
- let rec={name:ep.name,num:ep.num,actors:actors17(ep,P),title:P.title,recap:ep.recap,cast:ep.cast,ending:P.scenes.slice(-3).map(s=>s.line)}
+ let rec={name:ep.name,num:ep.num,date18:ep.date18===true,actors:actors17(ep,P),title:P.title,recap:ep.recap,cast:ep.cast,ending:P.scenes.slice(-3).map(s=>s.line)}
  shows.set(ep.id,rec)
  try{
   localStorage.setItem(seriesKey,JSON.stringify([...shows]))
   try{await store17(clone(P),pack(),true)}catch{$('info').textContent+=' Chưa lưu được giọng vào kho. Hãy tải JSON trong bàn dựng.'}
-  setPanel({...ep,wardrobe:'',num:ep.num+1})
+  setPanel({name:ep.name,num:ep.num+1})
   $('nextEpisode').hidden=false
   $('nextEpisode').textContent='Viết tập '+(ep.num+1)+' · '+ep.name
   $('info').textContent+=' Đã nhớ tập '+ep.num+' trên máy.'
@@ -3007,10 +3197,10 @@ $('episode').onchange=()=>{$('episode').value=seriesChoice().num}
 $('seriesForget').onclick=()=>{
  let ep=seriesChoice()
  if(!confirm('Xóa phần ghi nhớ của “'+ep.name+'” trên máy? Bản dựng vẫn còn.'))return
- try{let shows=readShows();shows.delete(ep.id);localStorage.setItem(seriesKey,JSON.stringify([...shows]));showPanel(true);$('brief').oninput()}catch{notify('Chưa xóa được bộ nhớ.')}
+ try{let backup=new Map(JSON.parse(localStorage.getItem('grtc.history.018')||'[]'));backup.delete(ep.id);localStorage.setItem('grtc.history.018',JSON.stringify([...backup]));let shows=readShows();shows.delete(ep.id);localStorage.setItem(seriesKey,JSON.stringify([...shows]));showPanel(true);$('brief').oninput()}catch{notify('Chưa xóa được bộ nhớ.')}
 }
 $('nextEpisode').onclick=()=>{
- $('close').click();mode(true);setPanel({...P.series,wardrobe:'',num:P.series.num+1});$('brief').value='';$('brief').oninput();$('brief').focus()
+ $('close').click();mode(true);setPanel({name:P.series.name,num:P.series.num+1});$('brief').value='';$('brief').oninput();$('brief').focus()
 }
 let recent=[...readShows().values()].at(-1)
 if(recent){$('serial').checked=true;$('showName').value=recent.name;$('episode').value=recent.num+1}
@@ -3039,7 +3229,7 @@ const lines=$('literal').checked&&naturalMode()?exactLines(idea):null
 let props={startCue:{type:'string'},line:{type:'string'},note:{type:'string'},bubble:{type:'string'}}
 for(let [k,a] of Object.entries(options))props[k]={type:'integer',minimum:0,maximum:a.length-1}
 if(longMode()||naturalMode())props.optional={type:'boolean'}
-if(ep){props.actor={type:'string'};props.wear={type:'integer',minimum:0,maximum:6}}
+if(ep){props.actor={type:'string'};props.wear={type:'integer',minimum:0,maximum:clothes.length-1}}
 let schema={type:'object',properties:{title:{type:'string'},scenes:{type:'array',minItems:naturalMode()?1:longMode()?48:3,maxItems:naturalMode()||longMode()?60:12,items:{type:'object',properties:props,required:Object.keys(props)}}},required:['title','scenes']}
 if(ep){schema.properties.cast={type:'string'};schema.properties.recap={type:'string'};schema.required.push('cast','recap')}
 if(lines){
@@ -3056,8 +3246,10 @@ if($('south').checked)body.input+='\nKể tự nhiên như trò chuyện ở mi�
 if(ep){
  const prev=previous(ep),saved=prev?await dbOp('get',null,slot17(prev)).catch(()=>null):null
  const actors=actors17(prev||ep,saved?.x)
- ep={...ep,actors}
+ ep={...ep,actors,date18:$('date18').checked}
  body.input+='\nMỗi cảnh actor là tên riêng duy nhất của người nói, kể cả khi tự xưng tôi, không dùng đại từ hay tên avatar. Giữ đúng tên và mã who, role của từng người trong hồ sơ '+JSON.stringify(actors)+' và cast cũ, ưu tiên hơn quy tắc mặc định. Vai mới dùng ngoại hình chưa dùng. wear là số thứ tự từ 0 trong '+JSON.stringify(clothes)+'. Chọn đồ theo địa điểm, giữ nguyên trong cùng buổi, đồng phục ở trường, đi hẹn ưu tiên sơ mi trắng hoặc váy hoa. Chỉ dẫn riêng về đồ, không được đưa vào thoại hoặc phụ đề: '+JSON.stringify($('dressNote').value)
+ body.input+='\nCảnh bổ sung theo thứ tự từ '+base18+': '+JSON.stringify(options.place.slice(base18))+'. Ưu tiên dùng đúng cảnh, prop=0, camera=0. Tách riêng lời từng người. Khi cô lao công đưa điện thoại chọn cảnh '+(base18+5)+', actor là người nói. Khi đang gọi giữ cảnh nghe máy, không nhảy sang điểm hẹn chỉ vì có nhắc tên.'
+ if(ep.date18)body.input+=' Trang phục hẹn ưu tiên cao hơn mặc định. Dùng tên thật từ hồ sơ cho người kể và người hẹn. Người kể nam mặc áo thun tối trước đó, polo trắng sọc đen từ sáng hôm hẹn, người nữ mặc bomber xanh rêu, lao công mặc đồ lao công. Không tự thêm mô tả quần áo vào lời. '+(ep.num===2?'Người hẹn chỉ lên tiếng qua điện thoại.':'')
 }
 let data=await geminiCall(body,key,signal),raw=data.output_text||data.steps?.filter(x=>x.type==='model_output').flatMap(x=>x.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('')
 if(!raw)throw Error('Chưa nhận được kịch bản từ Gemini.')
@@ -3169,6 +3361,14 @@ const reel=[
 for(let place=0;place<options.place.length;place++){
  if(!reel.some(s=>s.place===place))reel.push({...shot('',3.5,5),place})
 }
+for(let s of reel)if(s.place>=base18){s.wear=s.place===base18?1:7;s.face=0}
+function preview18(place,wear,who){
+ pos=reel.findIndex(s=>s.place===place)
+ reel[pos]={...reel[pos],wear,who};$('accessory').value=0;elapsed=.6;freezeTour()
+}
+$('polo18').onclick=()=>preview18(base18+2,7,0)
+$('bomber18').onclick=()=>preview18(base18+2,8,3)
+$('stop18').onclick=()=>preview18(base18+5,7,0)
 reel.forEach((s,i)=>$('gallery').add(new Option(options.place[s.place],i)))
 options.prop.forEach((n,i)=>$('accessory').add(new Option(n,i)))
 $('gallery').onchange=()=>{pos=+$('gallery').value;elapsed=.5;freezeTour()}
