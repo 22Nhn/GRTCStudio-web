@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f6f5fc;font:15px/1.45 system-ui;color:#27213c}header,nav,.row,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;padding:14px 0}body>main{max-width:970px;margin:auto;padding:0 14px 32px}strong{font-size:18px;letter-spacing:-.7px}strong b{color:#6543d8}button,select,input,textarea,.file{font:inherit;font-size:16px;border:1px solid #dedbe9;background:white;color:inherit;padding:10px 12px;border-radius:13px;min-height:45px;max-width:100%;min-width:0}button,.file{cursor:pointer;font-weight:650;font-size:14px}button:active{transform:scale(.97)}select{font-size:15px}button:disabled{opacity:.48}.main{background:#6142db;color:white;border-color:#6142db}small,summary{color:#655d7e}summary{cursor:pointer;padding:12px 0;font-weight:650}article{background:white;padding:16px;border-radius:22px;box-shadow:0 5px 24px #3824740a;border:1px solid #ebe8f5}section{display:grid;grid-template-columns:2fr 3fr;gap:16px;align-items:start}canvas{width:auto;max-width:100%;height:auto;max-height:56vh;display:block;margin:auto;border-radius:15px;cursor:pointer}nav{margin:12px 0 4px}nav button,#say,.wide,.grow{flex:1}input[type=range]{width:100%;padding:0;min-height:22px;accent-color:#6643df;margin:8px 0 0}#list{overflow:auto;max-height:46vh;margin:8px 0;padding:4px;scrollbar-width:thin}.turn{display:block;max-width:87%;border:0;background:#f0ebff;padding:10px 14px;text-align:left;margin:7px 2px;border-radius:15px 15px 15px 3px;font-weight:450;font-size:16px;overflow-wrap:anywhere}.turn.r{background:#ddf6f0;margin-left:auto;border-radius:15px 15px 3px 15px}.turn b{display:block;font-size:12px;color:#6243c5}.r b{color:#146958}.current{outline:2px solid #6849d5}.sel{background:#28203f;color:white}textarea{width:100%;resize:vertical;margin:8px 0 2px}h2{font-size:17px;margin:0}p{margin:8px 0}dialog{border:0;color:inherit;width:min(470px,94vw);border-radius:21px;padding:19px;max-height:88dvh}dialog::backdrop{background:#1c153278}a{color:#603ac8}video{display:block;max-width:100%;margin:auto;max-height:55vh}label{display:block}#msg{color:#5f3cc2;font-weight:600;font-size:14px}#file{display:none}[hidden]{display:none!important}.bar{justify-content:space-between}#save{font-size:12px}progress{width:100%;accent-color:#6040ce}#clock{font-variant-numeric:tabular-nums}details{margin-top:6px}#notice{font-size:14px}#res{font-size:13px}#tools button{padding:9px}.file{display:inline-block}#filmCard{position:sticky;top:10px}
 @media(max-width:690px){section{display:block}article{padding:12px;margin-bottom:12px}#filmCard{position:static}canvas{max-height:36dvh}#list{max-height:31dvh}body>main{padding:0 9px 18px}header{padding:8px 4px}#filmCard nav{margin-top:5px}body.big canvas{max-height:66dvh}.row{gap:5px}#bg{max-width:52%}#tools{margin-top:5px}}
 #filmCard{top:6px}#modal:has(video){width:min(830px,95vw)}video{margin-top:12px;border-radius:12px}footer{padding:12px 2px}#watch{background:#ede8ff;color:#5232bd;border:0}#filmCard canvas{background:#302347}#tools{flex-wrap:wrap}@media(max-width:450px){header button,nav button{padding:8px}strong{font-size:16px}strong small{display:none}nav{gap:5px}#filmCard nav button{flex:auto}#expand{font-size:12px}#title{font-size:15px}}#books{display:grid;gap:7px;margin-top:12px}.book{text-align:left;background:#f5f3fe;overflow-wrap:anywhere}.top{margin-bottom:12px}.top a{font-size:14px}#pn,#pm,.person input{width:100%;margin:5px 0 9px}.person{padding:12px;background:#f4f3fc;border-radius:14px;margin:12px 0}.person select{flex:1;font-size:14px;padding:7px}.person button{font-size:12px;min-height:30px;margin-top:6px}#title,.turn,#heading,#selected,button{overflow-wrap:anywhere}hr{border:0;border-top:1px solid #e5dff5;margin:17px 0}#extra:empty{display:none}#save{margin-right:9px}@media(max-width:480px){header{gap:3px}#watch,#files{font-size:12px;padding:7px 8px}header strong{font-size:15px}#newProject{flex:1}.person .row{display:grid;grid-template-columns:1fr 1fr}}</style>
-<main><header><strong>GRTC <b>Cartoon</b> <small>3.1</small></strong><div class=row><button class=main id=watch>▶ Phim mẫu</button><button id=files>Dự án của tôi</button></div></header>
+<main><header><strong>GRTC <b>Cartoon</b> <small>3.2</small></strong><div class=row><button class=main id=watch>▶ Phim mẫu</button><button id=files>Dự án của tôi</button></div></header>
 <div class="row bar top"><button class=main id=newProject>＋ Tạo dự án mới</button><a href="/classic">Bản cũ</a></div><section><article id=filmCard>
 <div class="row bar"><h2 id=title>1008 ngày · Tập 4</h2><button id=expand>Phóng to</button></div>
 <div class=row style="margin-top:8px"><select id=aspect class=grow aria-label="Tỉ lệ phim"><option value="wide">16:9 · Ngang</option><option value="tall">9:16 · Dọc</option><option value="post">4:5 · Bài đăng</option></select><button id=angles>Góc máy</button></div><canvas id=film width=540 height=960 style="margin-top:9px" aria-label="Phim hoạt hình Nân và Rúc"></canvas>
@@ -24,7 +24,7 @@
 <select id=cam style="margin-top:8px;width:100%" aria-label="Góc máy"><option value=auto>Góc máy tự động</option><option value=wide>Toàn cảnh</option><option value=pair>Hai người</option><option value=reverse>Qua vai người nghe</option><option value=close>Cận người nói</option><option value=reaction>Phản ứng người nghe</option></select><textarea id=say rows=2 maxlength=240 placeholder="Nhập một câu thoại…" aria-label="Lời thoại"></textarea>
 <div class=row><button id=add class="main grow">Thêm lời Nân</button><button id=undo>Hoàn tác</button></div>
 </article></section>
-<footer><span id=save></span><small>GRTC Cartoon 3.1　•　Bản nháp trên trình duyệt này</small></footer></main>
+<footer><span id=save></span><small>GRTC Cartoon 3.2　•　Bản nháp trên trình duyệt này</small></footer></main>
 <dialog id=modal><div class="row bar"><h2 id=heading></h2><button id=close>Đóng</button></div><div id=content></div><p id=error role=status></p></dialog>
 <input type=file id=file accept=".json,application/json">
 <script>/* GRTC adaptation of https://github.com/ksvslk/cartoon2d, f4cdea7, Vietnamese visemes
@@ -737,11 +737,68 @@ function pick(type){$('file').value='';$('file').accept=type==='one'?'audio/*':'
  }catch(e){err(e.message||'Không mở được tệp.')}finally{$('content').inert=false;$('close').disabled=false}
  };$('file').click()}
 modal.oncancel=e=>{if($('close').disabled)e.preventDefault()}
+function windowsVox(){
+ const area=$('win32'), go=$('run32'), status=$('state32'), bar=$('bar32'), backup=$('backup32')
+ const count=()=>rows.filter(speech).length
+ const update=()=>{bar.max=rows.length;bar.value=count();status.textContent=count()+' / '+rows.length+' câu có giọng';backup.disabled=!count();go.textContent=count()===rows.length?'▶ Xem thử':count()?'Tiếp tục tạo giọng':'Tạo giọng trên Windows'}
+ update()
+ if(/Android|iPhone|iPad/i.test(navigator.userAgent)){area.open=false;$('cloud32').open=true}
+ $('setup32').onclick=()=>download(new Blob(["@echo off\r\ntitle GRTC Vox - Windows x64\r\necho GRTC Vox - First download about 3.7 GB. Keep this window open.\r\npowershell.exe -NoProfile -Command \"$ErrorActionPreference='Stop'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $root=Join-Path $env:LOCALAPPDATA 'GRTC-Vox-b13759'; New-Item -ItemType Directory -Force -Path $root | Out-Null; Set-Location -LiteralPath $root; function Get-GrtcAsset($name,$url,$sha){  if(!(Test-Path $name) -or (Get-FileHash $name -Algorithm SHA256).Hash -ne $sha){   Write-Host ('Downloading '+$name);   & curl.exe --fail --location --retry 2 --output ($name+'.part') $url;   if($LASTEXITCODE -ne 0 -or (Get-FileHash ($name+'.part') -Algorithm SHA256).Hash -ne $sha){throw ('Download/checksum failed for '+$name)};   Move-Item ($name+'.part') $name -Force;  }; }; $hf='https://huggingface.co/ggml-org/VoxCPM2-GGUF/resolve/7ea3060b0878d56dc14325b24daadd18de7a943c/'; Get-GrtcAsset 'llama.zip' 'https://github.com/ggml-org/llama.cpp/releases/download/b13759/llama-b13759-bin-win-cpu-x64.zip' 'd19bc55b02fa0d1ed29f3b7b5330b3b710a50a1c8bc63321d8b9d47fa9530027'; Get-GrtcAsset 'model.gguf' ($hf+'VoxCPM2-Q8_0.gguf') 'b09cd3afab454f23922632fd474aa0d5d667e128e8bf36e81e77ec7e71fac64b'; Get-GrtcAsset 'audio.gguf' ($hf+'mmproj-VoxCPM2-BF16.gguf') '2d0be367461d11e12a8544487491936a8f1d61d70d5313bb25dd50a4693be2ee'; Expand-Archive -LiteralPath llama.zip -DestinationPath engine -Force; $server=Get-ChildItem engine -Recurse -Filter llama-server.exe | Select-Object -First 1; Write-Host 'Keep this window open. When the server is listening, return to GRTC.'; & $server.FullName -m model.gguf -mm audio.gguf -c 2048 -np 1 --host 127.0.0.1 --port 18719 --cors-origins https://grtcstudio.pages.dev --no-webui;\"\r\npause\r\n"],{type:'application/octet-stream'}),'GRTC-Vox.cmd')
+ backup.onclick=saveJSON
+ let ctrl
+ modal.addEventListener('close',()=>ctrl?.abort(),{once:true})
+ go.onclick=async()=>{
+  if(ctrl){ctrl.abort();return}
+  if(count()===rows.length){modal.close();$('play').click();return}
+  ctrl=new AbortController()
+  const signal=ctrl.signal, version=loading
+  go.textContent='Dừng và giữ tiến độ'
+  err('')
+  for(const el of [$('nb'),$('merge'),$('single')])el.disabled=true
+  let persisted=true
+  try{
+   const refs=JSON.parse(window.voxCode.split('examples=')[1].split('\n')[0])
+   const pins=JSON.parse(window.voxCode.split('pin in enumerate(')[1].split('):')[0])
+   const ctx=new OfflineAudioContext(1,1,24000)
+   for(const [i,s] of rows.entries()){
+    if(speech(s))continue
+    const k=sig(s),previous=await dbCall(clipKey(k));signal.throwIfAborted();if(previous){try{const saved=await decode(previous);signal.throwIfAborted();if(loading===version){cache.set(k,saved);continue}}catch{signal.throwIfAborted()}}
+    const r=project.cast[s.role].voice,p=pins[r]
+    status.textContent='Đang đọc câu '+(i+1)+' / '+rows.length+' · '+names[s.role]
+    const body={input:'('+(p?.style||'A middle-aged Vietnamese woman, kind and conversational, Southern Saigon accent')+', natural pace)'+s.line,seed:p?.seed??78,n_predict:190,response_format:'wav'}
+    if(refs[r])body.speaker_ref_b64=refs[r]
+    let resp
+    try{resp=await fetch('http://127.0.0.1:18719/tts',{method:'POST',body:JSON.stringify(body),headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal})}
+    catch{throw Error('Chưa kết nối được. Mở GRTC-Vox.cmd, đợi tải xong và cho phép Chrome truy cập mạng cục bộ của máy này rồi thử lại.')}
+    if(!resp.ok)throw Error('Vox trả HTTP '+resp.status+'. Kiểm tra cửa sổ Vox rồi thử lại.')
+    const bytes=await resp.arrayBuffer()
+    if(bytes.byteLength<44||bytes.byteLength>16000000||new DataView(bytes).getUint32(0)!==0x52494646)throw Error('Vox trả về tệp WAV không hợp lệ.')
+    const buffer=await ctx.decodeAudioData(bytes)
+    if(buffer.duration<.25||buffer.duration>29.94)throw Error('Kiểm tra độ dài câu '+(i+1))
+    const data=bytes64(new Uint8Array(await wav15(buffer).arrayBuffer()))
+    signal.throwIfAborted()
+    if(loading!==version||rows[i]!==s||sig(s)!==k)throw Error('Dự án đã đổi.')
+    if(!speech(s)){
+     cache.set(k,{buffer,data})
+     if(!await dbCall(clipKey(k),data))persisted=false
+    }
+    signal.throwIfAborted()
+    bar.value=count();backup.disabled=false
+   }
+  }catch(e){if(!signal.aborted)err(e.message)}
+  finally{
+   if(version===loading){render(now);update();if(!persisted)status.textContent+=' · Bộ nhớ đầy, hãy tải bản sao ngay.'}
+   if($('run32')===go)for(const el of [$('nb'),$('merge'),$('single')])el.disabled=false
+   ctrl=null
+  }
+ }
+}
+
 on('sound',()=>{
  if(!rows.length)return msg('Thêm ít nhất một câu.')
- popup('Giọng Vox · '+project.name,'<p>Vox dùng giọng đã chọn cho từng vai. Điện thoại chỉ cần trình duyệt.</p><button id=nb class=main>1 · Tải sổ Vox</button><p>2 · Mở <a target="_blank" rel="noopener" href="https://colab.research.google.com/">Google Colab</a>, tải sổ .ipynb lên và chọn Chạy tất cả. Colab nhận lời thoại và mẫu giọng, tải mô hình trên máy ảo. Có thể phải chờ tài nguyên.</p><button id=merge>3 · Ghép GRTC-giong.json</button><details><summary>Nhập âm thanh riêng cho một câu</summary><select id=which></select><p><button id=single>Chọn tệp âm thanh</button></p><small>Các câu trùng lời và cùng vai dùng chung giọng.</small></details>')
+ popup('Giọng Vox · '+project.name,'<details open id=win32><summary><b>Vox trên Windows</b></summary><p>Đã mở Vox? Bấm tạo giọng ngay. Chỉ đọc những câu còn thiếu.</p><button id=setup32>Tải GRTC-Vox.cmd</button><p><small>Lần đầu, mở tệp trên Windows x64 nếu máy cho phép. Đợi tải khoảng 3,7 GB. Giữ cửa sổ Vox mở và cho phép kết nối cục bộ khi Chrome hỏi.</small></p><progress style="width:100%" id=bar32></progress><p id=state32 role=status></p><div class=row><button id=run32 class=main></button><button id=backup32>Tải dự án kèm giọng</button></div><small>Đóng để dừng. Tải bản sao trước khi rời máy net.</small></details><details id=cloud32><summary>Colab · Điện thoại</summary><p>Vox dùng giọng đã chọn cho từng vai. Điện thoại chỉ cần trình duyệt.</p><button id=nb class=main>1 · Tải sổ Vox</button><p>2 · Mở <a target="_blank" rel="noopener" href="https://colab.research.google.com/">Google Colab</a>, tải sổ .ipynb lên và chọn Chạy tất cả. Colab nhận lời thoại và mẫu giọng, tải mô hình trên máy ảo. Có thể phải chờ tài nguyên.</p><button id=merge>3 · Ghép GRTC-giong.json</button></details><details><summary>Nhập âm thanh riêng cho một câu</summary><select id=which></select><p><button id=single>Chọn tệp âm thanh</button></p><small>Các câu trùng lời và cùng vai dùng chung giọng.</small></details>')
  rows.forEach((s,i)=>$('which').add(new Option((i+1)+' · '+s.actor+' · '+s.line.slice(0,30),i)));$('which').value=Math.max(current,0)
- on('nb',()=>notebook().catch(e=>err(e.message)));on('merge',()=>pick('voices'));on('single',()=>pick('one'))
+ windowsVox();on('nb',()=>notebook().catch(e=>err(e.message)));on('merge',()=>pick('voices'));on('single',()=>pick('one'))
 })
 let finished=false
 on('exp',()=>{
