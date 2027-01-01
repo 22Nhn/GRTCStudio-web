@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f6f5fc;font:15px/1.45 system-ui;color:#27213c}header,nav,.row,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;padding:14px 0}body>main{max-width:970px;margin:auto;padding:0 14px 32px}strong{font-size:18px;letter-spacing:-.7px}strong b{color:#6543d8}button,select,input,textarea,.file{font:inherit;font-size:16px;border:1px solid #dedbe9;background:white;color:inherit;padding:10px 12px;border-radius:13px;min-height:45px;max-width:100%;min-width:0}button,.file{cursor:pointer;font-weight:650;font-size:14px}button:active{transform:scale(.97)}select{font-size:15px}button:disabled{opacity:.48}.main{background:#6142db;color:white;border-color:#6142db}small,summary{color:#655d7e}summary{cursor:pointer;padding:12px 0;font-weight:650}article{background:white;padding:16px;border-radius:22px;box-shadow:0 5px 24px #3824740a;border:1px solid #ebe8f5}section{display:grid;grid-template-columns:2fr 3fr;gap:16px;align-items:start}canvas{width:auto;max-width:100%;height:auto;max-height:56vh;display:block;margin:auto;border-radius:15px;cursor:pointer}nav{margin:12px 0 4px}nav button,#say,.wide,.grow{flex:1}input[type=range]{width:100%;padding:0;min-height:22px;accent-color:#6643df;margin:8px 0 0}#list{overflow:auto;max-height:46vh;margin:8px 0;padding:4px;scrollbar-width:thin}.turn{display:block;max-width:87%;border:0;background:#f0ebff;padding:10px 14px;text-align:left;margin:7px 2px;border-radius:15px 15px 15px 3px;font-weight:450;font-size:16px;overflow-wrap:anywhere}.turn.r{background:#ddf6f0;margin-left:auto;border-radius:15px 15px 3px 15px}.turn b{display:block;font-size:12px;color:#6243c5}.r b{color:#146958}.current{outline:2px solid #6849d5}.sel{background:#28203f;color:white}textarea{width:100%;resize:vertical;margin:8px 0 2px}h2{font-size:17px;margin:0}p{margin:8px 0}dialog{border:0;color:inherit;width:min(470px,94vw);border-radius:21px;padding:19px;max-height:88dvh}dialog::backdrop{background:#1c153278}a{color:#603ac8}video{display:block;max-width:100%;margin:auto;max-height:55vh}label{display:block}#msg{color:#5f3cc2;font-weight:600;font-size:14px}#file{display:none}[hidden]{display:none!important}.bar{justify-content:space-between}#save{font-size:12px}progress{width:100%;accent-color:#6040ce}#clock{font-variant-numeric:tabular-nums}details{margin-top:6px}#notice{font-size:14px}#res{font-size:13px}#tools button{padding:9px}.file{display:inline-block}#filmCard{position:sticky;top:10px}
 @media(max-width:690px){section{display:block}article{padding:12px;margin-bottom:12px}#filmCard{position:static}canvas{max-height:36dvh}#list{max-height:31dvh}body>main{padding:0 9px 18px}header{padding:8px 4px}#filmCard nav{margin-top:5px}body.big canvas{max-height:66dvh}.row{gap:5px}#bg{max-width:52%}#tools{margin-top:5px}}
 #filmCard{top:6px}#modal:has(video){width:min(830px,95vw)}video{margin-top:12px;border-radius:12px}footer{padding:12px 2px}#watch{background:#ede8ff;color:#5232bd;border:0}#filmCard canvas{background:#302347}#tools{flex-wrap:wrap}@media(max-width:450px){header button,nav button{padding:8px}strong{font-size:16px}strong small{display:none}nav{gap:5px}#filmCard nav button{flex:auto}#expand{font-size:12px}#title{font-size:15px}}#books{display:grid;gap:7px;margin-top:12px}.book{text-align:left;background:#f5f3fe;overflow-wrap:anywhere}.top{margin-bottom:12px}.top a{font-size:14px}#pn,#pm,.person input{width:100%;margin:5px 0 9px}.person{padding:12px;background:#f4f3fc;border-radius:14px;margin:12px 0}.person select{flex:1;font-size:14px;padding:7px}.person button{font-size:12px;min-height:30px;margin-top:6px}#title,.turn,#heading,#selected,button{overflow-wrap:anywhere}hr{border:0;border-top:1px solid #e5dff5;margin:17px 0}#extra:empty{display:none}#save{margin-right:9px}@media(max-width:480px){header{gap:3px}#watch,#files{font-size:12px;padding:7px 8px}header strong{font-size:15px}#newProject{flex:1}.person .row{display:grid;grid-template-columns:1fr 1fr}}#grid34{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:6px;margin:10px 0 18px}#grid34 button{padding:4px 3px 8px;font-size:12px;line-height:1.35}#grid34 canvas{width:100%;max-height:none;margin-bottom:6px;border-radius:9px}#grid34 [aria-pressed=true]{border-color:#6543df;background:#ede8ff;box-shadow:inset 0 0 0 2px #6543df;color:#5130ae}#modal:has(#grid34){width:min(650px,96vw)}#who34{width:100%}#modal:has(#grid34) #content>.row{position:sticky;bottom:0;background:white;padding:6px 0}</style>
-<main><header><strong>GRTC <b>Cartoon</b> <small>4.0</small></strong><div class=row><button class=main id=watch>▶ Phim mẫu</button><button id=files>Dự án của tôi</button></div></header>
+<main><header><strong>GRTC <b>Cartoon</b> <small>4.1</small></strong><div class=row><button class=main id=watch>▶ Phim mẫu</button><button id=files>Dự án của tôi</button></div></header>
 <div class="row bar top"><button class=main id=newProject>＋ Tạo dự án mới</button><a href="/classic">Bản cũ</a></div><section><article id=filmCard>
 <div class="row bar"><h2 id=title>1008 ngày · Tập 4</h2><button id=expand>Phóng to</button></div>
 <div class=row style="margin-top:8px"><select id=aspect class=grow aria-label="Tỉ lệ phim"><option value="wide">16:9 · Ngang</option><option value="tall">9:16 · Dọc</option><option value="post">4:5 · Bài đăng</option></select><button id=angles>Góc máy</button></div><canvas id=film width=540 height=960 style="margin-top:9px" aria-label="Phim hoạt hình Nân và Rúc"></canvas>
@@ -17,14 +17,14 @@
 </article><article>
 <div class="row bar"><h2><span id=genre>Hội thoại</span> <small id=count></small></h2><button id=paste>Dán kịch bản</button></div>
 <button class=main id=redraw style="width:100%;margin-top:8px">✨ AI tự dựng phim</button><small>Tự phân vai khi dán kịch bản mới. Nếu đã có lời, tự chọn lại cảnh và giữ giọng.</small><p id=notice>Đoạn mẫu để thử chuyển động. <button id=clear>Bắt đầu viết</button></p>
-<div id=list></div>
+<button hidden id="intro41" style="width:100%;margin:8px 0">＋ Thêm lời mở đầu và bìa Nhà giả kim</button><div id=list></div>
 <div class="row bar"><small id=tip>Chạm câu để sửa lời hoặc giọng</small><div class=row id=tools hidden><button id=fix40>Sửa giọng câu này</button><button id=up>↑</button><button id=down>↓</button><button id=remove>Xóa</button><button id=cancel>Hủy</button></div></div>
 <hr style="border:none;border-top:1px solid #ebe7f5">
 <div class=row><button id=nan>Nân</button><button id=ruc>Rúc</button><span class=row id=extra></span><select class=grow id=bg aria-label="Bối cảnh"></select></div>
 <select id=cam style="margin-top:8px;width:100%" aria-label="Góc máy"><option value=auto>Góc máy tự động</option><option value=wide>Toàn cảnh</option><option value=pair>Hai người</option><option value=reverse>Qua vai người nghe</option><option value=close>Cận người nói</option><option value=reaction>Phản ứng người nghe</option></select><textarea id=say rows=2 maxlength=240 placeholder="Nhập một câu thoại…" aria-label="Lời thoại"></textarea>
 <div class=row><button id=add class="main grow">Thêm lời Nân</button><button id=undo>Hoàn tác</button></div>
 </article></section>
-<footer><span id=save></span><small>GRTC Cartoon 4.0　•　Bản nháp trên trình duyệt này</small></footer></main>
+<footer><span id=save></span><small>GRTC Cartoon 4.1　•　Bản nháp trên trình duyệt này</small></footer></main>
 <dialog id=modal><div class="row bar"><h2 id=heading></h2><button id=close>Đóng</button></div><div id=content></div><p id=error role=status></p></dialog>
 <input type=file id=file accept=".json,application/json">
 <script>/* GRTC adaptation of https://github.com/ksvslk/cartoon2d, f4cdea7, Vietnamese visemes
@@ -239,12 +239,59 @@ function plan35(input){
 const sets33={pyramid:'Kim tự tháp',ruin:'Nhà thờ đổ nát',field:'Đồng cừu',town:'Thị trấn',port:'Bến tàu',market:'Chợ Tangier',shut:'Chợ đêm',shop:'Tiệm pha lê',road:'Đoàn lữ hành',well:'Giếng nước',oasis:'Ốc đảo',hawk:'Chim ưng',tent:'Lều thủ lĩnh',nightcamp:'Trại đêm',camp:'Trại lính',cliff:'Vách đá',storm:'Bão cát',abbey:'Tu viện',gold:'Rương vàng'}
 const costumes33={10:'Chăn cừu',11:'Tạp dề',12:'Lữ khách',13:'Vua',14:'Thương nhân',15:'Áo choàng đen',16:'Khăn ngọc',17:'Áo đỏ',18:'Trẻ nhỏ',19:'Bà lão',20:'Học giả',21:'Lính gác',22:'Dẫn đường'}
 const cues33={"76808335": 1, "1534717687": 2, "680364611": 2, "3914918387": 2, "2083245743": 2, "2137622190": 3, "837656309": 4, "1415060564": 4, "2234015957": 4, "119283905": 5, "424778224": 5, "3923556614": 5, "4255817230": 6, "2111514961": 6, "768693099": 6, "1658810878": 7, "3379248577": 7, "933472056": 8, "7736544": 8, "1824656273": 8, "156024725": 9, "2415384981": 10, "1421470818": 11, "2184374176": 11, "3166405551": 11, "2306270580": 11, "2748968497": 12, "181514784": 12, "3996602987": 12, "2218430012": 13, "3514482890": 13, "2188603714": 13, "4145865955": 14, "2698435955": 15, "3259809347": 15, "187282700": 16, "4227384384": 16, "3596702673": 17, "758780122": 18, "1761619649": 18, "3219566789": 19, "1238351489": 20, "1450471856": 21, "84798530": 21, "2238242374": 22, "1435187861": 22, "3347848349": 22, "2889385758": 23, "1368458290": 23, "1606778355": 24, "1698966469": 24, "444455310": 25, "2376735646": 25, "2128269271": 26, "2689696894": 27, "1124885478": 28, "1194449925": 28, "4079635409": 28, "1004049706": 29, "207826645": 29, "1182473323": 29, "124917563": 30, "416636180": 30, "3580728059": 31, "4065713250": 32, "850968506": 32, "2359719536": 32, "3031306614": 33, "1719058149": 33, "2120460532": 34, "2256025206": 34, "98801109": 35, "496493546": 35, "476371334": 35, "2659411777": 36, "46640174": 37, "4031816929": 37, "2463339546": 38, "4276675815": 39, "2173624103": 40, "985398274": 40, "2902568623": 40, "2981195361": 40, "2186544311": 41, "538717414": 41, "3179768083": 41, "478349336": 41, "4098831520": 42, "4121932281": 42, "2626830717": 42, "3721594245": 43, "3559378544": 44, "284728431": 44, "1754789781": 45, "3905687048": 45, "894449263": 45, "1181793617": 46, "1260701919": 47, "2612259006": 48, "3273593870": 49, "1765054763": 50, "2362226570": 51, "1412937331": 51, "2748151081": 51, "866574670": 52, "3730745610": 52, "791929513": 53, "2720408628": 54, "284197101": 54, "230076173": 55, "4241602739": 55, "3626728250": 56, "3520863685": 57, "284727002": 57, "3210204261": 58, "1504461535": 59, "1655225916": 59, "1070920738": 59, "2863020955": 60, "224": 60, "3471838939": 60, "3013315076": 61, "3297762273": 62, "168563377": 62, "3114160623": 63, "1527101909": 63, "3163137404": 63, "3389982586": 64, "2895598121": 64, "3875363356": 64, "3311744192": 65, "3721302253": 65, "2231037259": 66, "3299889469": 67, "2123208846": 68, "2897933542": 68, "1826707994": 68, "2960560266": 69, "2841602429": 69, "4150750171": 69, "563193039": 70, "1682088669": 70, "3107674127": 71, "2603344927": 71, "1120145894": 72, "1052303644": 73, "996959551": 74, "2796303176": 75, "1109876158": 75, "709706600": 76, "871010777": 77, "2203440894": 78, "962605841": 79, "350226301": 80, "4270305784": 80, "767391356": 81, "3855417615": 82, "3221298692": 82, "2133498748": 82, "3819289530": 83, "2081300083": 83, "1208098261": 84, "1106222065": 84, "3137418371": 84, "3782518662": 85, "1865763623": 86, "3843177670": 87, "1235065802": 88, "3734581906": 88, "2241006089": 89, "1593086352": 89, "2579134973": 90, "2218563053": 90, "3053973797": 90, "1604533042": 91, "56103072": 91, "1220609778": 92, "4023454048": 93, "3042285625": 94, "2728108204": 94, "2313693075": 94, "992854938": 95, "3555699468": 95, "3046994735": 96, "692762397": 96, "1504714491": 97, "720153162": 97, "4177463018": 98, "3998928036": 98, "1030739212": 99, "1083579682": 100, "1311553089": 100, "1330529228": 100, "3943710852": 101, "2679309869": 101, "618420309": 102, "754082175": 102, "392238868": 103, "2268839260": 104, "3209978481": 105, "2587303140": 105, "2409299767": 106, "2947501644": 106, "1866120640": 106, "174205877": 107, "4942280": 107, "294978615": 108, "2624928085": 108, "3188959291": 109, "1315357862": 109, "2308568704": 110, "2030030673": 111, "1504512169": 112, "1363914625": 112, "920447560": 113, "1211043208": 114, "3903300249": 114, "3529406067": 115, "3007153649": 116}
+function book41(c,w,h,t){
+ c.save()
+ const wide=w>680,scale=Math.min(.88,w/360),x=wide?w*.29:w/2
+ const grad=(y,end,a,b)=>{let g=c.createLinearGradient(0,y,0,end);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+ const rect=(x,y,w,h,a)=>{c.fillStyle=a;c.fillRect(x,y,w,h)}
+ const disc=(x,y,r,a)=>{c.fillStyle=a;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+ const paint=(d,col)=>{c.fillStyle=col;c.fill(new Path2D(d))}
+ const title=(str,x,y,z,color,max=260)=>{c.fillStyle=color;c.font='bold '+z+'px Georgia, "DejaVu Serif",serif';c.textAlign='center';c.fillText(str,x,y,max)}
+ rect(0,0,w,h,grad(0,435,'#12112c','#a14544'))
+ for(let i=0;i<98;i++)disc((i*179+t*1.4)%w,(i*i*31)%340,.55+.75*Math.cos(t+i)**2,'#ffe7b7bb')
+ for(let i=0;i<3;i++){
+ c.beginPath();c.moveTo(0,h)
+ for(let j=0;j<=w+5;j+=5)c.lineTo(j,329+i*59+29*Math.sin(j*.009+i*2+t*.08))
+ c.lineTo(w,h);c.fillStyle=['#cd7041','#84383c','#281833'][i];c.fill()
+ }
+ if(wide){
+ const lines=t<10?['Ước mơ nào','bạn vẫn để','đến ngày mai?']:['Một giấc mơ.','Một đàn cừu.','Một kho báu.']
+ title('G R T C    /    K Ể   C H U Y Ệ N',w*.706,129,14,'#fcd591',390)
+ lines.forEach((v,i)=>title(v,w*.706,205+56*i,46,i===2?'#ffd57a':'#ffedd3',w*.44))
+ }
+ c.translate(x,228+3*Math.sin(t*.6));c.rotate(-.024+.013*Math.sin(t*.37));c.scale(scale,scale)
+ c.shadowBlur=24;c.shadowColor='#090418bd';c.shadowOffsetY=12
+ rect(-144,-218,296,441,'#3c1630');c.shadowBlur=0;c.shadowOffsetY=0
+ rect(-137,-214,285,433,'#e7c185');rect(-145,-221,286,437,grad(-220,201,'#321333','#b44023'))
+ rect(-145,-221,10,437,'#641e27')
+ disc(0,36,93,'#f7ad36');disc(0,36,75,'#ffda71')
+ for(let i=0;i<42;i++){c.save();c.translate(0,36);c.rotate(i*Math.PI/21);rect(-.8,96,1.6,i%2?9:18,'#f2be62');c.restore()}
+ paint('M-134 109L-65 37L-15 99L29 6L128 112V202H-134Z','#84332c')
+ paint('M29 6L44 98L128 112Z M-65 37L-58 107L-15 99Z','#45172c')
+ paint('M-134 105Q-59 76 20 106T141 93V216H-134Z','#df7726')
+ paint('M-134 117Q-25 172 141 112V216H-134Z','#f9bf4f')
+ paint('M-134 167Q-20 119 141 167V216H-134Z','#581933')
+ for(let i=0;i<2;i++){c.strokeStyle='#ffc56a';c.lineWidth=1.3;c.strokeRect(-126+4*i,-211+4*i,257-8*i,414-8*i)}
+ title('PAULO COELHO',2,-172,18,'#ffda82')
+ title('NHÀ',2,-119,45,'#fff2c4');title('GIẢ KIM',2,-71,43,'#fff2c4',233)
+ for(let j of [-1,0,1]){c.save();c.translate(2+j*21,181);c.rotate(Math.PI/4);const r=j?3:6;rect(-r,-r,r*2,r*2,'#ffdc8b');c.restore()}
+ c.restore()
+}
+
+const introLines41=["Nói thật với mình nha, có ước mơ nào bạn cứ hẹn… để mai không?", "Có phải vì cơm áo gạo tiền, bạn chưa dám bắt đầu?", "Hay còn chuyện gì khác mà chỉ mình bạn biết?", "Mình kể bạn nghe một câu chuyện trong cuốn Nhà giả kim của Paulo Coelho nha.", "Có một cậu chăn cừu đã bán cả đàn cừu để đi tìm kho báu.", "Vậy mà khi đến được nơi mình mơ thấy, cậu lại nghe câu này."]
 function story33(){
+ const intro=project.id!=='duo'&&rows[0]?.line===introLines41[0]
+ const book=project.id!=='duo'&&(/nhà giả kim/i.test(project.name)||rows.some(s=>/santiago/i.test(s.line))&&rows.some(s=>/kim tự tháp/i.test(s.line)))
+ $('intro41').hidden=!book||!rows.length||intro||rows.length>1194
+ let introCount=0
+ if(intro){while(introCount<introLines41.length&&rows[introCount]?.line===introLines41[introCount])introCount++}
+ rows.forEach((s,i)=>{s.book41=i<introCount;s.hasIntro41=intro})
+
  const enabled=project.id!=='duo'&&(/nhà giả kim/i.test(project.name)||rows.some(s=>/santiago/i.test(s.line))&&rows.some(s=>/kim tự tháp/i.test(s.line)))
  const known33=enabled&&rows.some(r=>/santiago/i.test(r.line));let n=1
  for(const s of rows){
  delete s.film33
- if(!enabled)continue
+ if(!enabled||s.book41)continue
  const l=s.line.normalize().toLowerCase().match(/[\p{L}\d]+/gu)?.slice(0,6).join(' ')||''
  const hash=Array.from(l).reduce((a,b)=>(Math.imul(a,31)+b.codePointAt(0))>>>0,0)
  n=cues33[hash]||n
@@ -601,6 +648,7 @@ if(call||dial){
  avatar18(270,238,0,s.previewFace.look,false,false,1)
  c.restore();return
  }
+ if(s.book41){book41(c,W,H,clock)}else{
  const first=!!s.first,mode=s.cam&&s.cam!=='auto'?s.cam:first&&t<1.5?'wide':p>.77&&s.dur>2.5?'reaction':s.index%3===2?'pair':s.index%2?'close':'reverse'
  const focus=!solo&&mode==='reaction'?1-s.role:s.role,dir=solo?0:focus?-1:1
  const near=['close','reverse','reaction'].includes(mode),over=!solo&&mode==='reverse',mid=mode==='pair'
@@ -795,13 +843,14 @@ if(s.insert==='blade'){
  if(a>0)for(let j=0;j<12;j++)oval(W*(.37+.15*a*Math.sin(7*j)),417-29*Math.sin(Math.PI*a+j*.23),8+a*11,6+a*5,'#f9c68488')
  for(let j=0;j<6&&a>0;j++){const q=smooth(a*1.3-j*.05);oval(W*(.39+.03*j+q*.12),334+q*90-60*Math.sin(q*Math.PI),8,5,'#ffcc48',2)}
  }
- if(n40===1||n40===2&&s.index===1&&t<1.1){
+ if(!s.hasIntro41&&(n40===1||n40===2&&s.index===1&&t<1.1)){
  const size=Math.min(28,W/16),x=W*.5
  box(W*.035,16,W*.93,2.8*size,13,'#20152ee6')
  txt('Mất sạch vàng rồi,',x,16+size*1.08,size,paper)
  txt('bạn đào tiếp hay bỏ cuộc?',x,16+size*2.22,size,'#ffdb7b')
  }
 
+ }
  const parts=[],a=words(s.line),limit=W<480?20:24
  for(let w of a){if(!parts.length||parts.at(-1).length+w.length>limit)parts.push(w);else parts[parts.length-1]+=' '+w}
  const n=Math.min(Math.floor(p*parts.length),Math.max(0,parts.length-1)),sub=parts.slice(n,n+1),fs=Math.min(27,W/13.5)
@@ -849,7 +898,7 @@ function render(pos=0){story33();
  const shots=plan35(rows.map(s=>({line:s.line,face:s.face,custom33:s.custom33,scene:s.film33,n:s.film33?.n})))
  rows.forEach((s,i)=>{s.direct40=s.film33&&!s.custom33?shots[i]:null})
  $('notice').hidden=!demo;$('title').textContent=project.name+' · Tập '+ep;$('count').textContent='('+rows.length+')';$('list').replaceChildren();current=-1
- rows.forEach((s,i)=>{const b=document.createElement('button'),a=document.createElement('b');b.className='turn'+(s.role?' r':'');a.textContent=names[s.role]+' · '+(s.film33?(sets33[s.film33.set]||places[s.film33.set])+' · '+(costumes33[s.film33.right?s.film33.second:s.film33.hero]||kit.roles[(s.film33.right?s.film33.second:s.film33.hero)-30]):places[s.bg])+(speech(s)?' ✔':'');b.append(a,s.line)
+ rows.forEach((s,i)=>{const b=document.createElement('button'),a=document.createElement('b');b.className='turn'+(s.role?' r':'');a.textContent=names[s.role]+' · '+(s.book41?'Bìa Nhà giả kim':s.film33?(sets33[s.film33.set]||places[s.film33.set])+' · '+(costumes33[s.film33.right?s.film33.second:s.film33.hero]||kit.roles[(s.film33.right?s.film33.second:s.film33.hero)-30]):places[s.bg])+(speech(s)?' ✔':'');b.append(a,s.line)
  b.onclick=()=>{stop();edit=i;$('cam').value=s.cam;choose(s.role);$('bg').value=s.bg;$('say').value=s.line;$('tools').hidden=false;$('tip').textContent='Câu '+(i+1);draw(s.start+.01);store()}
  $('list').append(b)})
  plan()
@@ -865,6 +914,16 @@ function render(pos=0){story33();
  $('check40').hidden=!issues.children.length
  draw(pos);store();$('undo').disabled=!history4.length
 }
+on('intro41',()=>{
+ if($('intro41').hidden||rows.length>1194)return
+ if(edit>=0||$('say').value.trim()){msg('Lưu hoặc hủy câu đang sửa trước nhé.');return}
+ if(!store()){msg('Bộ nhớ đầy. Tải JSON trước nhé.');return}
+ try{localStorage.setItem(key+ep+'.beforeAI',localStorage.getItem(key+ep))}catch{msg('Chưa đủ chỗ lưu bản sao.');return}
+ const r=Math.max(0,names.findIndex(n=>/người kể|lời dẫn/i.test(n)))
+ backup();rows=[...introLines41.map(l=>row(r,l,'pyramid')), ...rows];change(0)
+ if(!store()){$('undo').onclick();msg('Bộ nhớ đầy. Đã hoàn tác.');return}
+ msg('Đã thêm 6 câu mở đầu. Bấm Giọng Vox để đọc các câu còn thiếu.')
+})
 function backup(){stop();history4.push({rows:rows.map(raw),demo});if(history4.length>20)history4.shift();demo=false}
 function change(i){reset();plan();render(rows[i]?.start||0);$('list').scrollTop=Math.max(0,($('list').children[i]?.offsetTop||0)-($('list').firstChild?.offsetTop||0)-55);msg('')}
 on('undo',()=>{stop();const h=history4.pop();if(h){rows=h.rows.map(s=>row(s.role,s.line,s.bg,s.cam,s));demo=h.demo;change(0)}})
